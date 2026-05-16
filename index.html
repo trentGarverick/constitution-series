@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We the People — A Constitution Series</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="We the People — A Constitution Series">
+<meta property="og:description" content="Six books that bring the U.S. Constitution to life for middle school students.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root {
+  --navy:  #1a2744;
+  --gold:  #c8973a;
+  --gold2: #e8b84b;
+  --cream: #f5f0e8;
+  --parchment: #ede5d0;
+  --tan:   #d4c9b0;
+  --red:   #9b2335;
+  --text:  #1e1e1e;
+  --muted: #6b6256;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--navy);
+  font-family: 'Nunito', sans-serif;
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.55) 0%, transparent 100%),
+    radial-gradient(1px 1px at 34%  7%, rgba(255,255,255,.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 58% 22%, rgba(255,255,255,.60) 0%, transparent 100%),
+    radial-gradient(1px 1px at 78% 11%, rgba(255,255,255,.45) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 35%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 22% 45%, rgba(255,255,255,.30) 0%, transparent 100%),
+    radial-gradient(1px 1px at 65% 55%, rgba(255,255,255,.50) 0%, transparent 100%),
+    radial-gradient(1px 1px at 45% 70%, rgba(255,255,255,.40) 0%, transparent 100%),
+    radial-gradient(1px 1px at 88% 78%, rgba(255,255,255,.35) 0%, transparent 100%),
+    radial-gradient(1px 1px at 10% 88%, rgba(255,255,255,.45) 0%, transparent 100%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── HERO ── */
+.hero { position: relative; z-index: 1; text-align: center; padding: 70px 24px 50px; }
+.hero-seal { width: 130px; height: 130px; margin: 0 auto 28px; animation: sealSpin 40s linear infinite; }
+@keyframes sealSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.series-label { font-size: .72rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+.hero h1 { font-family: 'Cinzel', serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 900; line-height: 1.08; color: var(--cream); margin-bottom: 10px; }
+.hero h1 em { font-style: italic; color: var(--gold2); }
+.hero-sub { font-size: clamp(1rem, 2.5vw, 1.2rem); font-weight: 400; color: rgba(245,240,232,.72); max-width: 560px; margin: 0 auto 36px; line-height: 1.65; }
+.hero-rule { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.hero-rule span { flex: 1; max-width: 180px; height: 1px; background: var(--gold); opacity: .45; }
+
+/* ── RIBBON ── */
+.ribbon { position: relative; z-index: 1; background: var(--red); padding: 10px 0; text-align: center; font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: rgba(255,255,255,.9); }
+
+/* ── BOOKS SECTION ── */
+.books-section { position: relative; z-index: 1; max-width: 1080px; margin: 60px auto; padding: 0 24px; }
+.section-label { font-size: .7rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); text-align: center; margin-bottom: 8px; }
+.section-title { font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 3.5vw, 2.4rem); text-align: center; color: var(--cream); margin-bottom: 48px; }
+.books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 28px; }
+
+/* ── BOOK CARD ── */
+.book-card {
+  background: var(--parchment); border-radius: 4px; overflow: hidden;
+  color: var(--text); transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 4px 24px rgba(0,0,0,.4);
+  text-decoration: none; display: flex; flex-direction: column;
+}
+.book-card.available:hover { transform: translateY(-6px) rotate(.4deg); box-shadow: 0 16px 48px rgba(0,0,0,.55); }
+.book-card.locked { opacity: .55; cursor: default; }
+
+.book-cover { height: 220px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cover-num { position: absolute; top: 14px; left: 18px; font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 900; color: rgba(255,255,255,.12); line-height: 1; }
+.cover-icon { width: 72px; height: 72px; opacity: .9; }
+
+.badge {
+  position: absolute; top: 12px; right: 12px;
+  font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  padding: 4px 8px; border-radius: 2px;
+}
+.badge.new    { background: var(--gold); color: #111; }
+.badge.locked { background: rgba(0,0,0,.45); color: rgba(255,255,255,.7); }
+
+.book-body { padding: 20px 22px 24px; flex: 1; display: flex; flex-direction: column; }
+.book-num-label { font-size: .65rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.book-title { font-family: 'Cinzel', serif; font-size: 1.1rem; font-weight: 700; line-height: 1.28; color: var(--navy); margin-bottom: 6px; }
+.book-subtitle { font-style: italic; font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.book-desc { font-size: .88rem; line-height: 1.6; color: #4a4440; flex: 1; margin-bottom: 16px; }
+.book-cta { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); }
+.book-card.available:hover .book-cta svg { transform: translateX(4px); }
+.book-cta svg { transition: transform .2s; }
+
+/* ── ABOUT ── */
+.about-strip { position: relative; z-index: 1; background: rgba(255,255,255,.045); border-top: 1px solid rgba(200,151,58,.25); border-bottom: 1px solid rgba(200,151,58,.25); padding: 56px 24px; margin-top: 20px; }
+.about-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.about-inner h2 { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3vw, 2rem); color: var(--cream); margin-bottom: 16px; }
+.about-inner p { font-size: 1rem; line-height: 1.75; color: rgba(245,240,232,.72); }
+
+/* ── FOOTER ── */
+footer { position: relative; z-index: 1; text-align: center; padding: 36px 24px; font-size: .72rem; color: rgba(245,240,232,.35); letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<img src="thumbnail.png" alt="We the People — A Constitution Series" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;">
+
+<section class="hero">
+  <svg class="hero-seal" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="65" cy="65" r="62" fill="none" stroke="#c8973a" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <circle cx="65" cy="65" r="54" fill="none" stroke="#c8973a" stroke-width=".6" opacity=".5"/>
+    <g fill="#c8973a">
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(30 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(60 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(90 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(120 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(150 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(180 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(210 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(240 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(270 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(300 65 65)"/>
+      <polygon points="65,8 66.4,12.3 71,12.3 67.3,14.8 68.7,19.1 65,16.6 61.3,19.1 62.7,14.8 59,12.3 63.6,12.3" transform="rotate(330 65 65)"/>
+    </g>
+    <text x="65" y="72" font-size="30" text-anchor="middle" fill="#c8973a" font-family="serif">🦅</text>
+    <text x="65" y="93" font-size="7" text-anchor="middle" fill="#c8973a" letter-spacing="2" font-family="sans-serif">E PLURIBUS UNUM</text>
+  </svg>
+  <p class="series-label">A Middle School Series</p>
+  <h1><em>We the People</em><br>A Constitution Series</h1>
+  <p class="hero-sub">Six books that bring the United States Constitution to life — the people who wrote it, the ideas behind it, and why it still matters today.</p>
+  <div class="hero-rule">
+    <span></span>
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><polygon points="10,1 12.4,7.2 19,7.2 13.8,11.2 15.7,17.4 10,13.4 4.3,17.4 6.2,11.2 1,7.2 7.6,7.2" fill="#c8973a"/></svg>
+    <span></span>
+  </div>
+</section>
+
+<div class="ribbon">★ &nbsp; Read free &nbsp; &bull; &nbsp; No account required &nbsp; &bull; &nbsp; Perfect for grades 6&ndash;8 &nbsp; ★</div>
+
+<section class="books-section">
+  <p class="section-label">The Series</p>
+  <h2 class="section-title">Choose Your Book</h2>
+  <div class="books-grid">
+    <a href="book1.html" class="book-card available">
+  <div class="book-cover" style="background:linear-gradient(145deg, #1a2744 0%, #2e4a8e 100%)">
+    <span class="cover-num">1</span>
+    <svg class="cover-icon" viewBox="0 0 72 72" fill="none"><rect x="12" y="10" width="48" height="52" rx="3" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><line x1="22" y1="24" x2="50" y2="24" stroke="rgba(255,255,255,.6)" stroke-width="2"/><line x1="22" y1="33" x2="50" y2="33" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><line x1="22" y1="41" x2="42" y2="41" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><line x1="22" y1="49" x2="46" y2="49" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/></svg>
+    <span class="badge new">Start Here</span>
+  </div>
+  <div class="book-body">
+    <p class="book-num-label">Book 1</p>
+    <h3 class="book-title">Born in Philadelphia</h3>
+    <p class="book-subtitle">Writing the Constitution</p>
+    <p class="book-desc">The summer of 1787 changed everything. Discover why the Founders scrapped their first government, who gathered in secret, and how they built a document meant to last forever.</p>
+    <span class="book-cta">Read Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a>
+
+<a href="book2.html" class="book-card available">
+  <div class="book-cover" style="background:linear-gradient(145deg, #7a1020 0%, #b83040 100%)">
+    <span class="cover-num">2</span>
+    <svg class="cover-icon" viewBox="0 0 72 72" fill="none"><path d="M36 12l20 8v16c0 10-9 18-20 22-11-4-20-12-20-22V20z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><path d="M28 36l5 5 11-11" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+    <span class="badge new">Start Here</span>
+  </div>
+  <div class="book-body">
+    <p class="book-num-label">Book 2</p>
+    <h3 class="book-title">The Bill of Rights</h3>
+    <p class="book-subtitle">Your First Ten Freedoms</p>
+    <p class="book-desc">Why weren't the Bill of Rights included in the original document? Explore how James Madison fought to add the first ten amendments — and what they mean for your life today.</p>
+    <span class="book-cta">Read Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a>
+
+<a href="book3.html" class="book-card available">
+  <div class="book-cover" style="background:linear-gradient(145deg, #1a4a2e 0%, #2e7a50 100%)">
+    <span class="cover-num">3</span>
+    <svg class="cover-icon" viewBox="0 0 72 72" fill="none"><rect x="14" y="24" width="12" height="32" rx="2" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><rect x="30" y="18" width="12" height="38" rx="2" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><rect x="46" y="24" width="12" height="32" rx="2" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><line x1="10" y1="58" x2="62" y2="58" stroke="rgba(255,255,255,.6)" stroke-width="2"/></svg>
+    <span class="badge new">Start Here</span>
+  </div>
+  <div class="book-body">
+    <p class="book-num-label">Book 3</p>
+    <h3 class="book-title">Three Branches</h3>
+    <p class="book-subtitle">How Power Is Divided</p>
+    <p class="book-desc">Congress, the President, and the Supreme Court — why do we have three separate branches? Learn the genius of checks and balances and how each branch keeps the others in line.</p>
+    <span class="book-cta">Read Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a>
+
+<a href="book4.html" class="book-card available">
+  <div class="book-cover" style="background:linear-gradient(145deg, #3a2060 0%, #6040a0 100%)">
+    <span class="cover-num">4</span>
+    <svg class="cover-icon" viewBox="0 0 72 72" fill="none"><rect x="18" y="14" width="36" height="44" rx="3" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><line x1="26" y1="26" x2="46" y2="26" stroke="rgba(255,255,255,.6)" stroke-width="2"/><line x1="26" y1="34" x2="46" y2="34" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><line x1="26" y1="42" x2="40" y2="42" stroke="rgba(255,255,255,.4)" stroke-width="1.5"/><circle cx="46" cy="50" r="7" fill="rgba(200,151,58,.6)"/><line x1="43" y1="50" x2="49" y2="50" stroke="white" stroke-width="1.5"/><line x1="46" y1="47" x2="46" y2="53" stroke="white" stroke-width="1.5"/></svg>
+    <span class="badge new">Start Here</span>
+  </div>
+  <div class="book-body">
+    <p class="book-num-label">Book 4</p>
+    <h3 class="book-title">Changing the Rules</h3>
+    <p class="book-subtitle">Amendments After the First Ten</p>
+    <p class="book-desc">From abolishing slavery to giving 18-year-olds the vote, discover how America has used the amendment process to grow and change — and what that says about democracy.</p>
+    <span class="book-cta">Read Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a>
+
+<a href="book5.html" class="book-card available">
+  <div class="book-cover" style="background:linear-gradient(145deg, #4a3010 0%, #8a6030 100%)">
+    <span class="cover-num">5</span>
+    <svg class="cover-icon" viewBox="0 0 72 72" fill="none"><path d="M36 14L62 58H10Z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="1.5"/><line x1="36" y1="28" x2="36" y2="46" stroke="rgba(255,255,255,.8)" stroke-width="2.5" stroke-linecap="round"/><circle cx="36" cy="52" r="3" fill="rgba(255,255,255,.8)"/></svg>
+    <span class="badge new">Start Here</span>
+  </div>
+  <div class="book-body">
+    <p class="book-num-label">Book 5</p>
+    <h3 class="book-title">Under Attack</h3>
+    <p class="book-subtitle">When the Constitution Has Been Tested</p>
+    <p class="book-desc">From the Civil War to Watergate to modern controversies, the Constitution has faced moments of crisis. See how it has — and sometimes hasn't — protected American democracy.</p>
+    <span class="book-cta">Read Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a>
+
+<a href="book6.html" class="book-card available">
+  <div class="book-cover" style="background:linear-gradient(145deg, #1a3a4a 0%, #2e6a8a 100%)">
+    <span class="cover-num">6</span>
+    <svg class="cover-icon" viewBox="0 0 72 72" fill="none"><polygon points="36,12 42,28 60,28 46,38 52,56 36,46 20,56 26,38 12,28 30,28" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.6)" stroke-width="1.5"/></svg>
+    <span class="badge new">Start Here</span>
+  </div>
+  <div class="book-body">
+    <p class="book-num-label">Book 6</p>
+    <h3 class="book-title">Still Standing</h3>
+    <p class="book-subtitle">Why the Constitution Matters Now</p>
+    <p class="book-desc">After 235+ years, the Constitution remains the supreme law of the land. Explore the debates, the issues, and the questions that make the Constitution more relevant than ever.</p>
+    <span class="book-cta">Read Now <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+</a>
+  </div>
+</section>
+
+<section class="about-strip">
+  <div class="about-inner">
+    <h2>About This Series</h2>
+    <p><em>We the People</em> was created to make the U.S. Constitution engaging and accessible for middle school students (grades 6–8). Each book covers a different dimension of the document — its origins, its rights, its structure, its evolution, its challenges, and its enduring importance.</p>
+  </div>
+</section>
+
+<footer>
+  <p>We the People: A Constitution Series &nbsp;&bull;&nbsp; Educational Content &nbsp;&bull;&nbsp; Grades 6&ndash;8</p>
+</footer>
+
+</body>
+</html>

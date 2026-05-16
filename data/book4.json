@@ -1,0 +1,232 @@
+{
+  "chapters": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "imagePrompt": "Dramatic editorial illustration of the Constitutional amendment process as a powerful visual metaphor, a grand marble wall representing the Constitution with seventeen new stone tablets being carefully added to it by diverse Americans across different historical eras, each tablet glowing gold as it is placed, colonial era figures adding early amendments, Civil War era figures adding the Reconstruction amendments, women adding the 19th Amendment, young people adding the 26th, the wall growing stronger with each addition, rich navy blue and gold color palette, powerful and inspiring",
+      "imageAlt": "Americans across history adding amendment tablets to the Constitution wall, each glowing gold",
+      "seriesLabel": "We the People: A Constitution Series",
+      "bookNum": "Book Four",
+      "title": "Changing the Rules",
+      "subtitle": "Amendments Beyond the Bill of Rights",
+      "description": "The Founders knew they weren't perfect. So they built in a way to fix their mistakes. Seventeen times since 1791, Americans have used it — abolishing slavery, granting women the vote, and lowering the voting age."
+    },
+    {
+      "id": "ch01",
+      "type": "story",
+      "eyebrow": "Chapter 1",
+      "title": "Why the Amendment Process Exists",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e4a8e)",
+      "imagePrompt": "Thoughtful editorial illustration showing the Constitutional amendment process as a deliberate and careful pathway, James Madison and other Founders at a table debating how to make the Constitution changeable but not too easily changed, one side of the illustration shows a chaotic scene of laws changing every year representing what they feared, the other side shows the stable Constitution with careful measured additions over time representing what they wanted, a balance scale between flexibility and stability, navy blue and gold tones, educational watercolor and ink style",
+      "imageAlt": "Founders debating amendment process with balance scale showing flexibility versus stability",
+      "content": [
+        { "type": "text", "value": "The Founders faced a difficult design challenge: how do you make a constitution permanent enough to provide stability, but flexible enough to be fixed when it's wrong? Their answer was Article V — the amendment process." },
+        { "type": "text", "value": "They deliberately made it hard. Very hard. Not impossible, but hard enough that amendments only pass when there is broad, sustained national agreement. This prevents temporary political majorities from rewriting the Constitution on a whim — while still allowing genuine, lasting change." },
+        { "type": "key-box", "label": "The Two-Step Process", "term": "Propose, Then Ratify", "definition": "<strong>Step 1 — Propose:</strong> Two-thirds of both the House and Senate must approve the proposed amendment (or two-thirds of state legislatures can call a convention — never used).<br><br><strong>Step 2 — Ratify:</strong> Three-fourths of states (currently 38 of 50) must approve it. States can debate and vote over years or even decades." },
+        { "type": "text", "value": "The result? Since 1791, over 11,000 amendments have been proposed. Only 27 have ever been ratified. The process works exactly as designed — demanding enough to filter out bad ideas, achievable enough to allow genuine progress." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The ERA — Equal Rights Amendment, guaranteeing equal rights regardless of sex — was proposed in 1972 and ratified by 38 states by 2020. Whether it is legally part of the Constitution is still being debated, because several states tried to rescind their ratifications and the deadline had long passed." }
+      ]
+    },
+    {
+      "id": "ch02",
+      "type": "story-flip",
+      "eyebrow": "Chapter 2",
+      "title": "All 27 Amendments at a Glance",
+      "illoColor": "linear-gradient(145deg,#1a2030,#243460)",
+      "imagePrompt": "Educational reference illustration showing all 27 Constitutional amendments as a grand visual timeline along a golden scrolling parchment, grouped by era with color coding: Bill of Rights in blue, Civil War amendments in gold, Progressive Era in green, Modern Era in red, each amendment represented by a small symbolic icon and number, the timeline stretches from 1791 to 1992 showing the long arc of constitutional change, clean educational diagram style, navy and cream tones, historically accurate and visually organized",
+      "imageAlt": "All 27 amendments on a color-coded timeline from 1791 to 1992",
+      "content": [
+        { "type": "text", "value": "The 27 amendments fall into four broad eras. Amendments 1–10 — the Bill of Rights — were covered in Book 2. This book covers amendments 11 through 27." },
+        { "type": "articles-mini", "items": [
+          { "num": "11th (1795)", "name": "State Lawsuit Immunity", "desc": "Federal courts cannot hear suits against a state by citizens of another state" },
+          { "num": "12th (1804)", "name": "Electoral College Fix", "desc": "Electors cast separate votes for President and Vice President" },
+          { "num": "13th (1865)", "name": "Abolition of Slavery", "desc": "Slavery and involuntary servitude are abolished throughout the United States" },
+          { "num": "14th (1868)", "name": "Equal Protection", "desc": "Citizenship by birth; equal protection and due process for all persons" },
+          { "num": "15th (1870)", "name": "Voting Rights", "desc": "The right to vote cannot be denied based on race or previous condition of servitude" },
+          { "num": "16th (1913)", "name": "Income Tax", "desc": "Congress has the power to levy an income tax" },
+          { "num": "17th (1913)", "name": "Direct Election of Senators", "desc": "Senators are elected directly by voters, not state legislatures" },
+          { "num": "18th (1919)", "name": "Prohibition", "desc": "Production and sale of alcohol is banned nationwide" },
+          { "num": "19th (1920)", "name": "Women's Suffrage", "desc": "The right to vote cannot be denied based on sex" },
+          { "num": "20th (1933)", "name": "Lame Duck Fix", "desc": "Changes start dates for presidential and congressional terms" },
+          { "num": "21st (1933)", "name": "Repeal of Prohibition", "desc": "The 18th Amendment is repealed; alcohol is legal again" },
+          { "num": "22nd (1951)", "name": "Presidential Term Limits", "desc": "No person may be elected President more than twice" }
+        ]},
+        { "type": "articles-mini", "items": [
+          { "num": "23rd (1961)", "name": "DC Electoral Votes", "desc": "Washington D.C. receives electoral votes for President" },
+          { "num": "24th (1964)", "name": "Poll Tax Abolished", "desc": "Charging a fee to vote in federal elections is unconstitutional" },
+          { "num": "25th (1967)", "name": "Presidential Succession", "desc": "Establishes the line of succession and procedures if the President is incapacitated" },
+          { "num": "26th (1971)", "name": "Voting Age Lowered", "desc": "The voting age is lowered from 21 to 18" },
+          { "num": "27th (1992)", "name": "Congressional Pay", "desc": "Congressional pay raises cannot take effect until after the next election" }
+        ]}
+      ]
+    },
+    {
+      "id": "ch03",
+      "type": "story",
+      "eyebrow": "Chapter 3",
+      "title": "The Early Fixes: Amendments 11 and 12",
+      "illoColor": "linear-gradient(145deg,#1a2a3a,#2a4a6a)",
+      "imagePrompt": "Historical editorial illustration depicting the early republic in 1795 to 1804, two scenes side by side: left scene shows a state government official confidently refusing to appear in a federal court citing the 11th Amendment with legal documents visible, right scene shows the chaotic election of 1800 where Thomas Jefferson and Aaron Burr tied in electoral votes requiring Congress to decide between them, delegates arguing in the House chamber, the lessons of both scenes led directly to the 11th and 12th Amendments, colonial American setting, navy and sepia tones",
+      "imageAlt": "11th Amendment state immunity and 12th Amendment electoral fix side by side",
+      "content": [
+        { "type": "text", "value": "The first two amendments after the Bill of Rights came quickly — because two specific problems demanded immediate fixes." },
+        { "type": "key-box", "label": "11th Amendment (1795)", "term": "State Lawsuit Immunity", "definition": "In 1793, the Supreme Court ruled that a citizen of South Carolina could sue the state of Georgia in federal court. States were alarmed — they worried they'd be buried in lawsuits. The 11th Amendment reversed that ruling: federal courts cannot hear a lawsuit brought by a citizen of one state against a different state." },
+        { "type": "text", "value": "The 11th Amendment was the first time the Constitution was amended to override a Supreme Court ruling. It wouldn't be the last." },
+        { "type": "key-box", "label": "12th Amendment (1804)", "term": "Electoral College Reform", "definition": "The election of 1800 exposed a flaw: electors cast two votes for President, with no separate vote for Vice President. Thomas Jefferson and his running mate Aaron Burr tied with 73 votes each, throwing the election to the House of Representatives. The 12th Amendment fixed this by requiring separate ballots for President and Vice President." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The election of 1800 took 36 rounds of voting in the House before Jefferson finally won. Alexander Hamilton, who despised Burr, persuaded Federalist representatives to support Jefferson — a decision that contributed to the famous duel in which Burr fatally shot Hamilton in 1804." }
+      ]
+    },
+    {
+      "id": "ch04",
+      "type": "drama",
+      "eyebrow": "Chapter 4",
+      "title": "The 13th Amendment: Abolishing Slavery",
+      "illoColor": "linear-gradient(145deg,#1a1010,#2a1a20)",
+      "imagePrompt": "Powerful and dignified editorial illustration of the passage of the 13th Amendment in Congress in January 1865, the packed House of Representatives gallery erupting in joyful celebration as the vote passes, tears of relief and joy on the faces of Black Americans in the gallery who had been watching anxiously, Abraham Lincoln visible signing the resolution, outside the Capitol building people celebrate in the winter snow, a broken chain visible as a symbol of abolition, the moment is historic and emotionally profound, navy and gold tones with warm celebration light, dignified and respectful historical illustration",
+      "imageAlt": "Congress celebrates passage of the 13th Amendment, Black Americans in gallery weeping with joy",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "The Constitution's greatest failure was also its most glaring contradiction: a document that proclaimed \"all men are created equal\" while protecting the institution of slavery. The Founders, unable to resolve the issue without losing Southern states, largely left it for future generations. Those generations paid for that failure in blood." },
+            { "type": "text", "value": "The Civil War — the deadliest conflict in American history, claiming over 600,000 lives — was the price of that delay. On January 31, 1865, as the war drew to a close, Congress passed the 13th Amendment. It was ratified by December of that year." },
+            { "type": "pull-quote", "quote": "Neither slavery nor involuntary servitude... shall exist within the United States, or any place subject to their jurisdiction.", "cite": "13th Amendment, 1865" }
+          ],
+          "right": [
+            { "type": "text", "value": "The 13th Amendment is often misunderstood as simply repeating what the Emancipation Proclamation already did. But the Proclamation was a wartime executive order — it only applied to Confederate states and could potentially be reversed. The 13th Amendment was permanent, nationwide, and constitutional." },
+            { "type": "key-box", "label": "The Exception Clause", "term": "\"Except as Punishment for Crime\"", "definition": "The 13th Amendment contains a controversial exception: involuntary servitude is permitted \"as a punishment for crime whereof the party shall have been duly convicted.\" Critics argue this clause has been used to perpetuate forced labor through the prison system — a debate that continues today." },
+            { "type": "dyk", "label": "Did You Know?", "text": "Mississippi did not formally ratify the 13th Amendment until 1995 — and did not officially notify the U.S. Archivist until 2013, making it the last state to do so, 148 years after ratification." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "type": "story",
+      "eyebrow": "Chapter 5",
+      "title": "The 14th and 15th Amendments: Equal Protection and the Vote",
+      "illoColor": "linear-gradient(145deg,#1a1a30,#2a2850)",
+      "imagePrompt": "Historical editorial illustration of the Reconstruction era after the Civil War, two powerful scenes: left scene shows Black Americans voting for the first time in 1870, a line of dignified men waiting at a polling place with American flags and expressions of hope and determination, right scene shows the 14th Amendment being used in a courtroom to challenge discriminatory laws, a Black attorney arguing before a judge, documents showing equal protection and due process, historically accurate Reconstruction era clothing and setting, hopeful and dignified gold and navy tones",
+      "imageAlt": "Black Americans voting for the first time in 1870 and the 14th Amendment in a courtroom",
+      "content": [
+        { "type": "text", "value": "The 13th Amendment ended slavery. But freedom without rights and without the vote left formerly enslaved people vulnerable to new forms of oppression. The 14th and 15th Amendments were designed to close those gaps." },
+        { "type": "key-box", "label": "14th Amendment (1868)", "term": "Equal Protection and Due Process", "definition": "One of the most important and frequently cited amendments ever added. It established three essential principles:<br><br>&bull; <strong>Citizenship by birth</strong> — Anyone born in the U.S. is a citizen (directly overturning <em>Dred Scott v. Sandford</em>, 1857)<br>&bull; <strong>Equal Protection</strong> — No state can deny any person equal protection of the laws<br>&bull; <strong>Due Process</strong> — No state can deprive any person of life, liberty, or property without due process of law" },
+        { "type": "text", "value": "The 14th Amendment's equal protection clause has become the constitutional foundation for nearly every major civil rights advance in American history — from school desegregation to marriage equality. It is the most litigated amendment in the Constitution." },
+        { "type": "key-box", "label": "15th Amendment (1870)", "term": "The Right to Vote", "definition": "The right to vote cannot be denied or abridged by the federal government or any state on account of race, color, or previous condition of servitude. In theory, this gave Black men the right to vote. In practice, Southern states used poll taxes, literacy tests, grandfather clauses, and outright violence to deny that right for nearly another century." },
+        { "type": "dyk", "label": "The Long Road", "text": "The 15th Amendment was ratified in 1870, but Black Americans in the South were largely prevented from voting until the Voting Rights Act of 1965 — 95 years later. Constitutional rights on paper and constitutional rights in practice have not always been the same thing." }
+      ]
+    },
+    {
+      "id": "ch06",
+      "type": "story-flip",
+      "eyebrow": "Chapter 6",
+      "title": "The Progressive Era: Amendments 16, 17, and 18",
+      "illoColor": "linear-gradient(145deg,#1a3020,#2a5030)",
+      "imagePrompt": "Editorial illustration of Progressive Era America 1910 to 1920, three scenes representing three amendments: a scene of wealthy industrialists being taxed representing the 16th Amendment income tax, a crowd of ordinary citizens directly voting for their U.S. Senator representing the 17th Amendment, and a Prohibition scene with people outside a closed saloon representing the 18th Amendment, the era is bustling and reformist with newspapers and political rallies, historically accurate clothing and settings from early 20th century America, warm sepia and green tones",
+      "imageAlt": "Three Progressive Era amendments: income tax, direct Senate elections, and Prohibition",
+      "content": [
+        { "type": "text", "value": "The early 1900s were a time of massive social change. Industrial giants had accumulated enormous wealth, political corruption was rampant, and reform movements were demanding a more democratic and fair society. Three amendments in rapid succession reshaped American government." },
+        { "type": "key-box", "label": "16th Amendment (1913)", "term": "The Income Tax", "definition": "Gives Congress the power to levy a tax on individual income. Before this amendment, the Supreme Court had ruled a federal income tax unconstitutional. The 16th Amendment reversed that, funding the federal government through taxation of wages and profits rather than just tariffs on goods." },
+        { "type": "key-box", "label": "17th Amendment (1913)", "term": "Direct Election of Senators", "definition": "Before 1913, U.S. senators were chosen by state legislatures — not by voters. This led to widespread corruption and bribery of legislators. The 17th Amendment gave voters the direct power to elect their senators, making the Senate far more democratically accountable." },
+        { "type": "key-box", "label": "18th Amendment (1919)", "term": "Prohibition", "definition": "Banned the manufacture, sale, and transportation of alcohol nationwide. Pushed by temperance movements arguing alcohol caused poverty, crime, and family breakdown. Took effect in 1920 — and almost immediately began failing spectacularly, giving rise to organized crime, speakeasies, and widespread disregard for the law." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The 16th and 17th Amendments were both ratified in 1913 — the same year the Federal Reserve was created. It was arguably the most transformative year in American governmental history since the Constitution itself was ratified." }
+      ]
+    },
+    {
+      "id": "ch07",
+      "type": "drama",
+      "eyebrow": "Chapter 7",
+      "title": "The 19th Amendment: Women Win the Vote",
+      "illoColor": "linear-gradient(145deg,#2a1a2a,#4a2a4a)",
+      "imagePrompt": "Inspiring and powerful editorial illustration of the women's suffrage movement and the 19th Amendment, a large crowd of women suffragists marching confidently down a city street carrying banners reading Votes for Women and Suffrage Now in the early 1900s, leaders Susan B. Anthony and Elizabeth Cady Stanton visible at the front, in the background the Capitol building where the amendment will be voted on, and a final triumphant scene of women voting for the first time in November 1920, the illustration is energetic and celebratory, purple and gold suffragist colors woven throughout, historically accurate and empowering",
+      "imageAlt": "Women suffragists marching with Votes for Women banners, Capitol in background, women voting in 1920",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "For 72 years, American women fought for the right to vote. The movement began in earnest at the Seneca Falls Convention in 1848, where Elizabeth Cady Stanton and others declared that \"all men <em>and women</em> are created equal.\"" },
+            { "type": "text", "value": "Generations of suffragists marched, lobbied, picketed the White House, went on hunger strikes, and were imprisoned for demanding a right that half the population was simply denied. Susan B. Anthony was arrested for voting in 1872. She died 14 years before women finally won the right." },
+            { "type": "pull-quote", "quote": "There will never be a new world order until women are a part of it.", "cite": "Alice Paul, suffragist leader" }
+          ],
+          "right": [
+            { "type": "text", "value": "On August 18, 1920, Tennessee became the 36th and deciding state to ratify the 19th Amendment — by a single vote. A 24-year-old state legislator named Harry Burn had been opposed, but changed his vote after receiving a letter from his mother urging him to \"be a good boy\" and support suffrage." },
+            { "type": "key-box", "label": "19th Amendment (1920)", "term": "Women's Suffrage", "definition": "The right of citizens to vote shall not be denied or abridged on account of sex. With those words, 26 million women became eligible to vote in the 1920 election — the largest expansion of voting rights in American history up to that point." },
+            { "type": "dyk", "label": "Not Over Yet", "text": "The 19th Amendment gave white women full voting rights in 1920. But many Black women, Native American women, and Asian American women faced additional barriers through poll taxes, literacy tests, and outright exclusion that persisted until the Voting Rights Act of 1965 and beyond." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "type": "story",
+      "eyebrow": "Chapter 8",
+      "title": "Depression Era Changes: Amendments 20, 21, and 22",
+      "illoColor": "linear-gradient(145deg,#2a1a10,#4a3020)",
+      "imagePrompt": "Historical editorial illustration of Depression era America in the 1930s and post-World War II 1950s, three distinct vignettes: a calendar showing the new January 20th inauguration date representing the 20th Amendment, a scene of a bar and brewery reopening with celebrating patrons after Prohibition ended in 1933 representing the 21st Amendment, and Harry Truman at his desk with a sign saying the buck stops here while calendars show two terms as president representing the 22nd Amendment term limits, historically accurate 1930s and 1950s American settings, warm amber and brown tones",
+      "imageAlt": "Three Depression-era amendments: inauguration date, Prohibition repeal, and presidential term limits",
+      "content": [
+        { "type": "text", "value": "The 1930s and early 1950s brought three amendments that fixed government mechanics, reversed a failed social experiment, and resolved a long-standing debate about presidential power." },
+        { "type": "key-box", "label": "20th Amendment (1933)", "term": "The Lame Duck Fix", "definition": "Before this amendment, defeated presidents and congressmembers stayed in office from November until March — a four-month \"lame duck\" period during which they still had power but no political accountability. The 20th Amendment moved the President's inauguration from March 4 to January 20, and Congress's start date to January 3, significantly shortening the lame duck period." },
+        { "type": "key-box", "label": "21st Amendment (1933)", "term": "Repeal of Prohibition", "definition": "Prohibition had been a disaster. Organized crime flourished, disrespect for the law spread, and the government lost enormous tax revenue. The 21st Amendment repealed the 18th — the only time in U.S. history one amendment has directly cancelled another. Alcohol became legal again, though states retained the right to regulate it." },
+        { "type": "key-box", "label": "22nd Amendment (1951)", "term": "Presidential Term Limits", "definition": "No person may be elected President more than twice. This was passed in direct response to Franklin Roosevelt winning four consecutive presidential elections (1932–1944). George Washington had established a two-term tradition, but it was not law until 1951." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The 21st Amendment is the only amendment to have been ratified by special state conventions rather than state legislatures. Congress chose this method because it believed state legislatures — still influenced by temperance movements — might reject it." }
+      ]
+    },
+    {
+      "id": "ch09",
+      "type": "story-flip",
+      "eyebrow": "Chapter 9",
+      "title": "Modern Democracy: Amendments 23, 24, 25, and 26",
+      "illoColor": "linear-gradient(145deg,#1a1a30,#2a2a50)",
+      "imagePrompt": "Modern editorial illustration representing four amendments that expanded democracy from 1961 to 1971, four vivid scenes: Washington DC residents casting ballots for President for the first time in 1964 representing the 23rd Amendment, a poor voter being turned away at a poll tax booth then returning freely after the 24th Amendment, President Lyndon Johnson signing presidential succession procedures representing the 25th Amendment, and young Vietnam War era soldiers voting for the first time at age 18 representing the 26th Amendment, historically detailed mid-twentieth century American settings, bold and educational",
+      "imageAlt": "DC residents voting, poll tax abolished, presidential succession, and 18-year-olds voting",
+      "content": [
+        { "type": "text", "value": "Between 1961 and 1971, four amendments in ten years continued expanding the meaning of democratic participation and strengthening the mechanics of government." },
+        { "type": "key-box", "label": "23rd Amendment (1961)", "term": "Washington D.C. Gets Electoral Votes", "definition": "Washington D.C. is not a state and therefore had no representation in the Electoral College. The 23rd Amendment gave D.C. residents the right to vote for President, allocating it the same number of electoral votes as the least-populous state (currently 3). D.C. residents still have no voting representation in Congress." },
+        { "type": "key-box", "label": "24th Amendment (1964)", "term": "Poll Tax Abolished", "definition": "Southern states had long used poll taxes — fees required to vote — to prevent poor Black citizens from voting. The 24th Amendment outlawed poll taxes in federal elections. The Supreme Court later extended this to state elections in 1966." },
+        { "type": "key-box", "label": "25th Amendment (1967)", "term": "Presidential Succession", "definition": "Clarifies what happens when a President dies, resigns, or is incapacitated. Establishes the Vice President as successor, creates a process to fill a vacant Vice Presidency, and allows the Cabinet to temporarily remove an incapacitated President. Passed in the aftermath of JFK's assassination." },
+        { "type": "key-box", "label": "26th Amendment (1971)", "term": "Voting Age Lowered to 18", "definition": "During the Vietnam War, young men as young as 18 were being drafted to fight and die for their country — but could not vote. The argument was simple: old enough to fight, old enough to vote. Ratified in just 100 days, the fastest ratification of any amendment in history." }
+      ]
+    },
+    {
+      "id": "ch10",
+      "type": "story",
+      "eyebrow": "Chapter 10",
+      "title": "The 27th Amendment: 202 Years in the Making",
+      "illoColor": "linear-gradient(145deg,#1a2030,#2a3850)",
+      "imagePrompt": "Fascinating editorial illustration telling the story of the 27th Amendment across two centuries, on the left James Madison writing the original proposed amendment in 1789 by candlelight in colonial setting, in the center a long curving timeline showing the amendment sitting dormant and forgotten for nearly two centuries, on the right a college student named Gregory Watson in 1982 discovering the forgotten amendment in a library and beginning a grassroots campaign to ratify it, ending with a triumphant scene in 1992 when Michigan became the 38th state to ratify it, connecting past and present in one compelling narrative, navy and gold tones",
+      "imageAlt": "Madison writing the amendment in 1789 connected to Gregory Watson's rediscovery in 1982 and ratification in 1992",
+      "content": [
+        { "type": "text", "value": "The 27th Amendment has the most remarkable story of any amendment in the Constitution. James Madison originally proposed it in 1789 as part of his package of amendments — but it was not ratified along with the other ten that became the Bill of Rights." },
+        { "type": "text", "value": "It sat dormant and forgotten for 192 years. Then in 1982, a University of Texas student named Gregory Watson discovered it while writing a paper on the amendment process. He argued it was still technically valid — no deadline had been set. His professor gave him a C. Watson spent the next decade lobbying state legislatures to ratify it anyway." },
+        { "type": "pull-quote", "quote": "No law, varying the compensation for the services of the Senators and Representatives, shall take effect, until an election of Representatives shall have intervened.", "cite": "27th Amendment, proposed 1789, ratified 1992" },
+        { "type": "text", "value": "In plain language: Congress cannot vote itself a pay raise that takes effect immediately. Any pay increase must wait until after the next congressional election, giving voters the chance to respond." },
+        { "type": "key-box", "label": "The Longest Ratification", "term": "203 Years, 7 Months, 12 Days", "definition": "The 27th Amendment was proposed on September 25, 1789, and ratified on May 7, 1992 — by far the longest ratification process in U.S. history. Gregory Watson received an honorary grade change from the University of Texas in 2017, correcting his paper grade from a C to an A." },
+        { "type": "dyk", "label": "Did You Know?", "text": "Watson was 19 years old when he found the forgotten amendment. He typed and mailed letters to state legislators entirely on his own, with no organization or funding behind him. One person, working alone, got a 200-year-old amendment ratified." }
+      ]
+    },
+    {
+      "id": "ch11",
+      "type": "ending",
+      "eyebrow": "Summary",
+      "title": "A Living Constitution",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e4a8e)",
+      "imagePrompt": "Inspiring summary illustration of the Constitutional amendment process as America's ongoing story, the original Constitution parchment at the center glowing with golden light, branching outward from it are seventeen additional glowing scrolls representing amendments 11 through 27, each connected to a small scene from history showing the people and moments that made each amendment happen, diverse Americans from all eras surrounding the document, the illustration conveys that the Constitution is not frozen in 1787 but is a living document shaped by generations of Americans, hopeful and powerful, navy blue and gold palette",
+      "imageAlt": "Constitution parchment with 17 amendment scrolls branching outward, each connected to its historical moment",
+      "content": [
+        { "type": "text", "value": "Seventeen amendments in 231 years. That's not many. But each one represents a moment when enough Americans agreed that something fundamental needed to change — and went through the difficult, demanding process to make it happen." },
+        { "type": "text", "value": "The amendments after the Bill of Rights tell the story of America's ongoing effort to live up to its own founding ideals. Abolishing slavery. Guaranteeing equal protection. Giving women the vote. Lowering the voting age. Abolishing poll taxes. Each one closed a gap between the promise of the Constitution and the reality of American life." },
+        { "type": "numbered-list", "items": [
+          { "marker": "11–12", "text": "Early repairs to structural flaws in the original document" },
+          { "marker": "13–15", "text": "The Civil War amendments — rewriting America after its greatest crisis" },
+          { "marker": "16–19", "text": "The Progressive Era — income tax, direct democracy, Prohibition, women's suffrage" },
+          { "marker": "20–22", "text": "Depression era fixes — lame ducks, repeal of Prohibition, presidential term limits" },
+          { "marker": "23–26", "text": "Expanding democracy — D.C. votes, poll tax abolished, succession, voting at 18" },
+          { "marker": "27", "text": "The forgotten amendment — proposed in 1789, ratified in 1992" }
+        ]},
+        { "type": "pull-quote", "quote": "The Constitution is not an instrument for the government to restrain the people, it is an instrument for the people to restrain the government.", "cite": "Patrick Henry" },
+        { "type": "the-end", "bookNum": 4, "series": "We the People: A Constitution Series", "hubUrl": "index.html" }
+      ]
+    }
+  ]
+}

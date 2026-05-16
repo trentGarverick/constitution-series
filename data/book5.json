@@ -1,0 +1,477 @@
+{
+  "chapters": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "imagePrompt": "Dramatic editorial illustration of the United States Constitution parchment document standing strong against a stormy dramatic sky, cracks of lightning illuminating the document from behind, historical silhouettes of key moments of constitutional crisis visible in the storm clouds: Civil War battles, wartime internment, Watergate hearings, a Capitol building under threat, yet the Constitution glows with resilient golden light throughout, an American eagle guards it with wings spread, the message is that the document has been tested repeatedly but endures, powerful and serious illustration for middle school educational book",
+      "imageAlt": "The Constitution glowing with resilient light against a stormy sky of historical crises",
+      "seriesLabel": "We the People: A Constitution Series",
+      "bookNum": "Book Five",
+      "title": "Under Attack",
+      "subtitle": "When the Constitution Has Been Tested",
+      "description": "The Constitution has survived a civil war, a president forced to resign, wartime violations of basic rights, and direct attacks on democratic processes. Here is the story of how \u2014 and sometimes whether \u2014 it held."
+    },
+    {
+      "id": "ch01",
+      "type": "story",
+      "eyebrow": "Chapter 1",
+      "title": "What Does \"Under Attack\" Mean?",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e3a6e)",
+      "imagePrompt": "Thoughtful editorial illustration showing the concept of constitutional resilience and stress testing, the Constitution as a strong bridge spanning a deep gorge, various historical storms and floods representing crises battering the bridge from below while it holds firm, small cracks visible in places showing where it has been tested, workers representing citizens and institutions repairing and reinforcing the bridge, the far side of the bridge shows a hopeful democratic landscape, serious and educational tone, navy blue and gold tones, watercolor and ink style",
+      "imageAlt": "Constitution as a bridge under storm stress, holding firm with citizens repairing it",
+      "content": [
+        {
+          "type": "text",
+          "value": "A constitution is only as strong as the people and institutions willing to defend it. A document \u2014 no matter how brilliantly written \u2014 cannot enforce itself. It depends on presidents who obey court rulings, on Congresses that exercise oversight, on judges who rule without fear, and on citizens who demand accountability."
+        },
+        {
+          "type": "text",
+          "value": "Throughout American history, the Constitution has faced serious challenges. Some came from external threats \u2014 wars and national emergencies that created pressure to sacrifice rights for security. Some came from internal failures \u2014 when leaders chose power over principle, or when majorities used legal processes to deny rights to minorities."
+        },
+        {
+          "type": "key-box",
+          "label": "Three Types of Constitutional Crisis",
+          "term": "How the Constitution Gets Tested",
+          "definition": "<strong>1. Emergency overreach</strong> \u2014 Leaders claim wartime or crisis powers beyond what the Constitution allows.<br><br><strong>2. Defiance of the law</strong> \u2014 Government officials refuse to follow court rulings or constitutional limits.<br><br><strong>3. Structural erosion</strong> \u2014 Gradual weakening of the checks and balances system through legal but norm-breaking actions."
+        },
+        {
+          "type": "text",
+          "value": "The Founders anticipated this. They built in checks and balances precisely because they knew future leaders would sometimes push beyond their constitutional limits. The question each generation must answer is whether those checks are strong enough \u2014 and whether citizens care enough to enforce them."
+        },
+        {
+          "type": "dyk",
+          "label": "Key Principle",
+          "text": "Constitutional scholars distinguish between a \"constitutional crisis\" (where the system itself breaks down) and \"constitutional stress\" (where the system is severely tested but holds). The United States has experienced many of the latter \u2014 and, depending on your view, may have approached the former more than once."
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "type": "drama",
+      "eyebrow": "Chapter 2",
+      "title": "The Civil War: The Ultimate Test",
+      "illoColor": "linear-gradient(145deg,#1a0a0a,#3a1010)",
+      "imagePrompt": "Powerful historical editorial illustration of the Civil War era constitutional crisis, Abraham Lincoln at his desk in the White House at night studying maps and legal documents, in the background split images showing the Confederacy's secession declaration on one side and Union soldiers marching on the other, Lincoln holding both the Constitution and the Emancipation Proclamation showing the tension between constitutional limits and wartime necessity, the atmosphere is heavy with the weight of the nation's survival, dramatic candlelight and shadow, serious and historically dignified illustration without graphic violence",
+      "imageAlt": "Lincoln studying constitutional documents at night with Civil War division visible through White House windows",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            {
+              "type": "text",
+              "value": "Nothing in American history tested the Constitution more severely than the Civil War. At its core, the war raised a question the document had never answered: could a state leave the Union? The Southern states said yes. Lincoln said no \u2014 and was willing to fight the deadliest war in American history to prove it."
+            },
+            {
+              "type": "text",
+              "value": "<strong>Lincoln's Constitutional Stretches:</strong> To save the Union, Lincoln took actions of debatable constitutionality. He blockaded Southern ports without a congressional declaration of war. He suspended <em>habeas corpus</em> \u2014 the right to challenge unlawful imprisonment \u2014 allowing military detention of civilians. He spent money without congressional authorization."
+            },
+            {
+              "type": "pull-quote",
+              "quote": "Are all the laws but one to go unexecuted, and the government itself go to pieces, lest that one be violated?",
+              "cite": "Abraham Lincoln, justifying suspension of habeas corpus, 1861"
+            }
+          ],
+          "right": [
+            {
+              "type": "key-box",
+              "label": "Key Term",
+              "term": "Habeas Corpus",
+              "definition": "Latin for \"you shall have the body.\" A legal protection requiring the government to bring a detained person before a court and justify their imprisonment. The Constitution allows its suspension only \"in cases of rebellion or invasion\" \u2014 but says Congress, not the President, has this power."
+            },
+            {
+              "type": "text",
+              "value": "<strong>The Court Pushes Back:</strong> Chief Justice Roger Taney ruled that Lincoln's suspension of habeas corpus was unconstitutional \u2014 that only Congress had that power. Lincoln essentially ignored the ruling. It was one of the most direct defiances of a court order by a president in American history."
+            },
+            {
+              "type": "dyk",
+              "label": "The Verdict of History",
+              "text": "Most historians argue Lincoln's extraordinary actions were justified by the extraordinary circumstances \u2014 that the Constitution itself would have ceased to exist if the Union had dissolved. But the precedents he set \u2014 executive emergency powers, military detention of civilians \u2014 have been cited to justify far more questionable actions since."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "type": "story",
+      "eyebrow": "Chapter 3",
+      "title": "Reconstruction and Its Failure",
+      "illoColor": "linear-gradient(145deg,#2a1a10,#4a3020)",
+      "imagePrompt": "Sobering historical editorial illustration of the Reconstruction era collapse in the post Civil War American South, a split scene: on the left the hopeful early Reconstruction period showing Black Americans in formal dress arriving at a polling station to vote and one serving in a Congressional chamber, on the right the same polling station now closed and padlocked with a Jim Crow laws sign posted on the door, federal troops marching away in the distance symbolizing the 1877 withdrawal, a ballot box locked behind iron bars, newspaper headlines reading Reconstruction Ends and Compromise of 1877 visible, serious and historically honest illustration conveying the betrayal of constitutional promises, sepia and dark muted tones",
+      "imageAlt": "Early Reconstruction polling station open versus later padlocked under Jim Crow, troops departing",
+      "content": [
+        {
+          "type": "text",
+          "value": "The 13th, 14th, and 15th Amendments were supposed to guarantee freedom, equal protection, and voting rights to formerly enslaved Americans. For a brief period during Reconstruction (1865\u20131877), federal enforcement made these rights real \u2014 Black men voted, held office, and served in Congress."
+        },
+        {
+          "type": "text",
+          "value": "Then it was dismantled. Through a combination of political deals, Supreme Court decisions, and outright terror, the constitutional guarantees of the Reconstruction Amendments were stripped away in practice \u2014 even as they remained in the text of the Constitution."
+        },
+        {
+          "type": "key-box",
+          "label": "The Compromise of 1877",
+          "term": "When Rights Were Traded Away",
+          "definition": "In the disputed 1876 presidential election, Republicans and Southern Democrats struck a deal: Republicans got the presidency (Rutherford Hayes), and in exchange, federal troops were withdrawn from the South. Without enforcement, Reconstruction collapsed and Jim Crow laws replaced it."
+        },
+        {
+          "type": "text",
+          "value": "The Supreme Court played an active role in this failure. In the <em>Slaughterhouse Cases</em> (1873) and <em>United States v. Cruikshank</em> (1876), the Court gutted the 14th Amendment's protections. In <em>Plessy v. Ferguson</em> (1896), it upheld racial segregation as constitutional under the \"separate but equal\" doctrine \u2014 a ruling that stood for 58 years."
+        },
+        {
+          "type": "dyk",
+          "label": "The Lesson",
+          "text": "Reconstruction's failure shows that constitutional rights on paper mean nothing without enforcement. The amendments existed. The rights were not real for most Black Americans for nearly another century. A constitution is only as strong as the will to enforce it."
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "type": "story-flip",
+      "eyebrow": "Chapter 4",
+      "title": "World War I and the Sedition Act: Free Speech in Wartime",
+      "illoColor": "linear-gradient(145deg,#1a2a1a,#2a4a2a)",
+      "imagePrompt": "Historical editorial illustration of World War I era free speech suppression in America 1917 to 1919, a socialist newspaper editor being arrested by federal agents for printing anti-war articles, a crowd of immigrant workers being surveilled and rounded up for speaking against the draft, a courtroom scene with Eugene Debs being sentenced for giving an anti-war speech, the First Amendment text visible in the background being stretched and strained, serious historical illustration showing the tension between national security and civil liberties, muted green and sepia tones, educational and factual",
+      "imageAlt": "WWI era arrests of anti-war speakers, First Amendment strained by Sedition Act enforcement",
+      "content": [
+        {
+          "type": "text",
+          "value": "When the United States entered World War I in 1917, Congress passed the Espionage Act and the Sedition Act \u2014 laws that made it a federal crime to speak or write anything that might discourage military recruitment, criticize the government, or \"obstruct\" the war effort."
+        },
+        {
+          "type": "text",
+          "value": "The result was a sweeping crackdown on free speech unlike anything America had seen since the Alien and Sedition Acts of 1798. Over 2,000 people were prosecuted. Newspapers were shut down. Immigrants were deported for their political views."
+        },
+        {
+          "type": "pull-quote",
+          "quote": "I am opposed to the social system in which we live; that is the reason I am opposed to war.",
+          "cite": "Eugene Debs, socialist leader, sentenced to 10 years for an anti-war speech, 1918"
+        },
+        {
+          "type": "key-box",
+          "label": "Schenck v. United States (1919)",
+          "term": "The \"Clear and Present Danger\" Test",
+          "definition": "The Supreme Court unanimously upheld the Sedition Act convictions. Justice Oliver Wendell Holmes wrote that speech creating a \"clear and present danger\" is not protected. He compared anti-war leaflets to \"falsely shouting fire in a crowded theater.\" The ruling has since been significantly narrowed by later courts."
+        },
+        {
+          "type": "dyk",
+          "label": "Did You Know?",
+          "text": "Eugene Debs ran for president from prison in 1920 \u2014 and received nearly one million votes. President Warren Harding commuted his sentence in 1921, but never fully restored his citizenship rights."
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "type": "drama",
+      "eyebrow": "Chapter 5",
+      "title": "Japanese American Internment: When Fear Overrides Rights",
+      "illoColor": "linear-gradient(145deg,#1a1a2a,#2a2a4a)",
+      "imagePrompt": "Sobering historical editorial illustration of Japanese American internment during World War II, a Japanese American family at their California home being given an evacuation order notice by a government official, their home and business visible behind them, the family dignified and composed despite the injustice, in the background buses taking families to assembly centers, a map showing the internment camps across the western United States, the American flag visible emphasizing the painful contradiction of Americans being imprisoned by their own government, serious and respectful historical illustration without dehumanizing imagery, gray and navy tones",
+      "imageAlt": "Japanese American family receiving internment order, dignified and composed, flag visible behind them",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            {
+              "type": "text",
+              "value": "On February 19, 1942 \u2014 ten weeks after the Japanese attack on Pearl Harbor \u2014 President Franklin Roosevelt signed Executive Order 9066. It authorized the military to forcibly relocate approximately 120,000 people of Japanese descent from the West Coast to internment camps in remote inland areas."
+            },
+            {
+              "type": "text",
+              "value": "About 70,000 of those imprisoned were American citizens. They had committed no crime. There was no individual evidence against any of them. They were imprisoned solely because of their ancestry \u2014 a direct violation of the 5th and 14th Amendment guarantees of due process and equal protection."
+            }
+          ],
+          "right": [
+            {
+              "type": "key-box",
+              "label": "Korematsu v. United States (1944)",
+              "term": "The Supreme Court's Worst Ruling",
+              "definition": "Fred Korematsu, a U.S. citizen, refused to report to an internment camp and was convicted. The Supreme Court upheld his conviction 6-3, ruling that military necessity justified the internment. Justice Robert Jackson's dissent warned the ruling created \"a loaded weapon ready for the hand of any authority that can bring forward a plausible claim of urgent need.\""
+            },
+            {
+              "type": "text",
+              "value": "In 1988, Congress formally apologized and paid reparations of $20,000 to each surviving internee. In 2018, the Supreme Court formally repudiated the Korematsu ruling, calling it \"gravely wrong the day it was decided.\""
+            },
+            {
+              "type": "dyk",
+              "label": "Did You Know?",
+              "text": "No Japanese American was ever convicted of espionage or sabotage during World War II. Meanwhile, German Americans and Italian Americans \u2014 whose ancestral homelands were also at war with the U.S. \u2014 faced no mass internment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "type": "story",
+      "eyebrow": "Chapter 6",
+      "title": "McCarthyism: The Red Scare and the First Amendment",
+      "illoColor": "linear-gradient(145deg,#1a1020,#2a1a40)",
+      "imagePrompt": "Historical editorial illustration of the McCarthyism era 1950 to 1954, Senator Joseph McCarthy at a Senate hearing room pointing accusingly at witnesses, a list of alleged communists visible on a board, frightened government workers, Hollywood actors, and academics being questioned before the House Un-American Activities Committee, newspapers with headlines about Communist threats, people losing their jobs and being blacklisted, Edward R. Murrow at a television camera representing journalism pushing back, serious and historically accurate Cold War era illustration, cold gray and purple tones",
+      "imageAlt": "McCarthy pointing at witnesses in a Senate hearing, blacklisted workers, Murrow at his camera",
+      "content": [
+        {
+          "type": "text",
+          "value": "In the early 1950s, Senator Joseph McCarthy of Wisconsin made a stunning claim: the U.S. government was riddled with Communist spies. With little evidence and great theatricality, he accused hundreds of government employees, military officers, academics, entertainers, and journalists of being Communist sympathizers \u2014 ruining careers and lives in the process."
+        },
+        {
+          "type": "text",
+          "value": "The period known as McCarthyism saw widespread violations of First Amendment rights. People were fired, blacklisted, and imprisoned not for actions they had taken, but for opinions they had held, meetings they had attended, or books they had read. The House Un-American Activities Committee (HUAC) demanded that witnesses name names \u2014 and punished those who refused."
+        },
+        {
+          "type": "pull-quote",
+          "quote": "Have you no sense of decency, sir? At long last, have you left no sense of decency?",
+          "cite": "Army attorney Joseph Welch to Senator McCarthy, June 9, 1954 \u2014 the moment public opinion shifted"
+        },
+        {
+          "type": "key-box",
+          "label": "The First Amendment Under McCarthyism",
+          "term": "Guilt by Association",
+          "definition": "McCarthyism created a climate where First Amendment rights \u2014 free speech, freedom of association, freedom of political belief \u2014 were effectively suspended through social and professional pressure rather than outright law. The government used legal tools like contempt of Congress citations to punish those who refused to name alleged Communists."
+        },
+        {
+          "type": "dyk",
+          "label": "The Fall",
+          "text": "McCarthy's downfall came when he took on the U.S. Army and was exposed on live television. CBS journalist Edward R. Murrow's critical news broadcasts helped turn public opinion. The Senate censured McCarthy in 1954. He died in 1957, largely discredited. The term \"McCarthyism\" now describes any reckless, evidence-free accusation for political gain."
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "type": "story-flip",
+      "eyebrow": "Chapter 7",
+      "title": "Watergate: When the President Became a Criminal",
+      "illoColor": "linear-gradient(145deg,#1a1a10,#3a3a10)",
+      "imagePrompt": "Dramatic historical editorial illustration of the Watergate scandal 1972 to 1974, a multi-scene composition: the Watergate hotel and office complex at night with a flashlight visible through a window showing the break-in, President Nixon at his desk surrounded by recording equipment representing the secret taping system, the Senate Watergate Committee hearing room with senators questioning witnesses on live television, and Nixon boarding the presidential helicopter after his resignation waving a final farewell, newspapers with Watergate headlines visible throughout, dark and serious historical illustration, shadowy yellow and navy tones",
+      "imageAlt": "Watergate break-in, Nixon's secret tapes, Senate hearings, and Nixon's resignation departure",
+      "content": [
+        {
+          "type": "text",
+          "value": "In June 1972, operatives connected to President Richard Nixon's re-election campaign broke into the Democratic National Committee headquarters at the Watergate complex in Washington D.C. to steal documents and plant listening devices. When the break-in was discovered, Nixon did not just deny involvement \u2014 he directed the FBI to stop its investigation and paid hush money to the burglars. The cover-up was worse than the crime."
+        },
+        {
+          "type": "text",
+          "value": "As the Senate investigation unfolded, it was discovered that Nixon had secretly tape-recorded conversations in the Oval Office. When prosecutors subpoenaed the tapes, Nixon refused and fired the special prosecutor in what became known as the \"Saturday Night Massacre.\" The Supreme Court ruled 8-0 that Nixon had to hand over the tapes. He complied \u2014 and the recordings proved his direct involvement in the cover-up."
+        },
+        {
+          "type": "key-box",
+          "label": "Checks and Balances Working",
+          "term": "The System Held",
+          "definition": "Watergate is studied as an example of checks and balances functioning as designed:<br><br>&bull; The free press (Washington Post) investigated and published<br>&bull; Congress exercised its oversight power through the Senate Watergate Committee<br>&bull; The Supreme Court ruled unanimously against the President<br>&bull; Facing certain impeachment and removal, Nixon resigned on August 9, 1974 \u2014 the only U.S. president ever to do so"
+        },
+        {
+          "type": "pull-quote",
+          "quote": "I am not a crook.",
+          "cite": "President Richard Nixon, November 1973 \u2014 contradicted by his own tape recordings months later"
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "type": "story",
+      "eyebrow": "Chapter 8",
+      "title": "After 9/11: Security vs. Liberty",
+      "illoColor": "linear-gradient(145deg,#1a1a20,#2a2a3a)",
+      "imagePrompt": "Serious editorial illustration of the post-September 11 civil liberties debate in America, a balanced scale at the center with security measures on one side and civil liberties on the other, specific scenes around it: the Capitol building where the Patriot Act was rushed through Congress, an airport security checkpoint representing expanded surveillance, a courtroom where detainee rights cases are being argued, newspapers covering the NSA surveillance revelations, the FISA court building representing secret judicial oversight, the illustration is thoughtful and balanced showing both the genuine security threats and the constitutional concerns, serious gray and navy tones",
+      "imageAlt": "Balance scale of security versus liberty after 9/11, with Patriot Act, surveillance, and court scenes",
+      "content": [
+        {
+          "type": "text",
+          "value": "The September 11, 2001 attacks killed nearly 3,000 people and created enormous pressure to prevent future attacks at almost any cost. Within six weeks, Congress passed the USA PATRIOT Act \u2014 a sweeping expansion of government surveillance powers. Much of it was passed with little debate and without members of Congress having time to fully read the bill."
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "1",
+              "text": "<strong>Mass surveillance</strong> \u2014 The NSA collected phone records of virtually every American, revealed by Edward Snowden in 2013. Courts later ruled portions of this program illegal."
+            },
+            {
+              "marker": "2",
+              "text": "<strong>Indefinite detention</strong> \u2014 Enemy combatants were held at Guantanamo Bay without charge or trial. The Supreme Court ruled in <em>Boumediene v. Bush</em> (2008) that detainees have the right to challenge their detention in court."
+            },
+            {
+              "marker": "3",
+              "text": "<strong>Enhanced interrogation</strong> \u2014 The CIA used waterboarding and other techniques that critics called torture. A Senate Intelligence Committee investigation concluded the program was ineffective and violated laws against cruel treatment."
+            },
+            {
+              "marker": "4",
+              "text": "<strong>Warrantless wiretapping</strong> \u2014 President Bush authorized the NSA to conduct surveillance of Americans' communications without court approval. A federal court ruled this violated the Foreign Intelligence Surveillance Act."
+            }
+          ]
+        },
+        {
+          "type": "dyk",
+          "label": "The Tension Continues",
+          "text": "The post-9/11 surveillance programs created legal and constitutional debates that are still not fully resolved. How much privacy must we sacrifice for security? Who decides? Who watches the watchers? These questions have no easy answers \u2014 but the Constitution demands they be answered through law, not executive fiat."
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "type": "drama",
+      "eyebrow": "Chapter 9",
+      "title": "January 6, 2021: An Attack on the Electoral Process",
+      "illoColor": "linear-gradient(145deg,#2a1010,#3a1a10)",
+      "imagePrompt": "Serious and historically significant editorial illustration of January 6 2021, the exterior of the United States Capitol building with the American flag visible, a large crowd gathered outside, broken windows and damaged architectural elements showing the breach of the building, inside the Capitol chambers senators and representatives sheltering while counting electoral votes is disrupted, Vice President Pence at the presiding officer's chair holding the Constitution, Capitol police officers defending the building, the illustration is historically serious and dignified without glorifying the violence, somber and weighty navy and dark red tones",
+      "imageAlt": "Capitol exterior breached on January 6, senators sheltering inside, Pence at the presiding chair",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            {
+              "type": "text",
+              "value": "On January 6, 2021, Congress was meeting in joint session to certify the results of the 2020 presidential election \u2014 a ceremonial but constitutionally required process. President Trump, who had lost the election, had spent weeks claiming the election had been stolen, claims that over 60 courts had rejected for lack of evidence."
+            },
+            {
+              "type": "text",
+              "value": "A rally near the White House preceded a march to the Capitol. A portion of the crowd breached security barriers and entered the Capitol by force, disrupting the certification process for several hours. Five people died in connection with the events. Over 1,200 people were subsequently charged with federal crimes."
+            },
+            {
+              "type": "pull-quote",
+              "quote": "The one role the Vice President has is to open the envelopes and read the results. That's it. He has no authority to reject them.",
+              "cite": "Vice President Mike Pence, in a letter read publicly on January 6, 2021"
+            }
+          ],
+          "right": [
+            {
+              "type": "text",
+              "value": "<strong>The Constitutional Stakes:</strong> The peaceful transfer of power is not just a tradition \u2014 it is a cornerstone of constitutional democracy. The 12th and 20th Amendments set out the certification process. The Vice President's role is ministerial, not discretionary. Attempts to pressure Vice President Pence to reject electoral votes had no constitutional basis."
+            },
+            {
+              "type": "key-box",
+              "label": "Accountability",
+              "term": "Two Impeachments",
+              "definition": "Donald Trump became the only president in U.S. history to be impeached twice. The House impeached him in 2019 (Ukraine) and again on January 13, 2021 \u2014 just one week before his term ended \u2014 for incitement of insurrection. The Senate acquitted him both times, falling short of the two-thirds majority required for conviction."
+            },
+            {
+              "type": "dyk",
+              "label": "The System Held",
+              "text": "Congress reconvened later that same night and certified the electoral results at approximately 3:40 a.m. on January 7, 2021. Dozens of Republican state officials, election workers, judges, and the Justice Department itself had rejected claims of widespread fraud in the election."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "type": "drama",
+      "eyebrow": "Chapter 10",
+      "title": "The Current Era: Accelerated Constitutional Stress",
+      "illoColor": "linear-gradient(145deg,#1a1a2a,#1a2040)",
+      "imagePrompt": "Serious and balanced editorial illustration representing multiple constitutional stress points in the current era 2025, a large courtroom at the center with a judge holding up a court order that is being ignored, surrounding panels show: a detention facility with a padlocked gate and a Congress member being turned away with a No Entry sign, a map of Venezuela and Iran with military symbols and the War Powers Resolution document being set aside, uniformed National Guard troops standing in a city street in front of civilians, a deportation plane at an airport with a stack of unsigned legal documents representing missing due process, the overall mood is serious and constitutionally focused, navy and gold tones, educational illustration",
+      "imageAlt": "Court orders ignored, Congress blocked from ICE facilities, troops in streets, deportation planes",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            {
+              "type": "text",
+              "value": "Beginning in January 2025, the second Trump administration took a series of actions that raised simultaneous constitutional concerns across multiple branches \u2014 at a pace that strained the court system's ability to respond."
+            },
+            {
+              "type": "text",
+              "value": "<strong>Deportations Without Due Process:</strong> Hundreds of people \u2014 including some U.S. legal residents \u2014 were detained and deported to third countries, including El Salvador's CECOT prison, without the immigration hearings required by law. Multiple federal courts ordered deportations halted. Some flights proceeded anyway. A federal judge found the administration in contempt of court for defying a deportation order \u2014 the first such finding against a sitting administration in decades."
+            },
+            {
+              "type": "text",
+              "value": "<strong>Blocking Congressional Oversight of ICE Facilities:</strong> Members of Congress \u2014 who have explicit constitutional authority to conduct oversight of executive branch agencies \u2014 were physically turned away from Immigration and Customs Enforcement detention facilities when attempting to inspect conditions. The Constitution gives Congress broad oversight authority; denying access to elected representatives conducting official oversight has no clear legal basis."
+            },
+            {
+              "type": "pull-quote",
+              "quote": "No court order shall be ignored. No branch of government is above the law.",
+              "cite": "Federal Judge James Boasberg, finding the administration in contempt, 2025"
+            }
+          ],
+          "right": [
+            {
+              "type": "text",
+              "value": "<strong>Ignoring Court Orders and Congressional Subpoenas:</strong> In addition to the deportation contempt finding, the administration publicly questioned whether it was required to comply with rulings from lower federal courts. Senior officials suggested the President could disregard judicial orders he disagreed with \u2014 a position rejected by constitutional scholars across the political spectrum and inconsistent with <em>United States v. Nixon</em> (1974)."
+            },
+            {
+              "type": "text",
+              "value": "<strong>War Powers and Congress:</strong> The administration conducted military strikes against targets in Yemen, authorized operations near Venezuela, and took postures toward Iran \u2014 without seeking the congressional declarations or authorizations required by the War Powers Resolution. Congress, which has the sole constitutional power to declare war, largely did not invoke its enforcement mechanisms, continuing a decades-long pattern of legislative branch deference on military action."
+            },
+            {
+              "type": "text",
+              "value": "<strong>Military Troops on U.S. Streets:</strong> National Guard and active-duty military personnel were deployed to American cities including Los Angeles and Chicago, used in immigration enforcement operations. The Posse Comitatus Act of 1878 restricts the use of federal military forces for domestic law enforcement. Legal challenges to these deployments were filed in multiple federal districts."
+            },
+            {
+              "type": "key-box",
+              "label": "Still Being Decided",
+              "term": "Active Litigation in 2025",
+              "definition": "As of mid-2025, over 200 federal lawsuits challenging administration actions are pending. Courts have issued emergency injunctions in dozens of cases. The Supreme Court has taken up several on expedited schedules. This volume of simultaneous litigation is historically unprecedented \u2014 and the constitutional system is being tested at a pace it was not designed to handle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch11",
+      "type": "ending",
+      "eyebrow": "Summary",
+      "title": "The Constitution Bends \u2014 But Has It Broken?",
+      "illoColor": "linear-gradient(145deg,#1a2744,#243464)",
+      "imagePrompt": "Powerful and hopeful summary illustration showing the Constitution's resilience throughout American history, a tall strong tree representing the Constitution with deep roots labeled We the People, various historical storms visible in the background representing each crisis covered in the book, the tree is battered and shows scars from each storm but stands firm and green, new branches growing representing constitutional renewal and progress, a diverse group of Americans of all eras tending to the tree's roots, the horizon shows clear sky ahead, hopeful and serious, navy blue and gold tones, educational and inspiring",
+      "imageAlt": "Constitution as a resilient tree with historical storm scars, citizens tending its roots, clear horizon",
+      "content": [
+        {
+          "type": "text",
+          "value": "Every generation of Americans has faced a moment when constitutional principles were tested. The record is genuinely mixed. Sometimes the system held \u2014 Watergate ended in resignation, not dictatorship. Sometimes it failed \u2014 Reconstruction was dismantled, Japanese Americans were imprisoned, free speech was crushed during wartime."
+        },
+        {
+          "type": "text",
+          "value": "The honest answer to whether the Constitution has held is: mostly. And the honest explanation for why is: institutions, norms, an independent press, an independent judiciary, and citizens who pushed back."
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "1",
+              "text": "<strong>Civil War</strong> \u2014 Lincoln stretched executive power dramatically. The Union survived. The precedents lingered."
+            },
+            {
+              "marker": "2",
+              "text": "<strong>Reconstruction</strong> \u2014 Constitutional rights were granted and then denied. The law and the reality diverged for a century."
+            },
+            {
+              "marker": "3",
+              "text": "<strong>WWI Sedition Act</strong> \u2014 Free speech was criminalized. The Supreme Court allowed it. Later courts limited the ruling."
+            },
+            {
+              "marker": "4",
+              "text": "<strong>Japanese Internment</strong> \u2014 120,000 Americans imprisoned without cause. Congress apologized 46 years later."
+            },
+            {
+              "marker": "5",
+              "text": "<strong>McCarthyism</strong> \u2014 Careers and lives destroyed on false accusations. The press helped bring it down."
+            },
+            {
+              "marker": "6",
+              "text": "<strong>Watergate</strong> \u2014 A president committed crimes and tried to cover them up. He was forced to resign."
+            },
+            {
+              "marker": "7",
+              "text": "<strong>Post-9/11</strong> \u2014 Emergency powers expanded dramatically. Courts eventually pushed back. Debates continue."
+            },
+            {
+              "marker": "8",
+              "text": "<strong>January 6 and beyond</strong> \u2014 The electoral process was attacked. Certification continued. Courts are still deciding the rest."
+            }
+          ]
+        },
+        {
+          "type": "pull-quote",
+          "quote": "The price of liberty is eternal vigilance.",
+          "cite": "Often attributed to Thomas Jefferson, though the exact source is disputed"
+        },
+        {
+          "type": "the-end",
+          "bookNum": 5,
+          "series": "We the People: A Constitution Series",
+          "hubUrl": "index.html"
+        }
+      ]
+    }
+  ]
+}

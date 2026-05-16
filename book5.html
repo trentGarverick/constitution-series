@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Under Attack — We the People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Under Attack — We the People">
+<meta property="og:description" content="From the Civil War to Watergate to modern controversies, the Constitution has faced moments of crisis. See how it has — and sometimes hasn't — protected American democracy.">
+<meta property="og:image" content="/images/book5-cover.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="768">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root {
+  --navy:    #1B2A4A;
+  --navy2:   #243464;
+  --gold:    #C4882B;
+  --gold2:   #E5AA45;
+  --cream:   #F5EDD6;
+  --parchment: #EDE0C0;
+  --tan:     #D4C5A9;
+  --red:     #8B1A1A;
+  --ink:     #1C1610;
+  --muted:   #7A6F5A;
+  --page-bg: #F2E8D0;
+  --nav-h:   60px;
+  --dot-row: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #0d1520; font-family: 'Lora', serif; color: var(--ink); }
+
+/* ── TOP NAV ── */
+#top-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,.5);
+  border-bottom: 2px solid var(--gold);
+}
+.nav-back {
+  color: var(--gold); text-decoration: none;
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap; transition: color .15s;
+}
+.nav-back:hover { color: var(--gold2); }
+.nav-sep { width: 1px; height: 22px; background: rgba(255,255,255,.2); }
+.nav-series {
+  font-family: 'Cinzel', serif; font-size: .7rem;
+  color: rgba(245,237,214,.5); letter-spacing: .1em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-title {
+  font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700;
+  color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-counter {
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; color: var(--gold); white-space: nowrap;
+}
+.share-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: transparent; border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); border-radius: 2px;
+  font-family: 'Nunito', sans-serif; font-size: .68rem;
+  font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 10px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.share-btn:hover { background: rgba(196,136,43,.15); }
+.share-btn.copied { background: var(--gold); color: #0e1d38; border-color: var(--gold); }
+
+/* ── PROGRESS DOTS ── */
+#dot-nav {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  height: var(--dot-row);
+  background: rgba(27,42,74,.92);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  z-index: 199;
+  border-bottom: 1px solid rgba(196,136,43,.3);
+  flex-wrap: wrap; padding: 0 8px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(245,237,214,.2);
+  border: 1px solid rgba(245,237,214,.3);
+  cursor: pointer; flex-shrink: 0;
+  transition: background .2s, transform .2s;
+}
+.dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+.dot:hover:not(.active) { background: rgba(196,136,43,.5); }
+
+/* ── BOOK CONTAINER ── */
+#book-container {
+  position: fixed;
+  top: calc(var(--nav-h) + var(--dot-row));
+  left: 0; right: 0; bottom: 0;
+}
+
+/* ── ALL PAGES ── */
+.page { display: none; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.page.active { display: flex; }
+
+/* ── COVER PAGE ── */
+.cover-page {
+  flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg,#0e1d38 0%,#1b2a4a 40%,#2a4070 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cover-page::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(196,136,43,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-page .cover-illo {
+  width: 100%; max-height: 55%; object-fit: cover;
+  position: absolute; top: 0; left: 0; right: 0;
+}
+.cover-overlay {
+  position: relative; z-index: 2; margin-top: auto;
+  background: linear-gradient(to top, rgba(14,29,56,.98) 0%, rgba(14,29,56,.85) 70%, transparent 100%);
+  width: 100%; padding: 36px 40px 40px; text-align: center;
+}
+.cover-series-label {
+  font-family: 'Nunito', sans-serif; font-size: .7rem; font-weight: 800;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.cover-book-num {
+  font-family: 'Nunito', sans-serif; font-size: .68rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(245,237,214,.55); margin-bottom: 14px;
+}
+.cover-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 900; color: var(--cream); line-height: 1.12; margin-bottom: 8px;
+}
+.cover-subtitle {
+  font-family: 'Lora', serif; font-size: clamp(.95rem, 2.2vw, 1.3rem);
+  font-style: italic; color: var(--gold2); margin-bottom: 18px;
+}
+.cover-desc {
+  font-family: 'Lora', serif; font-size: clamp(.85rem, 1.8vw, 1rem);
+  color: rgba(245,237,214,.68); line-height: 1.65; max-width: 540px;
+  margin: 0 auto 28px;
+}
+.cover-start-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: #0e1d38;
+  font-family: 'Nunito', sans-serif; font-size: .82rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 2px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.cover-start-btn:hover { background: var(--gold2); transform: scale(1.03); }
+
+/* ── STORY PAGE ── */
+.story-page { flex-direction: row; background: var(--page-bg); }
+.story-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.story-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-page .text-panel { flex: 1; padding: 36px 40px 36px 36px; overflow-y: auto; display: block; background: var(--page-bg); }
+.story-page.flip { flex-direction: row-reverse; }
+.story-page.flip .text-panel { padding: 36px 36px 36px 40px; }
+
+/* ── DRAMA PAGE ── */
+.drama-page { flex-direction: column; background: var(--navy); }
+.drama-page .illo-full { width: 100%; height: 52%; flex-shrink: 0; overflow: hidden; }
+.drama-page .illo-full .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drama-page .drama-text {
+  flex: 1; padding: 32px 48px; overflow-y: auto;
+  background: var(--navy); color: var(--cream); display: block;
+}
+
+/* ── ENDING PAGE ── */
+.ending-page { flex-direction: row; background: var(--page-bg); }
+.ending-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.ending-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ending-page .text-panel { flex: 1; padding: 36px 40px; overflow-y: auto; display: block; }
+
+/* ── TWO-COLUMN LAYOUT ── */
+.two-col { display: flex; gap: 28px; flex-wrap: wrap; }
+.two-col .col { flex: 1; min-width: 220px; }
+
+/* ── TEXT COMPONENTS ── */
+.eyebrow {
+  font-family: 'Nunito', sans-serif; font-size: .65rem; font-weight: 800;
+  letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+}
+.drama-page .eyebrow { color: var(--gold2); }
+
+.chapter-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+  font-weight: 700; color: var(--navy); line-height: 1.18; margin-bottom: 16px;
+}
+.drama-page .chapter-title { color: var(--cream); }
+
+.rule { width: 48px; height: 3px; background: var(--gold); margin-bottom: 18px; border-radius: 1px; }
+.drama-page .rule { background: var(--gold2); }
+
+.body-text { font-family: 'Lora', serif; font-size: clamp(.88rem, 1.6vw, 1rem); line-height: 1.82; color: var(--ink); margin-bottom: .9em; }
+.drama-page .body-text { color: rgba(245,237,214,.88); }
+
+/* Pull quote */
+.pull-quote {
+  border-left: 3px solid var(--gold); background: rgba(196,136,43,.08);
+  padding: 14px 18px; margin: 16px 0; border-radius: 0 3px 3px 0;
+}
+.drama-page .pull-quote { background: rgba(196,136,43,.15); border-left-color: var(--gold2); }
+.pull-quote p {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: clamp(.9rem, 1.7vw, 1.05rem); color: var(--navy2); line-height: 1.6; margin: 0 0 6px;
+}
+.drama-page .pull-quote p { color: var(--cream); }
+.pull-quote cite {
+  font-family: 'Nunito', sans-serif; font-size: .66rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal;
+}
+.drama-page .pull-quote cite { color: var(--gold2); }
+
+/* Key term box */
+.key-box { background: var(--navy); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; }
+.key-box .key-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+}
+.key-box strong { font-family: 'Cinzel', serif; font-size: .95rem; color: var(--cream); display: block; margin-bottom: 4px; }
+.key-box p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: rgba(245,237,214,.82); }
+
+/* Did You Know */
+.dyk { background: var(--red); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; position: relative; overflow: hidden; }
+.dyk::after { content: '?'; position: absolute; right: 12px; top: -4px; font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 900; color: rgba(255,255,255,.1); line-height: 1; }
+.dyk .dyk-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,214,.7); margin-bottom: 5px;
+}
+.dyk p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: var(--cream); position: relative; z-index: 1; }
+
+/* Numbered list */
+.numbered-list { list-style: none; margin: 14px 0; }
+.numbered-list li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: clamp(.82rem, 1.5vw, .95rem); line-height: 1.6; }
+.numbered-list .n {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.drama-page .numbered-list .n { background: var(--gold); color: var(--navy); }
+
+/* Articles mini grid */
+.articles-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.art-mini { background: rgba(27,42,74,.07); border-left: 3px solid var(--navy); padding: 9px 11px; border-radius: 0 2px 2px 0; }
+.art-mini:nth-child(even) { border-left-color: var(--red); }
+.art-mini .art-n { font-family: 'Nunito', sans-serif; font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.art-mini .art-name { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.art-mini .art-desc { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+
+/* Person cards */
+.person-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.person-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 2px solid var(--gold);
+}
+.person-role { font-family: 'Nunito', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.person-name { font-family: 'Cinzel', serif; font-size: .88rem; font-weight: 700; color: var(--navy); }
+.person-desc { font-size: clamp(.78rem, 1.4vw, .88rem); line-height: 1.55; color: var(--muted); }
+
+/* The End block */
+.the-end-block { text-align: center; padding: 24px 20px; margin-top: 8px; }
+.te-label { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+.te-series { font-family: 'Nunito', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.te-next-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--navy); color: var(--gold);
+  font-family: 'Nunito', sans-serif; font-size: .76rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 11px 22px; border-radius: 2px; text-decoration: none; transition: background .2s;
+}
+.te-next-btn:hover { background: var(--navy2); }
+
+/* ── PREV / NEXT ARROWS ── */
+#prev-btn, #next-btn {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 150;
+  background: rgba(27,42,74,.75); border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s, transform .2s;
+  backdrop-filter: blur(4px);
+}
+#prev-btn { left: 10px; }
+#next-btn { right: 10px; }
+#prev-btn:hover, #next-btn:hover { background: rgba(27,42,74,.95); transform: translateY(-50%) scale(1.08); }
+#prev-btn.hidden, #next-btn.hidden { opacity: 0; pointer-events: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .story-page, .story-page.flip, .ending-page { flex-direction: column; }
+  .story-page .illo-panel, .story-page.flip .illo-panel, .ending-page .illo-panel {
+    width: 100%; min-height: 0; height: 42%; flex-shrink: 0;
+  }
+  .story-page .text-panel, .story-page.flip .text-panel, .ending-page .text-panel { padding: 20px 22px; flex: 1; }
+  .drama-page .drama-text { padding: 20px 24px; }
+  .articles-mini { grid-template-columns: 1fr; }
+  #prev-btn { left: 4px; }
+  #next-btn { right: 4px; }
+  .nav-series { display: none; }
+  .two-col { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<img src="images/book5-cover.png?v=1778940567116" alt="Under Attack — We the People" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;">
+
+<nav id="top-nav">
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Series Hub
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-series">We the People</span>
+  <div class="nav-sep"></div>
+  <span class="nav-title">Under Attack</span>
+  <div class="nav-right">
+    <span class="nav-counter" id="nav-counter">1 / 12</span>
+    <button class="share-btn" id="share-btn">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Share
+    </button>
+  </div>
+</nav>
+
+<div id="dot-nav">
+  <div class="dot active" data-page="0" title="Under Attack"></div>
+  <div class="dot" data-page="1" title="Chapter 1"></div>
+  <div class="dot" data-page="2" title="Chapter 2"></div>
+  <div class="dot" data-page="3" title="Chapter 3"></div>
+  <div class="dot" data-page="4" title="Chapter 4"></div>
+  <div class="dot" data-page="5" title="Chapter 5"></div>
+  <div class="dot" data-page="6" title="Chapter 6"></div>
+  <div class="dot" data-page="7" title="Chapter 7"></div>
+  <div class="dot" data-page="8" title="Chapter 8"></div>
+  <div class="dot" data-page="9" title="Chapter 9"></div>
+  <div class="dot" data-page="10" title="Chapter 10"></div>
+  <div class="dot" data-page="11" title="Summary"></div>
+</div>
+
+<button id="prev-btn" class="hidden" aria-label="Previous page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button id="next-btn" aria-label="Next page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="book-container">
+<div class="page cover-page active" data-pg="0">
+  <img src="images/book5-cover.png?v=1778940567116" alt="The Constitution glowing with resilient light against a stormy sky of historical crises" class="page-illo cover-illo" loading="lazy">
+  <div class="cover-overlay">
+    <p class="cover-series-label">★ We the People: A Constitution Series ★</p>
+    <p class="cover-book-num">Book Five</p>
+    <h1 class="cover-title">Under Attack</h1>
+    <p class="cover-subtitle">When the Constitution Has Been Tested</p>
+    <p class="cover-desc">The Constitution has survived a civil war, a president forced to resign, wartime violations of basic rights, and direct attacks on democratic processes. Here is the story of how — and sometimes whether — it held.</p>
+    <button class="cover-start-btn" onclick="goTo(1)">Start Reading <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="1">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#2e3a6e)">
+    <img src="images/book5-ch01.png?v=1778940567116" alt="Constitution as a bridge under storm stress, holding firm with citizens repairing it" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 1</p>
+    <h2 class="chapter-title">What Does "Under Attack" Mean?</h2>
+    <div class="rule"></div>
+    <p class="body-text">A constitution is only as strong as the people and institutions willing to defend it. A document — no matter how brilliantly written — cannot enforce itself. It depends on presidents who obey court rulings, on Congresses that exercise oversight, on judges who rule without fear, and on citizens who demand accountability.</p>
+<p class="body-text">Throughout American history, the Constitution has faced serious challenges. Some came from external threats — wars and national emergencies that created pressure to sacrifice rights for security. Some came from internal failures — when leaders chose power over principle, or when majorities used legal processes to deny rights to minorities.</p>
+<div class="key-box">
+  <p class="key-label">Three Types of Constitutional Crisis</p>
+  <strong>How the Constitution Gets Tested</strong>
+  <p><strong>1. Emergency overreach</strong> — Leaders claim wartime or crisis powers beyond what the Constitution allows.<br><br><strong>2. Defiance of the law</strong> — Government officials refuse to follow court rulings or constitutional limits.<br><br><strong>3. Structural erosion</strong> — Gradual weakening of the checks and balances system through legal but norm-breaking actions.</p>
+</div>
+<p class="body-text">The Founders anticipated this. They built in checks and balances precisely because they knew future leaders would sometimes push beyond their constitutional limits. The question each generation must answer is whether those checks are strong enough — and whether citizens care enough to enforce them.</p>
+<div class="dyk">
+  <p class="dyk-label">Key Principle</p>
+  <p>Constitutional scholars distinguish between a "constitutional crisis" (where the system itself breaks down) and "constitutional stress" (where the system is severely tested but holds). The United States has experienced many of the latter — and, depending on your view, may have approached the former more than once.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="2">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a0a0a,#3a1010)">
+    <img src="images/book5-ch02.png?v=1778940567116" alt="Lincoln studying constitutional documents at night with Civil War division visible through White House windows" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 2</p>
+    <h2 class="chapter-title">The Civil War: The Ultimate Test</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">Nothing in American history tested the Constitution more severely than the Civil War. At its core, the war raised a question the document had never answered: could a state leave the Union? The Southern states said yes. Lincoln said no — and was willing to fight the deadliest war in American history to prove it.</p>
+<p class="body-text"><strong>Lincoln's Constitutional Stretches:</strong> To save the Union, Lincoln took actions of debatable constitutionality. He blockaded Southern ports without a congressional declaration of war. He suspended <em>habeas corpus</em> — the right to challenge unlawful imprisonment — allowing military detention of civilians. He spent money without congressional authorization.</p>
+<div class="pull-quote"><p>Are all the laws but one to go unexecuted, and the government itself go to pieces, lest that one be violated?</p><cite>— Abraham Lincoln, justifying suspension of habeas corpus, 1861</cite></div></div>
+  <div class="col"><div class="key-box">
+  <p class="key-label">Key Term</p>
+  <strong>Habeas Corpus</strong>
+  <p>Latin for "you shall have the body." A legal protection requiring the government to bring a detained person before a court and justify their imprisonment. The Constitution allows its suspension only "in cases of rebellion or invasion" — but says Congress, not the President, has this power.</p>
+</div>
+<p class="body-text"><strong>The Court Pushes Back:</strong> Chief Justice Roger Taney ruled that Lincoln's suspension of habeas corpus was unconstitutional — that only Congress had that power. Lincoln essentially ignored the ruling. It was one of the most direct defiances of a court order by a president in American history.</p>
+<div class="dyk">
+  <p class="dyk-label">The Verdict of History</p>
+  <p>Most historians argue Lincoln's extraordinary actions were justified by the extraordinary circumstances — that the Constitution itself would have ceased to exist if the Union had dissolved. But the precedents he set — executive emergency powers, military detention of civilians — have been cited to justify far more questionable actions since.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="3">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#2a1a10,#4a3020)">
+    <img src="images/book5-ch03.png?v=1778940567116" alt="Early Reconstruction polling station open versus later padlocked under Jim Crow, troops departing" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 3</p>
+    <h2 class="chapter-title">Reconstruction and Its Failure</h2>
+    <div class="rule"></div>
+    <p class="body-text">The 13th, 14th, and 15th Amendments were supposed to guarantee freedom, equal protection, and voting rights to formerly enslaved Americans. For a brief period during Reconstruction (1865–1877), federal enforcement made these rights real — Black men voted, held office, and served in Congress.</p>
+<p class="body-text">Then it was dismantled. Through a combination of political deals, Supreme Court decisions, and outright terror, the constitutional guarantees of the Reconstruction Amendments were stripped away in practice — even as they remained in the text of the Constitution.</p>
+<div class="key-box">
+  <p class="key-label">The Compromise of 1877</p>
+  <strong>When Rights Were Traded Away</strong>
+  <p>In the disputed 1876 presidential election, Republicans and Southern Democrats struck a deal: Republicans got the presidency (Rutherford Hayes), and in exchange, federal troops were withdrawn from the South. Without enforcement, Reconstruction collapsed and Jim Crow laws replaced it.</p>
+</div>
+<p class="body-text">The Supreme Court played an active role in this failure. In the <em>Slaughterhouse Cases</em> (1873) and <em>United States v. Cruikshank</em> (1876), the Court gutted the 14th Amendment's protections. In <em>Plessy v. Ferguson</em> (1896), it upheld racial segregation as constitutional under the "separate but equal" doctrine — a ruling that stood for 58 years.</p>
+<div class="dyk">
+  <p class="dyk-label">The Lesson</p>
+  <p>Reconstruction's failure shows that constitutional rights on paper mean nothing without enforcement. The amendments existed. The rights were not real for most Black Americans for nearly another century. A constitution is only as strong as the will to enforce it.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="4">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2a1a,#2a4a2a)">
+    <img src="images/book5-ch04.png?v=1778940567116" alt="WWI era arrests of anti-war speakers, First Amendment strained by Sedition Act enforcement" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 4</p>
+    <h2 class="chapter-title">World War I and the Sedition Act: Free Speech in Wartime</h2>
+    <div class="rule"></div>
+    <p class="body-text">When the United States entered World War I in 1917, Congress passed the Espionage Act and the Sedition Act — laws that made it a federal crime to speak or write anything that might discourage military recruitment, criticize the government, or "obstruct" the war effort.</p>
+<p class="body-text">The result was a sweeping crackdown on free speech unlike anything America had seen since the Alien and Sedition Acts of 1798. Over 2,000 people were prosecuted. Newspapers were shut down. Immigrants were deported for their political views.</p>
+<div class="pull-quote"><p>I am opposed to the social system in which we live; that is the reason I am opposed to war.</p><cite>— Eugene Debs, socialist leader, sentenced to 10 years for an anti-war speech, 1918</cite></div>
+<div class="key-box">
+  <p class="key-label">Schenck v. United States (1919)</p>
+  <strong>The "Clear and Present Danger" Test</strong>
+  <p>The Supreme Court unanimously upheld the Sedition Act convictions. Justice Oliver Wendell Holmes wrote that speech creating a "clear and present danger" is not protected. He compared anti-war leaflets to "falsely shouting fire in a crowded theater." The ruling has since been significantly narrowed by later courts.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>Eugene Debs ran for president from prison in 1920 — and received nearly one million votes. President Warren Harding commuted his sentence in 1921, but never fully restored his citizenship rights.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="5">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a1a2a,#2a2a4a)">
+    <img src="images/book5-ch05.png?v=1778940567116" alt="Japanese American family receiving internment order, dignified and composed, flag visible behind them" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 5</p>
+    <h2 class="chapter-title">Japanese American Internment: When Fear Overrides Rights</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">On February 19, 1942 — ten weeks after the Japanese attack on Pearl Harbor — President Franklin Roosevelt signed Executive Order 9066. It authorized the military to forcibly relocate approximately 120,000 people of Japanese descent from the West Coast to internment camps in remote inland areas.</p>
+<p class="body-text">About 70,000 of those imprisoned were American citizens. They had committed no crime. There was no individual evidence against any of them. They were imprisoned solely because of their ancestry — a direct violation of the 5th and 14th Amendment guarantees of due process and equal protection.</p></div>
+  <div class="col"><div class="key-box">
+  <p class="key-label">Korematsu v. United States (1944)</p>
+  <strong>The Supreme Court's Worst Ruling</strong>
+  <p>Fred Korematsu, a U.S. citizen, refused to report to an internment camp and was convicted. The Supreme Court upheld his conviction 6-3, ruling that military necessity justified the internment. Justice Robert Jackson's dissent warned the ruling created "a loaded weapon ready for the hand of any authority that can bring forward a plausible claim of urgent need."</p>
+</div>
+<p class="body-text">In 1988, Congress formally apologized and paid reparations of $20,000 to each surviving internee. In 2018, the Supreme Court formally repudiated the Korematsu ruling, calling it "gravely wrong the day it was decided."</p>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>No Japanese American was ever convicted of espionage or sabotage during World War II. Meanwhile, German Americans and Italian Americans — whose ancestral homelands were also at war with the U.S. — faced no mass internment.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="6">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1020,#2a1a40)">
+    <img src="images/book5-ch06.png?v=1778940567116" alt="McCarthy pointing at witnesses in a Senate hearing, blacklisted workers, Murrow at his camera" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 6</p>
+    <h2 class="chapter-title">McCarthyism: The Red Scare and the First Amendment</h2>
+    <div class="rule"></div>
+    <p class="body-text">In the early 1950s, Senator Joseph McCarthy of Wisconsin made a stunning claim: the U.S. government was riddled with Communist spies. With little evidence and great theatricality, he accused hundreds of government employees, military officers, academics, entertainers, and journalists of being Communist sympathizers — ruining careers and lives in the process.</p>
+<p class="body-text">The period known as McCarthyism saw widespread violations of First Amendment rights. People were fired, blacklisted, and imprisoned not for actions they had taken, but for opinions they had held, meetings they had attended, or books they had read. The House Un-American Activities Committee (HUAC) demanded that witnesses name names — and punished those who refused.</p>
+<div class="pull-quote"><p>Have you no sense of decency, sir? At long last, have you left no sense of decency?</p><cite>— Army attorney Joseph Welch to Senator McCarthy, June 9, 1954 — the moment public opinion shifted</cite></div>
+<div class="key-box">
+  <p class="key-label">The First Amendment Under McCarthyism</p>
+  <strong>Guilt by Association</strong>
+  <p>McCarthyism created a climate where First Amendment rights — free speech, freedom of association, freedom of political belief — were effectively suspended through social and professional pressure rather than outright law. The government used legal tools like contempt of Congress citations to punish those who refused to name alleged Communists.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">The Fall</p>
+  <p>McCarthy's downfall came when he took on the U.S. Army and was exposed on live television. CBS journalist Edward R. Murrow's critical news broadcasts helped turn public opinion. The Senate censured McCarthy in 1954. He died in 1957, largely discredited. The term "McCarthyism" now describes any reckless, evidence-free accusation for political gain.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="7">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1a10,#3a3a10)">
+    <img src="images/book5-ch07.png?v=1778940567116" alt="Watergate break-in, Nixon's secret tapes, Senate hearings, and Nixon's resignation departure" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 7</p>
+    <h2 class="chapter-title">Watergate: When the President Became a Criminal</h2>
+    <div class="rule"></div>
+    <p class="body-text">In June 1972, operatives connected to President Richard Nixon's re-election campaign broke into the Democratic National Committee headquarters at the Watergate complex in Washington D.C. to steal documents and plant listening devices. When the break-in was discovered, Nixon did not just deny involvement — he directed the FBI to stop its investigation and paid hush money to the burglars. The cover-up was worse than the crime.</p>
+<p class="body-text">As the Senate investigation unfolded, it was discovered that Nixon had secretly tape-recorded conversations in the Oval Office. When prosecutors subpoenaed the tapes, Nixon refused and fired the special prosecutor in what became known as the "Saturday Night Massacre." The Supreme Court ruled 8-0 that Nixon had to hand over the tapes. He complied — and the recordings proved his direct involvement in the cover-up.</p>
+<div class="key-box">
+  <p class="key-label">Checks and Balances Working</p>
+  <strong>The System Held</strong>
+  <p>Watergate is studied as an example of checks and balances functioning as designed:<br><br>&bull; The free press (Washington Post) investigated and published<br>&bull; Congress exercised its oversight power through the Senate Watergate Committee<br>&bull; The Supreme Court ruled unanimously against the President<br>&bull; Facing certain impeachment and removal, Nixon resigned on August 9, 1974 — the only U.S. president ever to do so</p>
+</div>
+<div class="pull-quote"><p>I am not a crook.</p><cite>— President Richard Nixon, November 1973 — contradicted by his own tape recordings months later</cite></div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="8">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1a20,#2a2a3a)">
+    <img src="images/book5-ch08.png?v=1778940567116" alt="Balance scale of security versus liberty after 9/11, with Patriot Act, surveillance, and court scenes" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 8</p>
+    <h2 class="chapter-title">After 9/11: Security vs. Liberty</h2>
+    <div class="rule"></div>
+    <p class="body-text">The September 11, 2001 attacks killed nearly 3,000 people and created enormous pressure to prevent future attacks at almost any cost. Within six weeks, Congress passed the USA PATRIOT Act — a sweeping expansion of government surveillance powers. Much of it was passed with little debate and without members of Congress having time to fully read the bill.</p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>Mass surveillance</strong> — The NSA collected phone records of virtually every American, revealed by Edward Snowden in 2013. Courts later ruled portions of this program illegal.</span></li>
+  <li><span class="n">2</span><span><strong>Indefinite detention</strong> — Enemy combatants were held at Guantanamo Bay without charge or trial. The Supreme Court ruled in <em>Boumediene v. Bush</em> (2008) that detainees have the right to challenge their detention in court.</span></li>
+  <li><span class="n">3</span><span><strong>Enhanced interrogation</strong> — The CIA used waterboarding and other techniques that critics called torture. A Senate Intelligence Committee investigation concluded the program was ineffective and violated laws against cruel treatment.</span></li>
+  <li><span class="n">4</span><span><strong>Warrantless wiretapping</strong> — President Bush authorized the NSA to conduct surveillance of Americans' communications without court approval. A federal court ruled this violated the Foreign Intelligence Surveillance Act.</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">The Tension Continues</p>
+  <p>The post-9/11 surveillance programs created legal and constitutional debates that are still not fully resolved. How much privacy must we sacrifice for security? Who decides? Who watches the watchers? These questions have no easy answers — but the Constitution demands they be answered through law, not executive fiat.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="9">
+  <div class="illo-full" style="background:linear-gradient(145deg,#2a1010,#3a1a10)">
+    <img src="images/book5-ch09.png?v=1778940567116" alt="Capitol exterior breached on January 6, senators sheltering inside, Pence at the presiding chair" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 9</p>
+    <h2 class="chapter-title">January 6, 2021: An Attack on the Electoral Process</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">On January 6, 2021, Congress was meeting in joint session to certify the results of the 2020 presidential election — a ceremonial but constitutionally required process. President Trump, who had lost the election, had spent weeks claiming the election had been stolen, claims that over 60 courts had rejected for lack of evidence.</p>
+<p class="body-text">A rally near the White House preceded a march to the Capitol. A portion of the crowd breached security barriers and entered the Capitol by force, disrupting the certification process for several hours. Five people died in connection with the events. Over 1,200 people were subsequently charged with federal crimes.</p>
+<div class="pull-quote"><p>The one role the Vice President has is to open the envelopes and read the results. That's it. He has no authority to reject them.</p><cite>— Vice President Mike Pence, in a letter read publicly on January 6, 2021</cite></div></div>
+  <div class="col"><p class="body-text"><strong>The Constitutional Stakes:</strong> The peaceful transfer of power is not just a tradition — it is a cornerstone of constitutional democracy. The 12th and 20th Amendments set out the certification process. The Vice President's role is ministerial, not discretionary. Attempts to pressure Vice President Pence to reject electoral votes had no constitutional basis.</p>
+<div class="key-box">
+  <p class="key-label">Accountability</p>
+  <strong>Two Impeachments</strong>
+  <p>Donald Trump became the only president in U.S. history to be impeached twice. The House impeached him in 2019 (Ukraine) and again on January 13, 2021 — just one week before his term ended — for incitement of insurrection. The Senate acquitted him both times, falling short of the two-thirds majority required for conviction.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">The System Held</p>
+  <p>Congress reconvened later that same night and certified the electoral results at approximately 3:40 a.m. on January 7, 2021. Dozens of Republican state officials, election workers, judges, and the Justice Department itself had rejected claims of widespread fraud in the election.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="10">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a1a2a,#1a2040)">
+    <img src="images/book5-ch10.png?v=1778940567116" alt="Court orders ignored, Congress blocked from ICE facilities, troops in streets, deportation planes" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 10</p>
+    <h2 class="chapter-title">The Current Era: Accelerated Constitutional Stress</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">Beginning in January 2025, the second Trump administration took a series of actions that raised simultaneous constitutional concerns across multiple branches — at a pace that strained the court system's ability to respond.</p>
+<p class="body-text"><strong>Deportations Without Due Process:</strong> Hundreds of people — including some U.S. legal residents — were detained and deported to third countries, including El Salvador's CECOT prison, without the immigration hearings required by law. Multiple federal courts ordered deportations halted. Some flights proceeded anyway. A federal judge found the administration in contempt of court for defying a deportation order — the first such finding against a sitting administration in decades.</p>
+<p class="body-text"><strong>Blocking Congressional Oversight of ICE Facilities:</strong> Members of Congress — who have explicit constitutional authority to conduct oversight of executive branch agencies — were physically turned away from Immigration and Customs Enforcement detention facilities when attempting to inspect conditions. The Constitution gives Congress broad oversight authority; denying access to elected representatives conducting official oversight has no clear legal basis.</p>
+<div class="pull-quote"><p>No court order shall be ignored. No branch of government is above the law.</p><cite>— Federal Judge James Boasberg, finding the administration in contempt, 2025</cite></div></div>
+  <div class="col"><p class="body-text"><strong>Ignoring Court Orders and Congressional Subpoenas:</strong> In addition to the deportation contempt finding, the administration publicly questioned whether it was required to comply with rulings from lower federal courts. Senior officials suggested the President could disregard judicial orders he disagreed with — a position rejected by constitutional scholars across the political spectrum and inconsistent with <em>United States v. Nixon</em> (1974).</p>
+<p class="body-text"><strong>War Powers and Congress:</strong> The administration conducted military strikes against targets in Yemen, authorized operations near Venezuela, and took postures toward Iran — without seeking the congressional declarations or authorizations required by the War Powers Resolution. Congress, which has the sole constitutional power to declare war, largely did not invoke its enforcement mechanisms, continuing a decades-long pattern of legislative branch deference on military action.</p>
+<p class="body-text"><strong>Military Troops on U.S. Streets:</strong> National Guard and active-duty military personnel were deployed to American cities including Los Angeles and Chicago, used in immigration enforcement operations. The Posse Comitatus Act of 1878 restricts the use of federal military forces for domestic law enforcement. Legal challenges to these deployments were filed in multiple federal districts.</p>
+<div class="key-box">
+  <p class="key-label">Still Being Decided</p>
+  <strong>Active Litigation in 2025</strong>
+  <p>As of mid-2025, over 200 federal lawsuits challenging administration actions are pending. Courts have issued emergency injunctions in dozens of cases. The Supreme Court has taken up several on expedited schedules. This volume of simultaneous litigation is historically unprecedented — and the constitutional system is being tested at a pace it was not designed to handle.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page ending-page" data-pg="11">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#243464)">
+    <img src="images/book5-ch11.png?v=1778940567116" alt="Constitution as a resilient tree with historical storm scars, citizens tending its roots, clear horizon" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Summary</p>
+    <h2 class="chapter-title">The Constitution Bends — But Has It Broken?</h2>
+    <div class="rule"></div>
+    <p class="body-text">Every generation of Americans has faced a moment when constitutional principles were tested. The record is genuinely mixed. Sometimes the system held — Watergate ended in resignation, not dictatorship. Sometimes it failed — Reconstruction was dismantled, Japanese Americans were imprisoned, free speech was crushed during wartime.</p>
+<p class="body-text">The honest answer to whether the Constitution has held is: mostly. And the honest explanation for why is: institutions, norms, an independent press, an independent judiciary, and citizens who pushed back.</p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>Civil War</strong> — Lincoln stretched executive power dramatically. The Union survived. The precedents lingered.</span></li>
+  <li><span class="n">2</span><span><strong>Reconstruction</strong> — Constitutional rights were granted and then denied. The law and the reality diverged for a century.</span></li>
+  <li><span class="n">3</span><span><strong>WWI Sedition Act</strong> — Free speech was criminalized. The Supreme Court allowed it. Later courts limited the ruling.</span></li>
+  <li><span class="n">4</span><span><strong>Japanese Internment</strong> — 120,000 Americans imprisoned without cause. Congress apologized 46 years later.</span></li>
+  <li><span class="n">5</span><span><strong>McCarthyism</strong> — Careers and lives destroyed on false accusations. The press helped bring it down.</span></li>
+  <li><span class="n">6</span><span><strong>Watergate</strong> — A president committed crimes and tried to cover them up. He was forced to resign.</span></li>
+  <li><span class="n">7</span><span><strong>Post-9/11</strong> — Emergency powers expanded dramatically. Courts eventually pushed back. Debates continue.</span></li>
+  <li><span class="n">8</span><span><strong>January 6 and beyond</strong> — The electoral process was attacked. Certification continued. Courts are still deciding the rest.</span></li>
+</ul>
+<div class="pull-quote"><p>The price of liberty is eternal vigilance.</p><cite>— Often attributed to Thomas Jefferson, though the exact source is disputed</cite></div>
+<div class="the-end-block">
+  <p class="te-label">End of Book 5</p>
+  <p class="te-series">We the People: A Constitution Series</p>
+  <a href="index.html" class="te-next-btn">Back to Series Hub <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+  </div>
+</div>
+</div>
+
+<script>const pages   = document.querySelectorAll('.page');
+const dots    = document.querySelectorAll('.dot');
+const counter = document.getElementById('nav-counter');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const TOTAL   = pages.length;
+let current   = 0;
+
+function goTo(idx) {
+  if (idx < 0 || idx >= TOTAL) return;
+  pages[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  pages[current].classList.add('active');
+  dots[current].classList.add('active');
+  counter.textContent = (current + 1) + ' / ' + TOTAL;
+  prevBtn.classList.toggle('hidden', current === 0);
+  nextBtn.classList.toggle('hidden', current === TOTAL - 1);
+  pages[current].scrollTo({ top: 0 });
+  window.scrollTo({ top: 0 });
+}
+
+window.goTo = goTo;
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.page)));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+
+let touchX = null;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = touchX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 55) goTo(dx > 0 ? current + 1 : current - 1);
+  touchX = null;
+}, { passive: true });
+
+goTo(0);
+
+// Share button
+const shareBtn = document.getElementById('share-btn');
+if (shareBtn) {
+  shareBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      shareBtn.classList.add('copied');
+      shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied!';
+      setTimeout(() => {
+        shareBtn.classList.remove('copied');
+        shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Share';
+      }, 2000);
+    });
+  });
+}
+</script>
+</body>
+</html>

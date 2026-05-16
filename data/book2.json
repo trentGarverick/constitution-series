@@ -1,0 +1,290 @@
+{
+  "chapters": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "imagePrompt": "Dramatic editorial illustration of the Bill of Rights parchment document glowing with golden light on a wooden desk, quill pen and inkwell beside it, a crowd of diverse colonial Americans gathered outside a courthouse in the background listening to someone read the document aloud, expressions of relief and hope on their faces, American flag and liberty bell visible, rich navy blue and gold color palette, powerful and historic atmosphere for middle school educational book",
+      "imageAlt": "The Bill of Rights parchment glowing, colonists gathered to hear it read aloud",
+      "seriesLabel": "We the People: A Constitution Series",
+      "bookNum": "Book Two",
+      "title": "The Bill of Rights",
+      "subtitle": "Your First Ten Freedoms",
+      "description": "The Constitution was finished — but many Americans refused to accept it. The price of their approval? A list of guaranteed freedoms that would change everything."
+    },
+    {
+      "id": "ch01",
+      "type": "story",
+      "eyebrow": "Chapter 1",
+      "title": "What Is the Bill of Rights?",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e4a8e)",
+      "imagePrompt": "Editorial illustration showing the Bill of Rights parchment document as the centerpiece, surrounded by symbols of the ten freedoms it protects: a torch of free speech, a church and mosque side by side for religious freedom, a printing press, people peacefully gathered in a town square, a courtroom with a fair trial in progress, all rendered in detailed watercolor and ink style, warm gold and navy blue tones, historically accurate colonial American setting, educational and inspiring",
+      "imageAlt": "Bill of Rights surrounded by symbols of the ten freedoms it protects",
+      "content": [
+        { "type": "text", "value": "Imagine the government could search your home without a reason. Imagine you could be thrown in jail with no trial, no lawyer, and no explanation. Imagine the local newspaper could be shut down for criticizing the president. Without the Bill of Rights, all of that would be perfectly legal under the Constitution." },
+        { "type": "text", "value": "The Bill of Rights is the name given to the first ten amendments to the U.S. Constitution. Ratified on December 15, 1791 — just two years after the Constitution took effect — these ten amendments guarantee specific freedoms that the government cannot take away." },
+        { "type": "key-box", "label": "Key Term", "term": "Bill of Rights", "definition": "The first ten amendments to the U.S. Constitution, ratified December 15, 1791. They protect individual freedoms from government overreach, including freedom of speech, religion, and the press, as well as the rights of people accused of crimes." },
+        { "type": "text", "value": "Together, they form one of the most important documents in American history — and one that directly affects your life every single day." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The Bill of Rights wasn't part of the original Constitution. It was added two years later as the result of a political fight that nearly prevented the Constitution from being ratified at all." }
+      ]
+    },
+    {
+      "id": "ch02",
+      "type": "story-flip",
+      "eyebrow": "Chapter 2",
+      "title": "The Fight to Add It: Anti-Federalists vs. Federalists",
+      "illoColor": "linear-gradient(145deg,#3a1a10,#6a3020)",
+      "imagePrompt": "Tense editorial illustration of a colonial town hall meeting with two passionate groups facing each other, Federalists holding copies of the Federalist Papers arguing on one side, Anti-Federalists led by figures like Patrick Henry gesturing forcefully on the other side, a banner reading No Bill of Rights No Ratification visible in the crowd, colonial meeting hall with wooden benches and candlelight, expressions of heated debate and genuine concern, warm amber and shadow tones conveying drama and historical importance",
+      "imageAlt": "Federalists and Anti-Federalists in heated debate over the Bill of Rights",
+      "content": [
+        { "type": "text", "value": "When the Constitution was presented to the states for ratification in 1787, a powerful group called the <strong>Anti-Federalists</strong> had one major complaint: it didn't protect individual rights. The Constitution created a strong national government — but said almost nothing about what that government <em>couldn't</em> do to ordinary people." },
+        { "type": "pull-quote", "quote": "What can avail your specious, imaginary balances, your rope-dancing, chain-rattling, ridiculous ideal checks and balances?", "cite": "Patrick Henry, Anti-Federalist leader, 1788" },
+        { "type": "text", "value": "Patrick Henry of Virginia thundered against it. George Mason — who had written Virginia's Declaration of Rights — refused to sign the Constitution precisely because it lacked a bill of rights. Several states agreed to ratify only on the condition that a bill of rights would be added immediately." },
+        { "type": "key-box", "label": "Two Sides", "term": "The Core Disagreement", "definition": "<strong>Federalists</strong> argued that listing rights was dangerous — if you forgot to list one, the government could claim it didn't exist. <strong>Anti-Federalists</strong> argued the opposite: without a written list, the government would assume it could do anything not explicitly forbidden." },
+        { "type": "text", "value": "The Federalists won the ratification fight — but they made a promise. James Madison, the Constitution's primary author, personally committed to writing a bill of rights as one of his first acts in Congress." }
+      ]
+    },
+    {
+      "id": "ch03",
+      "type": "drama",
+      "eyebrow": "Chapter 3",
+      "title": "Madison Writes the Bill of Rights",
+      "illoColor": "linear-gradient(145deg,#1a1a30,#2a2a50)",
+      "imagePrompt": "Compelling illustration of James Madison at his desk in the first Congress chamber in New York City 1789, surrounded by stacks of proposed amendments and letters from citizens, he holds a quill pen and studies a long handwritten list he is condensing and refining, other Congress members visible in the gallery debating and gesturing, sunlight streaming through tall windows onto the historic document being created, sense of careful deliberate craft and historic importance, sepia and gold tones",
+      "imageAlt": "James Madison at his desk in Congress refining and writing the Bill of Rights amendments",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "James Madison got to work immediately. He collected over 200 proposed amendments from the state ratifying conventions and sorted through them, looking for the most important protections. He condensed them into 17 proposed amendments and presented them to Congress in June 1789." },
+            { "type": "text", "value": "Congress debated, combined, and revised Madison's proposals. They trimmed the list to 12 amendments and sent them to the states. Ten were ratified. Those ten became what we now call the Bill of Rights." }
+          ],
+          "right": [
+            { "type": "dyk", "label": "Did You Know?", "text": "Two of Madison's original 12 proposed amendments were NOT ratified in 1791. One of them — dealing with Congressional pay raises — was finally ratified 202 years later in 1992, becoming the 27th Amendment." },
+            { "type": "pull-quote", "quote": "The people shall not be deprived or abridged of their right to speak, to write, or to publish their sentiments.", "cite": "James Madison's original draft language, 1789" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "type": "story",
+      "eyebrow": "The First Amendment",
+      "title": "Five Freedoms in One",
+      "illoColor": "linear-gradient(145deg,#3a1010,#6a2020)",
+      "imagePrompt": "Vibrant editorial illustration celebrating the First Amendment freedoms, five symbolic scenes arranged together: a person speaking passionately at a podium for free speech, diverse people entering different houses of worship for religious freedom, a journalist holding a newspaper press for freedom of the press, a peaceful crowd marching with signs for freedom of assembly, and a citizen presenting a petition to a government official for right to petition, all rendered in warm gold and red tones, dynamic and inspiring, educational illustration for middle school",
+      "imageAlt": "Five First Amendment freedoms illustrated: speech, religion, press, assembly, petition",
+      "content": [
+        { "type": "text", "value": "The First Amendment packs five separate freedoms into a single sentence — and it may be the most important sentence in American law." },
+        { "type": "numbered-list", "items": [
+          { "marker": "1", "text": "<strong>Freedom of Religion</strong> — The government cannot establish an official religion or stop you from practicing your own" },
+          { "marker": "2", "text": "<strong>Freedom of Speech</strong> — The government cannot punish you for what you say, including criticism of the government itself" },
+          { "marker": "3", "text": "<strong>Freedom of the Press</strong> — The government cannot censor or shut down newspapers, websites, or other media" },
+          { "marker": "4", "text": "<strong>Freedom of Assembly</strong> — The government cannot stop people from gathering peacefully" },
+          { "marker": "5", "text": "<strong>Freedom to Petition</strong> — Citizens have the right to ask the government to fix problems" }
+        ]},
+        { "type": "dyk", "label": "Real World", "text": "Freedom of speech doesn't protect everything. You can't make a \"true threat\" against someone, incite immediate violence, or commit fraud. The Supreme Court has spent over 200 years defining exactly where the lines are." },
+        { "type": "pull-quote", "quote": "Congress shall make no law respecting an establishment of religion, or prohibiting the free exercise thereof; or abridging the freedom of speech, or of the press...", "cite": "The First Amendment, 1791" }
+      ]
+    },
+    {
+      "id": "ch05",
+      "type": "story-flip",
+      "eyebrow": "The Second Amendment",
+      "title": "The Right to Bear Arms",
+      "illoColor": "linear-gradient(145deg,#1a2e1a,#2a4a2a)",
+      "imagePrompt": "Historical editorial illustration depicting the Second Amendment in its original colonial context, a colonial militia of farmers and tradespeople drilling on a village green with muskets, a Revolutionary War era scene showing citizen soldiers defending their community, in the background a map of the new United States with its state militias highlighted, a formal document with the Second Amendment text visible, serious and historically accurate watercolor and ink style, muted greens and browns of colonial America",
+      "imageAlt": "Colonial militia drilling on a village green, citizen soldiers in Revolutionary War era",
+      "content": [
+        { "type": "text", "value": "The Second Amendment is one of the most debated sentences in American history: <em>\"A well regulated Militia, being necessary to the security of a free State, the right of the people to keep and bear Arms, shall not be infringed.\"</em>" },
+        { "type": "text", "value": "To understand it, you have to understand 1791. The Founders had just fought a revolution partly because Britain tried to seize colonial weapons. They had no standing army — defense depended on citizen militias. Guaranteeing the right to bear arms was, to them, essential to preventing tyranny." },
+        { "type": "key-box", "label": "Key Debate", "term": "What Does It Actually Mean?", "definition": "For most of U.S. history, courts ruled the Second Amendment only protected militia service. In 2008, the Supreme Court ruled in <em>District of Columbia v. Heller</em> that it also protects an individual's right to own firearms for self-defense — but that reasonable regulations are still permitted." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The Second Amendment is the only amendment in the Bill of Rights that includes a reason for its existence — \"a well regulated Militia, being necessary to the security of a free State.\" That preamble is at the heart of every debate about what the amendment really means." }
+      ]
+    },
+    {
+      "id": "ch06",
+      "type": "drama",
+      "eyebrow": "The Third Amendment",
+      "title": "No Soldiers in Your Home",
+      "illoColor": "linear-gradient(145deg,#1a1a2a,#2a2a4a)",
+      "imagePrompt": "Historical editorial illustration depicting the Third Amendment context, a colonial American family in their home looking alarmed as British redcoat soldiers demand entry and lodging, the family patriarch standing in the doorway refusing entry and pointing to a document of rights, children and family members visible inside the warm home behind him, outside on the street more soldiers are visible being turned away from other homes, dramatic tension between individual rights and military power, colonial American architectural setting, warm interior lighting contrasting cold exterior",
+      "imageAlt": "Colonial family refusing entry to British soldiers demanding lodging in their home",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "The Third Amendment may be the least controversial in the entire Bill of Rights: <em>\"No Soldier shall, in time of peace be quartered in any house, without the consent of the Owner, nor in time of war, but in a manner to be prescribed by law.\"</em>" },
+            { "type": "text", "value": "It has never been the subject of a major Supreme Court case. In modern life, it rarely comes up. But in 1791, it addressed one of the most hated abuses of British rule." }
+          ],
+          "right": [
+            { "type": "key-box", "label": "Historical Context", "term": "The Quartering Acts", "definition": "Britain passed laws in 1765 and 1774 forcing American colonists to house and feed British soldiers in their own homes — at the colonists' expense. This was one of the specific grievances listed in the Declaration of Independence." },
+            { "type": "dyk", "label": "Did You Know?", "text": "The Third Amendment is the only amendment in the Bill of Rights that has never directly formed the basis of a Supreme Court ruling. But legal scholars argue it reflects a broader principle of privacy and personal sanctuary that echoes through many other rights." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "type": "story",
+      "eyebrow": "The Fourth Amendment",
+      "title": "Your Right to Privacy",
+      "illoColor": "linear-gradient(145deg,#2a1a3a,#4a2a6a)",
+      "imagePrompt": "Editorial illustration showing the Fourth Amendment in action across different eras, on the left a colonial official with a general warrant demanding entry to a colonial home while the homeowner protests, on the right a modern scene of a judge reviewing a warrant application before police can search a home, in the center the Fourth Amendment text on parchment, connecting past and present protections of privacy and personal space, serious educational illustration, deep purple and navy tones, historically detailed and contemporary elements side by side",
+      "imageAlt": "Fourth Amendment across time: colonial warrant abuse and modern warrant requirement",
+      "content": [
+        { "type": "text", "value": "The Fourth Amendment protects you from unreasonable searches and seizures: <em>\"The right of the people to be secure in their persons, houses, papers, and effects, against unreasonable searches and seizures, shall not be violated.\"</em>" },
+        { "type": "text", "value": "Before the Revolution, British officials used \"general warrants\" — blank permission slips that let them search anyone, anywhere, for any reason. The Fourth Amendment was a direct response: the government must have a specific reason, and usually a judge's approval, before it can search you or your property." },
+        { "type": "numbered-list", "items": [
+          { "marker": "★", "text": "Police generally need a <strong>warrant</strong> to search your home — a judge must approve it first" },
+          { "marker": "★", "text": "The warrant must describe specifically what they're looking for" },
+          { "marker": "★", "text": "Evidence gathered illegally usually can't be used against you in court" },
+          { "marker": "★", "text": "There are exceptions — including searches at borders and airports" }
+        ]},
+        { "type": "dyk", "label": "Modern Challenge", "text": "Does the Fourth Amendment protect your phone? Your texts? Your location data? The Supreme Court has been wrestling with these questions for years. In 2018, it ruled that police generally need a warrant to access your cell phone location history." }
+      ]
+    },
+    {
+      "id": "ch08",
+      "type": "story-flip",
+      "eyebrow": "The Fifth Amendment",
+      "title": "You Don't Have to Talk",
+      "illoColor": "linear-gradient(145deg,#1a2a2a,#2a4a4a)",
+      "imagePrompt": "Editorial illustration of the Fifth Amendment rights in a colonial and modern courtroom context, a colonial American defendant standing before a court with a lawyer protecting them from self-incrimination, alongside this a symbolic diagram showing the five key protections of the Fifth Amendment as interconnected shields: grand jury, double jeopardy, self-incrimination, due process, eminent domain, the courtroom is historically detailed with wooden paneling and formal colonial dress, serious and educational, teal and navy tones",
+      "imageAlt": "Fifth Amendment protections illustrated in a colonial courtroom with five rights shown as shields",
+      "content": [
+        { "type": "text", "value": "When you hear someone say \"I plead the Fifth,\" they're invoking one of the most powerful protections in the Bill of Rights. The Fifth Amendment contains five distinct protections — and together they ensure the government cannot simply force a conviction." },
+        { "type": "numbered-list", "items": [
+          { "marker": "1", "text": "<strong>Grand Jury</strong> — For serious federal crimes, a group of citizens must agree there's enough evidence before you can even be put on trial" },
+          { "marker": "2", "text": "<strong>No Double Jeopardy</strong> — You cannot be tried twice for the same crime after being found not guilty" },
+          { "marker": "3", "text": "<strong>No Self-Incrimination</strong> — You cannot be forced to testify against yourself. You have the right to stay silent." },
+          { "marker": "4", "text": "<strong>Due Process</strong> — The government must follow fair, established legal procedures before taking your life, liberty, or property" },
+          { "marker": "5", "text": "<strong>Eminent Domain</strong> — If the government takes your property for public use, it must pay you fair market value" }
+        ]},
+        { "type": "pull-quote", "quote": "No person shall be compelled in any criminal case to be a witness against himself.", "cite": "Fifth Amendment, 1791" },
+        { "type": "dyk", "label": "Did You Know?", "text": "The famous Miranda warning — \"You have the right to remain silent\" — that police recite before an arrest is directly rooted in the Fifth Amendment's protection against self-incrimination, established by the Supreme Court in 1966." }
+      ]
+    },
+    {
+      "id": "ch09",
+      "type": "story",
+      "eyebrow": "The Sixth Amendment",
+      "title": "Your Right to a Fair Trial",
+      "illoColor": "linear-gradient(145deg,#2a1a10,#4a3020)",
+      "imagePrompt": "Editorial illustration of a fair trial in a colonial American courtroom, a defendant standing with a lawyer beside them, twelve jurors seated in the jury box, a judge presiding fairly, witnesses being sworn in, the accused facing their accusers directly in an open and public proceeding, the atmosphere is formal but just, warm amber courtroom lighting with detailed colonial architectural woodwork, the illustration conveys the fundamental fairness and dignity of the legal process guaranteed by the Sixth Amendment, educational watercolor and ink style",
+      "imageAlt": "Colonial courtroom with defendant, lawyer, jury, and judge — a fair and public trial",
+      "content": [
+        { "type": "text", "value": "The Sixth Amendment guarantees that if the government accuses you of a crime, the process must be fair. Before the Revolution, British authorities could imprison colonists indefinitely, deny them lawyers, and hold secret trials. The Sixth Amendment was written specifically to prevent that." },
+        { "type": "numbered-list", "items": [
+          { "marker": "1", "text": "<strong>Speedy Trial</strong> — The government cannot keep you waiting in jail indefinitely before putting you on trial" },
+          { "marker": "2", "text": "<strong>Public Trial</strong> — Trials must be open — secret courts are not allowed" },
+          { "marker": "3", "text": "<strong>Impartial Jury</strong> — You have the right to be judged by a fair jury from your community" },
+          { "marker": "4", "text": "<strong>Informed of Charges</strong> — You must be told exactly what you are accused of" },
+          { "marker": "5", "text": "<strong>Confront Witnesses</strong> — You have the right to hear and challenge the evidence against you" },
+          { "marker": "6", "text": "<strong>Right to an Attorney</strong> — You have the right to a lawyer. If you can't afford one, the government must provide one." }
+        ]},
+        { "type": "dyk", "label": "Landmark Case", "text": "The right to a government-provided lawyer wasn't fully guaranteed until 1963, when the Supreme Court ruled in <em>Gideon v. Wainwright</em> that states must provide attorneys to defendants who can't afford them — a decision that transformed criminal justice in America." }
+      ]
+    },
+    {
+      "id": "ch10",
+      "type": "story-flip",
+      "eyebrow": "The Seventh Amendment",
+      "title": "Civil Trials and the Right to a Jury",
+      "illoColor": "linear-gradient(145deg,#1a2a1a,#2a4a2a)",
+      "imagePrompt": "Editorial illustration of a civil trial in colonial America, two parties in a property dispute standing before a jury of twelve colonial citizens who are deliberating seriously, a judge presiding from an elevated bench, documents and maps showing the disputed land spread on a table, the scene conveys the importance of having ordinary citizens decide disputes between private parties rather than just judges or government officials, warm colonial courtroom setting with wooden benches and candlelight, educational watercolor and ink illustration",
+      "imageAlt": "Colonial civil trial with jury deliberating a property dispute between two parties",
+      "content": [
+        { "type": "text", "value": "While the Sixth Amendment covers criminal trials, the Seventh Amendment covers civil cases — lawsuits between private individuals or organizations. It preserves the right to a jury trial in federal civil cases where the amount in dispute exceeds twenty dollars." },
+        { "type": "key-box", "label": "Key Distinction", "term": "Criminal vs. Civil Cases", "definition": "<strong>Criminal cases</strong> are brought by the government against someone accused of breaking a law. <strong>Civil cases</strong> are disputes between private parties — over contracts, property, injuries, and more. Both can involve juries." },
+        { "type": "text", "value": "The Founders considered jury trials in civil cases essential. In colonial times, British judges — not juries — often decided property disputes, and those judges answered to the Crown. An ordinary jury of citizens was seen as a safeguard against corrupt or politically motivated judges." },
+        { "type": "text", "value": "The Seventh Amendment also prevents judges from simply overturning a jury's factual findings. Once a jury decides what happened, a judge cannot substitute their own view of the facts — only legal errors can be reviewed on appeal." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The Seventh Amendment's twenty-dollar threshold has never been adjusted for inflation. In today's money, that would be over $700. But courts have interpreted it to apply to all significant civil disputes, not just those worth exactly twenty dollars." }
+      ]
+    },
+    {
+      "id": "ch11",
+      "type": "drama",
+      "eyebrow": "The Eighth Amendment",
+      "title": "No Cruel and Unusual Punishment",
+      "illoColor": "linear-gradient(145deg,#2a1010,#4a1a1a)",
+      "imagePrompt": "Serious educational editorial illustration about the Eighth Amendment, showing the concept of proportional justice: on one side historical scenes of disproportionate punishments being rejected, on the other side a balanced scale of justice with fair and measured sentencing, a judge thoughtfully considering proportionality, the Eighth Amendment text visible on parchment, the illustration conveys the principle that punishment must fit the crime and that human dignity must be respected, dignified and serious tone without graphic content, deep red and navy tones, historical watercolor style",
+      "imageAlt": "Scales of justice representing proportional punishment and the Eighth Amendment principle",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "The Eighth Amendment contains three protections: no excessive bail, no excessive fines, and no cruel and unusual punishment. Of these, the prohibition on cruel and unusual punishment has generated the most debate and the most Supreme Court cases." },
+            { "type": "text", "value": "The phrase \"cruel and unusual\" comes almost word-for-word from the English Bill of Rights of 1689. The Founders included it to ensure that punishments would be proportional to crimes — and that the government could not torture or dehumanize those it punished." }
+          ],
+          "right": [
+            { "type": "key-box", "label": "Evolving Standard", "term": "What Is \"Cruel and Unusual\"?", "definition": "The Supreme Court has ruled that the Eighth Amendment must be interpreted according to \"evolving standards of decency.\" What seemed acceptable in 1791 may not be acceptable today. The Court has used this standard to limit the death penalty for juveniles and people with intellectual disabilities." },
+            { "type": "dyk", "label": "Landmark Case", "text": "In 2005, the Supreme Court ruled in <em>Roper v. Simmons</em> that executing someone for a crime committed when they were under 18 violates the Eighth Amendment — even if the crime was murder." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "type": "story",
+      "eyebrow": "The Ninth Amendment",
+      "title": "Rights Beyond the List",
+      "illoColor": "linear-gradient(145deg,#1a1a3a,#2a2a6a)",
+      "imagePrompt": "Thoughtful editorial illustration representing the Ninth Amendment concept that rights are not limited to those listed, a large parchment scroll showing the Bill of Rights with the nine listed amendments visible, but surrounding the scroll are dozens of glowing unlisted rights represented as golden light emanating outward, a colonial scholar or statesman gesturing broadly at the space beyond the written list suggesting the rights of the people extend far beyond what is written, philosophical and illuminating, deep indigo and gold tones, educational watercolor illustration",
+      "imageAlt": "Bill of Rights scroll with golden light representing unlisted rights extending beyond the written text",
+      "content": [
+        { "type": "text", "value": "The Ninth Amendment solves a philosophical problem that Madison identified when writing the Bill of Rights. He worried that creating a specific list of rights would be dangerous — people might assume that if a right wasn't listed, it didn't exist." },
+        { "type": "pull-quote", "quote": "The enumeration in the Constitution, of certain rights, shall not be construed to deny or disparage others retained by the people.", "cite": "Ninth Amendment, 1791" },
+        { "type": "text", "value": "In plain language: just because a right isn't written down doesn't mean you don't have it. The list in the Bill of Rights is not meant to be complete. The people retain rights that aren't specifically named anywhere in the Constitution." },
+        { "type": "key-box", "label": "Key Case", "term": "Griswold v. Connecticut (1965)", "definition": "The Supreme Court used the Ninth Amendment, along with others, to establish a constitutional right to privacy — even though the word \"privacy\" appears nowhere in the Constitution. This case later formed the foundation for landmark decisions on personal liberty." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The Ninth Amendment is one of the least cited but most philosophically significant amendments. It represents the Founders' acknowledgment that they couldn't predict every freedom worth protecting — so they built in a safety net for rights they hadn't thought of yet." }
+      ]
+    },
+    {
+      "id": "ch13",
+      "type": "story-flip",
+      "eyebrow": "The Tenth Amendment",
+      "title": "Power to the States — and the People",
+      "illoColor": "linear-gradient(145deg,#1a2a1a,#2a4a3a)",
+      "imagePrompt": "Editorial illustration representing the Tenth Amendment and the division of power between federal and state governments, a visual diagram showing the federal government represented by the Capitol building on one side, thirteen then fifty state capitol buildings on the other side, arrows showing different powers flowing to each level, ordinary citizens at the center and bottom as the foundation of all power, a balance and clarity to the illustration conveying federalism and limited government, gold and green tones, educational and clear, colonial and modern American architectural elements",
+      "imageAlt": "Federal and state government buildings with arrows showing divided powers, citizens at the foundation",
+      "content": [
+        { "type": "text", "value": "The Tenth Amendment is the final statement of the Bill of Rights — and it's a deliberate boundary: <em>\"The powers not delegated to the United States by the Constitution, nor prohibited by it to the States, are reserved to the States respectively, or to the people.\"</em>" },
+        { "type": "text", "value": "In other words: if the Constitution doesn't specifically give a power to the federal government, that power belongs to the states or the people. It is the constitutional foundation of <strong>federalism</strong> — the idea that power is divided between national and state governments." },
+        { "type": "key-box", "label": "Key Term", "term": "Federalism", "definition": "A system of government in which power is divided between a central authority and smaller regional units (like states). The Tenth Amendment protects this division by limiting what the federal government can do." },
+        { "type": "numbered-list", "items": [
+          { "marker": "★", "text": "Federal powers: national defense, foreign policy, currency, interstate commerce" },
+          { "marker": "★", "text": "State powers: education, local law enforcement, marriage laws, driver's licenses" },
+          { "marker": "★", "text": "Shared powers: taxation, infrastructure, courts" }
+        ]},
+        { "type": "dyk", "label": "Did You Know?", "text": "The Tenth Amendment has been invoked in debates over everything from marijuana legalization to same-sex marriage to COVID-19 restrictions. States frequently use it to argue that the federal government has overstepped its constitutional boundaries." }
+      ]
+    },
+    {
+      "id": "ch14",
+      "type": "ending",
+      "eyebrow": "Summary",
+      "title": "Ten Amendments, One Promise",
+      "illoColor": "linear-gradient(145deg,#1a2744,#243464)",
+      "imagePrompt": "Inspiring full-bleed illustration showing the Bill of Rights as a living document across American history, the original parchment glowing at the center, surrounding it are scenes showing the Bill of Rights protecting Americans across different eras: a civil rights marcher protected by the First Amendment, a defendant protected in court by the Sixth Amendment, a family safe in their home protected by the Fourth Amendment, diverse modern Americans of all backgrounds benefiting from these protections, the American flag waving above, hopeful and empowering, the message that these ten amendments protect everyone",
+      "imageAlt": "The Bill of Rights protecting diverse Americans across history and into the present day",
+      "content": [
+        { "type": "text", "value": "Ten amendments. 462 words. And yet the Bill of Rights has done something extraordinary: it has stood between ordinary Americans and government overreach for over 230 years." },
+        { "type": "text", "value": "It protects the things that matter most — what you believe, what you say, where you worship, how you're treated if accused of a crime. It was imperfect when written, debated ever since, and constantly reinterpreted. But the core promise has held." },
+        { "type": "numbered-list", "items": [
+          { "marker": "1st", "text": "Speech, Religion, Press, Assembly, Petition" },
+          { "marker": "2nd", "text": "Right to Bear Arms" },
+          { "marker": "3rd", "text": "No Quartering of Soldiers" },
+          { "marker": "4th", "text": "No Unreasonable Searches" },
+          { "marker": "5th", "text": "Rights of the Accused — Including Silence" },
+          { "marker": "6th", "text": "Right to a Fair and Speedy Trial" },
+          { "marker": "7th", "text": "Civil Trial by Jury" },
+          { "marker": "8th", "text": "No Cruel and Unusual Punishment" },
+          { "marker": "9th", "text": "Unlisted Rights Are Still Rights" },
+          { "marker": "10th", "text": "Powers Not Given to the Federal Government Belong to the States and People" }
+        ]},
+        { "type": "pull-quote", "quote": "The Bill of Rights is a born rebel. It reeks of revolution. It is the one guarantee that an American may stand up and speak his mind without fear.", "cite": "Frank I. Cobb, journalist" },
+        { "type": "the-end", "bookNum": 2, "series": "We the People: A Constitution Series", "hubUrl": "index.html" }
+      ]
+    }
+  ]
+}

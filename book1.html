@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Born in Philadelphia — We the People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Born in Philadelphia — We the People">
+<meta property="og:description" content="The summer of 1787 changed everything. Discover why the Founders scrapped their first government, who gathered in secret, and how they built a document meant to last forever.">
+<meta property="og:image" content="/images/book1-cover.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="768">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root {
+  --navy:    #1B2A4A;
+  --navy2:   #243464;
+  --gold:    #C4882B;
+  --gold2:   #E5AA45;
+  --cream:   #F5EDD6;
+  --parchment: #EDE0C0;
+  --tan:     #D4C5A9;
+  --red:     #8B1A1A;
+  --ink:     #1C1610;
+  --muted:   #7A6F5A;
+  --page-bg: #F2E8D0;
+  --nav-h:   60px;
+  --dot-row: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #0d1520; font-family: 'Lora', serif; color: var(--ink); }
+
+/* ── TOP NAV ── */
+#top-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,.5);
+  border-bottom: 2px solid var(--gold);
+}
+.nav-back {
+  color: var(--gold); text-decoration: none;
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap; transition: color .15s;
+}
+.nav-back:hover { color: var(--gold2); }
+.nav-sep { width: 1px; height: 22px; background: rgba(255,255,255,.2); }
+.nav-series {
+  font-family: 'Cinzel', serif; font-size: .7rem;
+  color: rgba(245,237,214,.5); letter-spacing: .1em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-title {
+  font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700;
+  color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-counter {
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; color: var(--gold); white-space: nowrap;
+}
+.share-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: transparent; border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); border-radius: 2px;
+  font-family: 'Nunito', sans-serif; font-size: .68rem;
+  font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 10px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.share-btn:hover { background: rgba(196,136,43,.15); }
+.share-btn.copied { background: var(--gold); color: #0e1d38; border-color: var(--gold); }
+
+/* ── PROGRESS DOTS ── */
+#dot-nav {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  height: var(--dot-row);
+  background: rgba(27,42,74,.92);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  z-index: 199;
+  border-bottom: 1px solid rgba(196,136,43,.3);
+  flex-wrap: wrap; padding: 0 8px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(245,237,214,.2);
+  border: 1px solid rgba(245,237,214,.3);
+  cursor: pointer; flex-shrink: 0;
+  transition: background .2s, transform .2s;
+}
+.dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+.dot:hover:not(.active) { background: rgba(196,136,43,.5); }
+
+/* ── BOOK CONTAINER ── */
+#book-container {
+  position: fixed;
+  top: calc(var(--nav-h) + var(--dot-row));
+  left: 0; right: 0; bottom: 0;
+}
+
+/* ── ALL PAGES ── */
+.page { display: none; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.page.active { display: flex; }
+
+/* ── COVER PAGE ── */
+.cover-page {
+  flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg,#0e1d38 0%,#1b2a4a 40%,#2a4070 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cover-page::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(196,136,43,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-page .cover-illo {
+  width: 100%; max-height: 55%; object-fit: cover;
+  position: absolute; top: 0; left: 0; right: 0;
+}
+.cover-overlay {
+  position: relative; z-index: 2; margin-top: auto;
+  background: linear-gradient(to top, rgba(14,29,56,.98) 0%, rgba(14,29,56,.85) 70%, transparent 100%);
+  width: 100%; padding: 36px 40px 40px; text-align: center;
+}
+.cover-series-label {
+  font-family: 'Nunito', sans-serif; font-size: .7rem; font-weight: 800;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.cover-book-num {
+  font-family: 'Nunito', sans-serif; font-size: .68rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(245,237,214,.55); margin-bottom: 14px;
+}
+.cover-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 900; color: var(--cream); line-height: 1.12; margin-bottom: 8px;
+}
+.cover-subtitle {
+  font-family: 'Lora', serif; font-size: clamp(.95rem, 2.2vw, 1.3rem);
+  font-style: italic; color: var(--gold2); margin-bottom: 18px;
+}
+.cover-desc {
+  font-family: 'Lora', serif; font-size: clamp(.85rem, 1.8vw, 1rem);
+  color: rgba(245,237,214,.68); line-height: 1.65; max-width: 540px;
+  margin: 0 auto 28px;
+}
+.cover-start-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: #0e1d38;
+  font-family: 'Nunito', sans-serif; font-size: .82rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 2px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.cover-start-btn:hover { background: var(--gold2); transform: scale(1.03); }
+
+/* ── STORY PAGE ── */
+.story-page { flex-direction: row; background: var(--page-bg); }
+.story-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.story-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-page .text-panel { flex: 1; padding: 36px 40px 36px 36px; overflow-y: auto; display: block; background: var(--page-bg); }
+.story-page.flip { flex-direction: row-reverse; }
+.story-page.flip .text-panel { padding: 36px 36px 36px 40px; }
+
+/* ── DRAMA PAGE ── */
+.drama-page { flex-direction: column; background: var(--navy); }
+.drama-page .illo-full { width: 100%; height: 52%; flex-shrink: 0; overflow: hidden; }
+.drama-page .illo-full .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drama-page .drama-text {
+  flex: 1; padding: 32px 48px; overflow-y: auto;
+  background: var(--navy); color: var(--cream); display: block;
+}
+
+/* ── ENDING PAGE ── */
+.ending-page { flex-direction: row; background: var(--page-bg); }
+.ending-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.ending-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ending-page .text-panel { flex: 1; padding: 36px 40px; overflow-y: auto; display: block; }
+
+/* ── TWO-COLUMN LAYOUT ── */
+.two-col { display: flex; gap: 28px; flex-wrap: wrap; }
+.two-col .col { flex: 1; min-width: 220px; }
+
+/* ── TEXT COMPONENTS ── */
+.eyebrow {
+  font-family: 'Nunito', sans-serif; font-size: .65rem; font-weight: 800;
+  letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+}
+.drama-page .eyebrow { color: var(--gold2); }
+
+.chapter-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+  font-weight: 700; color: var(--navy); line-height: 1.18; margin-bottom: 16px;
+}
+.drama-page .chapter-title { color: var(--cream); }
+
+.rule { width: 48px; height: 3px; background: var(--gold); margin-bottom: 18px; border-radius: 1px; }
+.drama-page .rule { background: var(--gold2); }
+
+.body-text { font-family: 'Lora', serif; font-size: clamp(.88rem, 1.6vw, 1rem); line-height: 1.82; color: var(--ink); margin-bottom: .9em; }
+.drama-page .body-text { color: rgba(245,237,214,.88); }
+
+/* Pull quote */
+.pull-quote {
+  border-left: 3px solid var(--gold); background: rgba(196,136,43,.08);
+  padding: 14px 18px; margin: 16px 0; border-radius: 0 3px 3px 0;
+}
+.drama-page .pull-quote { background: rgba(196,136,43,.15); border-left-color: var(--gold2); }
+.pull-quote p {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: clamp(.9rem, 1.7vw, 1.05rem); color: var(--navy2); line-height: 1.6; margin: 0 0 6px;
+}
+.drama-page .pull-quote p { color: var(--cream); }
+.pull-quote cite {
+  font-family: 'Nunito', sans-serif; font-size: .66rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal;
+}
+.drama-page .pull-quote cite { color: var(--gold2); }
+
+/* Key term box */
+.key-box { background: var(--navy); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; }
+.key-box .key-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+}
+.key-box strong { font-family: 'Cinzel', serif; font-size: .95rem; color: var(--cream); display: block; margin-bottom: 4px; }
+.key-box p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: rgba(245,237,214,.82); }
+
+/* Did You Know */
+.dyk { background: var(--red); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; position: relative; overflow: hidden; }
+.dyk::after { content: '?'; position: absolute; right: 12px; top: -4px; font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 900; color: rgba(255,255,255,.1); line-height: 1; }
+.dyk .dyk-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,214,.7); margin-bottom: 5px;
+}
+.dyk p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: var(--cream); position: relative; z-index: 1; }
+
+/* Numbered list */
+.numbered-list { list-style: none; margin: 14px 0; }
+.numbered-list li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: clamp(.82rem, 1.5vw, .95rem); line-height: 1.6; }
+.numbered-list .n {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.drama-page .numbered-list .n { background: var(--gold); color: var(--navy); }
+
+/* Articles mini grid */
+.articles-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.art-mini { background: rgba(27,42,74,.07); border-left: 3px solid var(--navy); padding: 9px 11px; border-radius: 0 2px 2px 0; }
+.art-mini:nth-child(even) { border-left-color: var(--red); }
+.art-mini .art-n { font-family: 'Nunito', sans-serif; font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.art-mini .art-name { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.art-mini .art-desc { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+
+/* Person cards */
+.person-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.person-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 2px solid var(--gold);
+}
+.person-role { font-family: 'Nunito', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.person-name { font-family: 'Cinzel', serif; font-size: .88rem; font-weight: 700; color: var(--navy); }
+.person-desc { font-size: clamp(.78rem, 1.4vw, .88rem); line-height: 1.55; color: var(--muted); }
+
+/* The End block */
+.the-end-block { text-align: center; padding: 24px 20px; margin-top: 8px; }
+.te-label { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+.te-series { font-family: 'Nunito', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.te-next-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--navy); color: var(--gold);
+  font-family: 'Nunito', sans-serif; font-size: .76rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 11px 22px; border-radius: 2px; text-decoration: none; transition: background .2s;
+}
+.te-next-btn:hover { background: var(--navy2); }
+
+/* ── PREV / NEXT ARROWS ── */
+#prev-btn, #next-btn {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 150;
+  background: rgba(27,42,74,.75); border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s, transform .2s;
+  backdrop-filter: blur(4px);
+}
+#prev-btn { left: 10px; }
+#next-btn { right: 10px; }
+#prev-btn:hover, #next-btn:hover { background: rgba(27,42,74,.95); transform: translateY(-50%) scale(1.08); }
+#prev-btn.hidden, #next-btn.hidden { opacity: 0; pointer-events: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .story-page, .story-page.flip, .ending-page { flex-direction: column; }
+  .story-page .illo-panel, .story-page.flip .illo-panel, .ending-page .illo-panel {
+    width: 100%; min-height: 0; height: 42%; flex-shrink: 0;
+  }
+  .story-page .text-panel, .story-page.flip .text-panel, .ending-page .text-panel { padding: 20px 22px; flex: 1; }
+  .drama-page .drama-text { padding: 20px 24px; }
+  .articles-mini { grid-template-columns: 1fr; }
+  #prev-btn { left: 4px; }
+  #next-btn { right: 4px; }
+  .nav-series { display: none; }
+  .two-col { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<img src="images/book1-cover.png?v=1778940567116" alt="Born in Philadelphia — We the People" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;">
+
+<nav id="top-nav">
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Series Hub
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-series">We the People</span>
+  <div class="nav-sep"></div>
+  <span class="nav-title">Born in Philadelphia</span>
+  <div class="nav-right">
+    <span class="nav-counter" id="nav-counter">1 / 15</span>
+    <button class="share-btn" id="share-btn">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Share
+    </button>
+  </div>
+</nav>
+
+<div id="dot-nav">
+  <div class="dot active" data-page="0" title="Born in Philadelphia"></div>
+  <div class="dot" data-page="1" title="Chapter 1"></div>
+  <div class="dot" data-page="2" title="Chapter 2"></div>
+  <div class="dot" data-page="3" title="Chapter 3"></div>
+  <div class="dot" data-page="4" title="Chapter 4"></div>
+  <div class="dot" data-page="5" title="Chapter 5"></div>
+  <div class="dot" data-page="6" title="Chapter 6"></div>
+  <div class="dot" data-page="7" title="Chapter 7"></div>
+  <div class="dot" data-page="8" title="Chapter 8"></div>
+  <div class="dot" data-page="9" title="Chapter 9"></div>
+  <div class="dot" data-page="10" title="Chapter 10"></div>
+  <div class="dot" data-page="11" title="Chapter 11"></div>
+  <div class="dot" data-page="12" title="Chapter 12"></div>
+  <div class="dot" data-page="13" title="Chapter 13"></div>
+  <div class="dot" data-page="14" title="Chapter 14"></div>
+</div>
+
+<button id="prev-btn" class="hidden" aria-label="Previous page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button id="next-btn" aria-label="Next page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="book-container">
+<div class="page cover-page active" data-pg="0">
+  <img src="images/book1-cover.png?v=1778940567116" alt="Independence Hall with delegates and the Constitutional parchment" class="page-illo cover-illo" loading="lazy">
+  <div class="cover-overlay">
+    <p class="cover-series-label">★ We the People: A Constitution Series ★</p>
+    <p class="cover-book-num">Book One</p>
+    <h1 class="cover-title">Born in Philadelphia</h1>
+    <p class="cover-subtitle">Writing the Constitution</p>
+    <p class="cover-desc">The summer of 1787 changed everything. Fifty-five delegates gathered in secret to save a failing nation — and built a document meant to last forever.</p>
+    <button class="cover-start-btn" onclick="goTo(1)">Start Reading <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="1">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#2a4060,#1a3050)">
+    <img src="images/book1-ch01.png?v=1778940567116" alt="Celebrating colonists with 13 independent state flags, Articles of Confederation crumbling" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 1</p>
+    <h2 class="chapter-title">A New Nation, Uncertain Future</h2>
+    <div class="rule"></div>
+    <p class="body-text">In 1783, the United States had just pulled off one of the greatest upsets in world history. A loose alliance of thirteen colonies had defeated Great Britain — the most powerful empire on the planet — and won its independence.</p>
+<p class="body-text">But winning a war and running a country are very different things. The thirteen states were now free, but they weren't exactly united. They acted more like thirteen separate countries than one nation.</p>
+<p class="body-text">Each state had its own laws, its own currency, and its own personality. Some states taxed goods from neighboring states like foreign countries. Others refused to pay their share of the national debt. There was no president, no national court system, and no real power at the center.</p>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>After the Revolution, there were at least eight different currencies in circulation across the states. A Virginia dollar was worth a different amount than a Massachusetts dollar — making trade between states a mess.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="2">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#3a2810,#5a4020)">
+    <img src="images/book1-ch02.png?v=1778940567116" alt="Articles of Confederation surrounded by scenes of governmental dysfunction" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 2</p>
+    <h2 class="chapter-title">America's First Constitution: The Articles of Confederation</h2>
+    <div class="rule"></div>
+    <p class="body-text">America wasn't without a government — it had one. It was called the Articles of Confederation, adopted in 1781. But it was deliberately weak. The colonists had just escaped a king's iron grip, and they were terrified of creating another powerful central authority.</p>
+<div class="key-box">
+  <p class="key-label">Key Term</p>
+  <strong>Articles of Confederation</strong>
+  <p>America's first governing document (1781–1789). It created a Congress but gave it almost no real power — no ability to tax, no power to enforce laws, and no executive branch.</p>
+</div>
+<p class="body-text">Under the Articles, Congress couldn't collect taxes — it could only <em>ask</em> states for money, which they usually refused. It couldn't regulate trade. It couldn't force states to follow national laws. To change anything, all 13 states had to agree — nearly impossible.</p>
+<p class="body-text">The design made sense after a revolution. But governing a real nation? It simply didn't work.</p>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="3">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a1010,#3a1020)">
+    <img src="images/book1-ch03.png?v=1778940567116" alt="Colonial America in crisis — empty treasury, trade disputes, foreign threats" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 3</p>
+    <h2 class="chapter-title">Crisis! Things Fall Apart</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">By the mid-1780s, the warning signs were everywhere. Britain was refusing to honor parts of the peace treaty. Spain was blocking American access to the Mississippi River. Foreign nations didn't respect the young United States.</p>
+<p class="body-text">At home, things were just as bad. States were in trade wars with each other. The national government was drowning in debt from the Revolution but had no way to raise money to pay it off.</p></div>
+  <div class="col"><ul class="numbered-list">
+  <li><span class="n">1</span><span>Congress couldn't pay soldiers who had fought in the Revolution</span></li>
+  <li><span class="n">2</span><span>States printed worthless paper money, causing inflation</span></li>
+  <li><span class="n">3</span><span>Foreign nations stopped taking America seriously</span></li>
+  <li><span class="n">4</span><span>Interstate trade wars were crippling businesses</span></li>
+  <li><span class="n">5</span><span>Congress couldn't pass laws without unanimous consent</span></li>
+</ul></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="4">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#0e1e30,#1a3050)">
+    <img src="images/book1-ch04.png?v=1778940567116" alt="Daniel Shays leading armed farmers toward a Massachusetts courthouse in winter" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 4</p>
+    <h2 class="chapter-title">Shays' Rebellion: The Breaking Point</h2>
+    <div class="rule"></div>
+    <p class="body-text">In 1786 and 1787, a Massachusetts farmer and Revolutionary War veteran named Daniel Shays led hundreds of armed men in an uprising against the state government. Farmers crushed by debt and heavy taxes were losing their farms — and they'd had enough.</p>
+<p class="body-text">The national government watched helplessly. It had no army, no money to raise one, and no authority to act. Massachusetts had to handle the crisis on its own.</p>
+<div class="pull-quote"><p>I am mortified beyond expression when I view the clouds that have spread over the brightest morn that ever dawned upon any country.</p><cite>— George Washington, on Shays' Rebellion, 1786</cite></div>
+<p class="body-text">Shays' Rebellion was a wake-up call that alarmed leaders across the country. If the national government couldn't protect citizens from internal rebellion, what was the point of having one? Something had to change — fast.</p>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="5">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2a1a,#2a4a2a)">
+    <img src="images/book1-ch05.png?v=1778940567116" alt="Delegates riding to Philadelphia from all directions, Madison studying by candlelight" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 5</p>
+    <h2 class="chapter-title">The Call to Convention</h2>
+    <div class="rule"></div>
+    <p class="body-text">In 1787, delegates were invited to Philadelphia to "revise" the Articles of Confederation. At least, that was the official story. Many attendees had something far more ambitious in mind: scrapping the whole system and starting fresh.</p>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>Rhode Island refused to send any delegates. They were happy with the weak national government — it let them pursue their own financial interests without interference. They were the last state to ratify the Constitution, and only did so two years later under pressure.</p>
+</div>
+<p class="body-text">55 delegates from 12 states made the journey. They were lawyers, farmers, merchants, and war heroes. The youngest was 26-year-old Jonathan Dayton of New Jersey. The oldest was 81-year-old Benjamin Franklin, who was so infirm he had to be carried to sessions in a sedan chair.</p>
+<p class="body-text">Their official mandate was limited. Their actual ambitions were unlimited. And they knew it.</p>
+<div class="key-box">
+  <p class="key-label">Fast Facts</p>
+  <strong>The Constitutional Convention</strong>
+  <p>55 delegates &middot; 12 states &middot; Starting date: May 25, 1787 &middot; Location: Independence Hall, Philadelphia &middot; Duration: 116 days</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="6">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a2030,#2a3850)">
+    <img src="images/book1-ch06.png?v=1778940567116" alt="Philadelphia 1787 with Independence Hall's shuttered windows, delegates arriving" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 6</p>
+    <h2 class="chapter-title">Independence Hall, Summer of 1787</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">Philadelphia in the summer of 1787 was brutally hot and muggy. Inside Independence Hall, it was even worse — the delegates kept the windows and doors shut to maintain secrecy. Not a word of the debates was supposed to leave the room.</p>
+<p class="body-text">The secrecy was deliberate. The Founders knew they were going far beyond their official mandate. If the public found out what they were actually doing — throwing out the Articles entirely — there could be a political firestorm before they'd even finished.</p></div>
+  <div class="col"><div class="pull-quote"><p>No man felt himself obliged to retain his opinions any longer than he was satisfied of their propriety and truth.</p><cite>— James Madison on the convention's atmosphere</cite></div>
+<ul class="numbered-list">
+  <li><span class="n">★</span><span>Delegates swore an oath of secrecy</span></li>
+  <li><span class="n">★</span><span>Windows stayed shut even in 90°F+ heat</span></li>
+  <li><span class="n">★</span><span>Madison took detailed notes at every session</span></li>
+  <li><span class="n">★</span><span>Debates lasted from May through September</span></li>
+</ul></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="7">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1a30,#2a2a50)">
+    <img src="images/book1-ch07.png?v=1778940567116" alt="James Madison in his study surrounded by books, holding his Constitutional Convention notes" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 7</p>
+    <h2 class="chapter-title">James Madison: The Architect</h2>
+    <div class="rule"></div>
+    <p class="body-text">If the Constitution had one author above all others, it was James Madison of Virginia. Small in stature — just 5'4" and about 100 pounds — he was a giant in ideas. Before the convention, he spent months studying every republic and democracy in history to figure out what worked and what didn't.</p>
+<div class="pull-quote"><p>The advice nearest my heart and deepest in my convictions is that the Union of the States be cherished and perpetuated.</p><cite>— James Madison</cite></div>
+<p class="body-text">Madison arrived with a fully formed plan — the <strong>Virginia Plan</strong> — which became the starting point for all debates. It proposed a powerful national government with three separate branches, a two-house legislature, and the power to veto state laws.</p>
+<p class="body-text">Equally important, Madison sat near the front of the hall at every session and wrote down nearly everything said. His notes are the primary record we have of what happened inside that room. Without them, we'd know almost nothing about how the Constitution was made.</p>
+<div class="key-box">
+  <p class="key-label">Key Term</p>
+  <strong>Virginia Plan</strong>
+  <p>Madison's proposal for a strong central government with three branches. It became the framework for the Constitution, though it was heavily debated and revised.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="8">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2030,#243460)">
+    <img src="images/book1-ch08.png?v=1778940567116" alt="Washington presiding, Franklin wise and amused, Hamilton gesturing passionately" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 8</p>
+    <h2 class="chapter-title">The Other Giants in the Room</h2>
+    <div class="rule"></div>
+    <div class="person-row">
+  <div class="person-avatar">🏛️</div>
+  <div class="person-text">
+    <p class="person-role">Presiding Officer</p>
+    <p class="person-name">George Washington</p>
+    <p class="person-desc">Washington's mere presence gave the convention legitimacy. He rarely spoke during debates, but his steady leadership held the process together. Delegates knew that whatever emerged, Washington would likely lead the new government.</p>
+  </div>
+</div>
+<div class="person-row">
+  <div class="person-avatar">🔭</div>
+  <div class="person-text">
+    <p class="person-role">Elder Statesman · Age 81</p>
+    <p class="person-name">Benjamin Franklin</p>
+    <p class="person-desc">Franklin was the convention's wise grandfather. When debates got heated, he offered humor and perspective. His closing speech — urging every delegate to sign despite reservations — was one of the most important moments of the entire summer.</p>
+  </div>
+</div>
+<div class="person-row">
+  <div class="person-avatar">⚡</div>
+  <div class="person-text">
+    <p class="person-role">New York Delegate</p>
+    <p class="person-name">Alexander Hamilton</p>
+    <p class="person-desc">Hamilton wanted a powerful central government — perhaps too powerful for most delegates. But his contributions were critical. After the convention, he wrote 51 of the 85 Federalist Papers that persuaded states to ratify the document.</p>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="9">
+  <div class="illo-full" style="background:linear-gradient(145deg,#2a0a0a,#4a1a1a)">
+    <img src="images/book1-ch09.png?v=1778940567116" alt="Heated debate inside Independence Hall between large and small state delegates" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 9</p>
+    <h2 class="chapter-title">The Great Debates</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">The convention nearly collapsed multiple times. Three towering conflicts threatened to destroy everything the delegates were trying to build.</p>
+<div class="pull-quote"><p>The question of representation was the most explosive issue of the convention — and it nearly ended everything.</p><cite>— Constitutional historians</cite></div>
+<p class="body-text"><strong>Big States vs. Small States:</strong> Large states wanted representation based on population. Small states wanted equal representation. Neither side would budge for weeks.</p></div>
+  <div class="col"><p class="body-text"><strong>Slavery and the Three-Fifths Compromise:</strong> Southern states wanted enslaved people counted toward representation but not taxation. Northern states objected. The shameful "three-fifths compromise" counted enslaved people as three-fifths of a person — a moral failure that would haunt the nation for decades.</p>
+<p class="body-text"><strong>How to Elect a President:</strong> Direct popular vote? Congress picks? State legislatures? The delegates debated this for weeks before inventing the Electoral College — itself a compromise that still shapes our elections today.</p></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="10">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#102010,#1a4020)">
+    <img src="images/book1-ch10.png?v=1778940567116" alt="Roger Sherman presenting the Great Compromise to relieved delegates from large and small states" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 10</p>
+    <h2 class="chapter-title">The Great Compromise</h2>
+    <div class="rule"></div>
+    <p class="body-text">With large states and small states deadlocked for weeks, the convention was on the verge of falling apart. Then Roger Sherman of Connecticut stood up with a solution that saved everything.</p>
+<p class="body-text">His idea was elegant: <strong>two chambers of Congress</strong>, each designed differently.</p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>The Senate</strong> — Two senators from every state, regardless of population. Small states loved this. Delaware had the same voice as Virginia.</span></li>
+  <li><span class="n">2</span><span><strong>The House of Representatives</strong> — Seats based on each state's population. Large states loved this. More people meant more power.</span></li>
+</ul>
+<div class="key-box">
+  <p class="key-label">Key Term</p>
+  <strong>The Great Compromise (Connecticut Compromise)</strong>
+  <p>Roger Sherman's 1787 plan to create a bicameral (two-house) Congress, solving the deadlock between large and small states. It is the foundation of Congress as we know it today.</p>
+</div>
+<p class="body-text">It wasn't a perfect solution — no one got everything they wanted. But it was a deal everyone could live with. That's what made it brilliant.</p>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="11">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#0e1830,#1a2850)">
+    <img src="images/book1-ch11.png?v=1778940567116" alt="Constitutional structure as classical architecture with seven article pillars on We the People foundation" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 11</p>
+    <h2 class="chapter-title">What They Built: The Seven Articles</h2>
+    <div class="rule"></div>
+    <p class="body-text">When the convention finished its work, they had produced a document of just 4,543 words — shorter than most school essays. But those words created the entire structure of American government. The document begins with a powerful opening: <em>"We the People of the United States..."</em></p>
+<p class="body-text">It is divided into seven articles:</p>
+<div class="articles-mini">
+  <div class="art-mini">
+    <p class="art-n">Article I</p>
+    <p class="art-name">Congress</p>
+    <p class="art-desc">Creates the legislative branch — the Senate and House — and lists its powers</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Article II</p>
+    <p class="art-name">The President</p>
+    <p class="art-desc">Creates the executive branch and defines the President's powers and how they're elected</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Article III</p>
+    <p class="art-name">The Courts</p>
+    <p class="art-desc">Creates the Supreme Court and defines federal judicial power</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Article IV</p>
+    <p class="art-name">The States</p>
+    <p class="art-desc">Defines the relationship between states and the national government</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Article V</p>
+    <p class="art-name">Amendments</p>
+    <p class="art-desc">Explains how the Constitution can be changed</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Articles VI&ndash;VII</p>
+    <p class="art-name">Supremacy &amp; Ratification</p>
+    <p class="art-desc">Makes the Constitution the supreme law of the land; sets up ratification process</p>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="12">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a0e2a,#2a1a4a)">
+    <img src="images/book1-ch12.png?v=1778940567116" alt="Amendment process flowchart showing Congress vote and state ratification steps" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 12</p>
+    <h2 class="chapter-title">The Amendment Process</h2>
+    <div class="rule"></div>
+    <p class="body-text">The Founders weren't foolish enough to think they'd gotten everything right. So they built in a process for changing — or <em>amending</em> — the Constitution. But they made it intentionally difficult. This wasn't a document you could update on a whim.</p>
+<p class="body-text"><strong>Step 1 — Proposing an Amendment (choose one path):</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">A</span><span>A two-thirds vote in both the House and the Senate, OR</span></li>
+  <li><span class="n">B</span><span>A national convention called by two-thirds of state legislatures (this path has never been used)</span></li>
+</ul>
+<p class="body-text"><strong>Step 2 — Ratifying an Amendment (choose one path):</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">A</span><span>Three-fourths (38 of 50) of state legislatures must approve, OR</span></li>
+  <li><span class="n">B</span><span>Three-fourths of special state ratifying conventions must approve</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">By the Numbers</p>
+  <p>Over 11,000 amendments have been proposed in U.S. history. Only 27 have ever been ratified. The first ten — the Bill of Rights — were added in 1791, just two years after the Constitution took effect.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="13">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#102020,#1a3840)">
+    <img src="images/book1-ch13.png?v=1778940567116" alt="Ratification debate map with Federalists and Anti-Federalists arguing across the states" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 13</p>
+    <h2 class="chapter-title">Selling the Constitution: Ratification</h2>
+    <div class="rule"></div>
+    <p class="body-text">The convention's work was done — but the Constitution wasn't law yet. It needed to be ratified (approved) by at least 9 of the 13 states. What followed was one of the greatest political debates in American history.</p>
+<div class="key-box">
+  <p class="key-label">Two Sides</p>
+  <strong>Federalists vs. Anti-Federalists</strong>
+  <p><strong>Federalists</strong> (Hamilton, Madison, Jay) argued the Constitution would create a strong but limited national government with crucial checks and balances. They wrote 85 essays known as <em>The Federalist Papers</em> to make their case.<br><br><strong>Anti-Federalists</strong> worried the new government was too powerful and would crush individual freedoms. Their pressure led directly to the Bill of Rights.</p>
+</div>
+<p class="body-text">Delaware was the first state to ratify, on December 7, 1787 — just three months after the convention ended. New Hampshire became the crucial 9th state on June 21, 1788, officially making the Constitution law.</p>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>The Federalist Papers, written under the pen name "Publius," are still cited by the Supreme Court today as evidence of what the Founders originally intended the Constitution to mean.</p>
+</div>
+  </div>
+</div>
+
+<div class="page ending-page" data-pg="14">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2030,#1b2a4a)">
+    <img src="images/book1-ch14.png?v=1778940567116" alt="Colonial delegate and modern students both holding the Constitution across time" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 14</p>
+    <h2 class="chapter-title">Why 235+ Years and Still Standing</h2>
+    <div class="rule"></div>
+    <p class="body-text">The United States Constitution is the oldest written national constitution still in active use in the world. At just 4,543 words in its original form, it is also one of the shortest. Yet it has governed a nation that has grown from 4 million people to 335 million, from 13 states to 50, from a coastal republic to a global power.</p>
+<p class="body-text">Its genius lies in what it <em>doesn't</em> say as much as what it does. Its broad language — "due process," "cruel and unusual punishment," "equal protection" — was designed to be interpreted across time, not frozen in 1787.</p>
+<p class="body-text">The Founders knew they weren't perfect. They built a machine for self-correction: the amendment process. Slavery — which they shamefully failed to end — was abolished by the 13th Amendment in 1865. Women gained the vote with the 19th Amendment in 1920.</p>
+<div class="pull-quote"><p>"We the People" — those three words aren't just an opening. They're a statement of ownership. The Constitution doesn't belong to Congress or the President or the courts. It belongs to you.</p></div>
+<div class="the-end-block">
+  <p class="te-label">End of Book 1</p>
+  <p class="te-series">We the People: A Constitution Series</p>
+  <a href="index.html" class="te-next-btn">Back to Series Hub <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+  </div>
+</div>
+</div>
+
+<script>const pages   = document.querySelectorAll('.page');
+const dots    = document.querySelectorAll('.dot');
+const counter = document.getElementById('nav-counter');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const TOTAL   = pages.length;
+let current   = 0;
+
+function goTo(idx) {
+  if (idx < 0 || idx >= TOTAL) return;
+  pages[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  pages[current].classList.add('active');
+  dots[current].classList.add('active');
+  counter.textContent = (current + 1) + ' / ' + TOTAL;
+  prevBtn.classList.toggle('hidden', current === 0);
+  nextBtn.classList.toggle('hidden', current === TOTAL - 1);
+  pages[current].scrollTo({ top: 0 });
+  window.scrollTo({ top: 0 });
+}
+
+window.goTo = goTo;
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.page)));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+
+let touchX = null;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = touchX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 55) goTo(dx > 0 ? current + 1 : current - 1);
+  touchX = null;
+}, { passive: true });
+
+goTo(0);
+
+// Share button
+const shareBtn = document.getElementById('share-btn');
+if (shareBtn) {
+  shareBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      shareBtn.classList.add('copied');
+      shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied!';
+      setTimeout(() => {
+        shareBtn.classList.remove('copied');
+        shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Share';
+      }, 2000);
+    });
+  });
+}
+</script>
+</body>
+</html>

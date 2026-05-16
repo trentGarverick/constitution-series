@@ -1,0 +1,568 @@
+{
+  "chapters": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "imagePrompt": "Inspiring editorial illustration of the United States Constitution parchment document standing tall and glowing with golden light, surrounding it are diverse modern Americans of all ages races and backgrounds actively engaging with their democracy: a young woman speaking at a microphone at a town hall meeting, a teenager writing a letter to their senator, a family at a polling place voting, a group of students holding protest signs peacefully, a lawyer arguing in court, a journalist at a press conference, all connected by golden threads to the central Constitution document, hopeful and empowering, navy blue and gold color palette, the message that the Constitution belongs to and is protected by everyone",
+      "imageAlt": "Constitution surrounded by diverse Americans voting, speaking out, writing representatives, and organizing",
+      "seriesLabel": "We the People: A Constitution Series",
+      "bookNum": "Book Six",
+      "title": "Still Standing",
+      "subtitle": "Why the Constitution Matters Now",
+      "description": "After 235+ years, the oldest written national constitution still in use belongs to you. Here is why it still matters \u2014 and exactly what you can do to protect it."
+    },
+    {
+      "id": "ch01",
+      "type": "story",
+      "eyebrow": "Chapter 1",
+      "title": "Why the Constitution Is Still Relevant",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e4a8e)",
+      "imagePrompt": "Inspiring editorial illustration connecting the original 1787 Constitution to modern American life, a split image showing on the left James Madison and the Founders debating in Independence Hall and on the right a vibrant modern diverse American city street with people going about their lives protected by constitutional rights, golden threads connecting specific constitutional provisions to modern scenes: First Amendment to a protest march, Fourth Amendment to a person on their smartphone, Sixth Amendment to a courthouse, the threads show the Constitution as a living protective force in everyday life, navy blue and gold tones, educational watercolor style",
+      "imageAlt": "Founders in 1787 connected by golden threads to modern Americans whose daily lives the Constitution protects",
+      "content": [
+        {
+          "type": "text",
+          "value": "The United States Constitution was written by 55 men in a sweltering Philadelphia summer in 1787. They had no electricity, no internet, no cars, no germ theory of disease, and no concept of nuclear weapons. So why does their document still govern a nation of 335 million people in the 21st century?"
+        },
+        {
+          "type": "text",
+          "value": "The answer is that the Founders were less interested in writing rules for 1787 than in establishing principles for all time. Principles like: government derives its power from the people. No one is above the law. Power must be divided to prevent tyranny. Rights are not gifts from government \u2014 they are inherent to all people."
+        },
+        {
+          "type": "text",
+          "value": "Those principles don't expire. They don't become outdated. In fact, as government has grown more powerful and technology has given it more tools of surveillance and control, the Constitution's protections have become more important, not less."
+        },
+        {
+          "type": "dyk",
+          "label": "Still Working",
+          "text": "Every single day in America, the Constitution is invoked in courtrooms, legislative chambers, newsrooms, and protest marches. The Supreme Court issues dozens of rulings each year interpreting what its words mean in modern contexts the Founders never imagined \u2014 from GPS tracking to social media speech to drone surveillance."
+        }
+      ]
+    },
+    {
+      "id": "ch02",
+      "type": "story-flip",
+      "eyebrow": "Chapter 2",
+      "title": "The Living Constitution Debate",
+      "illoColor": "linear-gradient(145deg,#1a1a40,#2a2a60)",
+      "imagePrompt": "Balanced editorial illustration showing the two major schools of constitutional interpretation facing each other across a courtroom, on the left an Originalist judge or scholar studying the original 1787 text and historical documents from the Founding era with quill pens and colonial era books, on the right a Living Constitutionalist scholar studying modern legal precedents and contemporary society with modern books and current newspapers, between them the Constitution itself glowing equally for both, a Supreme Court building visible behind them showing where these debates are resolved, balanced and educational, navy and purple tones",
+      "imageAlt": "Originalist scholar with colonial documents facing Living Constitutionalist with modern texts, Constitution between them",
+      "content": [
+        {
+          "type": "text",
+          "value": "One of the most important ongoing debates in American law is deceptively simple: how should we interpret the Constitution? Two major schools of thought have dominated this debate for generations."
+        },
+        {
+          "type": "key-box",
+          "label": "School 1",
+          "term": "Originalism",
+          "definition": "The Constitution should be interpreted according to what its text meant when it was written, or what its Framers intended. If the Constitution doesn't address something, government shouldn't act without an amendment. Associated with Justices Scalia, Thomas, and Gorsuch. Argument: this limits judicial power and keeps judges from inventing rights not in the text."
+        },
+        {
+          "type": "key-box",
+          "label": "School 2",
+          "term": "Living Constitutionalism",
+          "definition": "The Constitution's broad principles should be interpreted in light of evolving social standards and circumstances the Framers couldn't have anticipated. Associated with Justices Brennan, Marshall, and Sotomayor. Argument: a constitution that can only mean what it meant in 1787 cannot govern a modern nation."
+        },
+        {
+          "type": "text",
+          "value": "Both schools have produced landmark rulings \u2014 and landmark mistakes. Originalists cite Heller (Second Amendment individual right) as a success; critics point to <em>Dobbs</em>. Living constitutionalists cite <em>Brown v. Board</em> as essential; critics argue it opens the door to judicial overreach."
+        },
+        {
+          "type": "dyk",
+          "label": "The Honest Answer",
+          "text": "Most constitutional scholars \u2014 regardless of their personal views \u2014 acknowledge that neither pure originalism nor pure living constitutionalism fully works in practice. Every justice, including self-described originalists, applies judgment and precedent alongside historical analysis. The debate is real but rarely as absolute as it appears."
+        }
+      ]
+    },
+    {
+      "id": "ch03",
+      "type": "drama",
+      "eyebrow": "Chapter 3",
+      "title": "Landmark Cases That Shaped Your Life",
+      "illoColor": "linear-gradient(145deg,#1a2a1a,#1a4a2a)",
+      "imagePrompt": "Majestic editorial illustration of the United States Supreme Court building in Washington DC, the grand white marble facade with tall columns gleaming in golden afternoon light, the words Equal Justice Under Law carved above the entrance, stone steps leading up to the entrance where diverse American citizens of different backgrounds walk purposefully, a large open law book and scales of justice in the foreground, six golden shield emblems arranged symmetrically representing landmark court decisions, the atmosphere is dignified and historic, navy blue and gold color palette, educational watercolor and ink illustration style for middle school students",
+      "imageAlt": "Supreme Court building with Equal Justice Under Law carved above entrance, diverse citizens on steps",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            {
+              "type": "text",
+              "value": "The Constitution's meaning in your daily life has been shaped not just by its text, but by 235 years of Supreme Court decisions interpreting that text. Here are six that directly affect you:"
+            },
+            {
+              "type": "numbered-list",
+              "items": [
+                {
+                  "marker": "1",
+                  "text": "<strong>Brown v. Board of Education (1954)</strong> \u2014 Declared racial segregation in public schools unconstitutional. Overturned <em>Plessy v. Ferguson</em>'s \"separate but equal\" doctrine. Every integrated public school in America exists because of this ruling."
+                },
+                {
+                  "marker": "2",
+                  "text": "<strong>Gideon v. Wainwright (1963)</strong> \u2014 Established that anyone accused of a serious crime who cannot afford a lawyer must be provided one by the government. Before this, poor defendants faced trial alone."
+                },
+                {
+                  "marker": "3",
+                  "text": "<strong>Miranda v. Arizona (1966)</strong> \u2014 Required police to inform suspects of their rights before questioning. The \"Miranda warning\" \u2014 \"you have the right to remain silent\" \u2014 comes directly from this case."
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "numbered-list",
+              "items": [
+                {
+                  "marker": "4",
+                  "text": "<strong>Tinker v. Des Moines (1969)</strong> \u2014 Students do not \"shed their constitutional rights at the schoolhouse gate.\" Public school students have First Amendment rights \u2014 though schools can limit speech that substantially disrupts education."
+                },
+                {
+                  "marker": "5",
+                  "text": "<strong>Roe v. Wade (1973) / Dobbs v. Jackson (2022)</strong> \u2014 Roe established a constitutional right to abortion under privacy protections. Dobbs overturned it 49 years later, ruling abortion is not in the Constitution and returning the question to states. One of the most significant reversals in Court history."
+                },
+                {
+                  "marker": "6",
+                  "text": "<strong>Obergefell v. Hodges (2015)</strong> \u2014 Established that same-sex couples have a constitutional right to marry under the 14th Amendment's equal protection and due process clauses."
+                }
+              ]
+            },
+            {
+              "type": "dyk",
+              "label": "Your Rights at School",
+              "text": "Under Tinker, you have the right to wear political buttons, express opinions on social issues, and speak about controversial topics at school \u2014 as long as it doesn't substantially disrupt the educational environment. Schools cannot punish you simply for disagreeing with them."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "type": "story",
+      "eyebrow": "Chapter 4",
+      "title": "The Constitution in Your Daily Life",
+      "illoColor": "linear-gradient(145deg,#1a2030,#2a3050)",
+      "imagePrompt": "Engaging editorial illustration showing a typical day in a modern American teenager's life with constitutional protections highlighted at each moment, waking up at home protected by the Fourth Amendment from unreasonable search, going to school where First Amendment rights apply, using a smartphone with digital privacy protections being debated in courts, attending a peaceful student demonstration protected by First Amendment, a police interaction where Miranda and Fourth Amendment rights apply, a school newspaper being published protected by press freedom, all shown as a connected daily timeline with constitutional amendment numbers glowing gold at each scene, educational and relevant, navy and warm tones",
+      "imageAlt": "A teenager's daily life with constitutional amendment protections highlighted at each moment",
+      "content": [
+        {
+          "type": "text",
+          "value": "The Constitution isn't just a historical document in a museum. It operates in your life every single day \u2014 often without you noticing it."
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "\ud83c\udfe0",
+              "text": "<strong>At home</strong> \u2014 The 4th Amendment means police generally need a warrant to search your home or your phone. Your private communications are legally protected."
+            },
+            {
+              "marker": "\ud83c\udfeb",
+              "text": "<strong>At school</strong> \u2014 You have First Amendment rights. School officials cannot arbitrarily censor student newspapers (in most states), punish you for off-campus speech, or compel you to say the Pledge of Allegiance."
+            },
+            {
+              "marker": "\ud83d\udcf1",
+              "text": "<strong>On your phone</strong> \u2014 The Supreme Court ruled in <em>Riley v. California</em> (2014) that police need a warrant to search your cell phone. Your texts, photos, and apps are constitutionally protected."
+            },
+            {
+              "marker": "\u2696\ufe0f",
+              "text": "<strong>If you're arrested</strong> \u2014 You have the right to remain silent (5th Amendment), the right to an attorney (6th Amendment), and the right to know the charges against you before trial."
+            },
+            {
+              "marker": "\ud83d\uddf3\ufe0f",
+              "text": "<strong>At 18</strong> \u2014 The 26th Amendment gives you the right to vote. This is the most powerful constitutional tool available to any citizen."
+            },
+            {
+              "marker": "\u270a",
+              "text": "<strong>In public</strong> \u2014 The 1st Amendment protects your right to peacefully protest, carry signs, hand out leaflets, and express political opinions in public spaces."
+            }
+          ]
+        },
+        {
+          "type": "dyk",
+          "label": "New Frontier",
+          "text": "Courts are still working out how the Constitution applies to social media. Can public officials block critics from their government social media accounts? (Courts say no.) Can schools punish students for off-campus social media posts? (The Supreme Court said usually no, in <em>Mahanoy Area School District v. B.L.</em> 2021.)"
+        }
+      ]
+    },
+    {
+      "id": "ch05",
+      "type": "story-flip",
+      "eyebrow": "Chapter 5",
+      "title": "Recognizing When the Constitution Is Under Threat",
+      "illoColor": "linear-gradient(145deg,#2a1a10,#4a2a10)",
+      "imagePrompt": "Serious educational editorial illustration showing warning signs of constitutional stress as a visual checklist or dashboard, a gauge or warning light panel showing indicators of democratic health versus danger: independent courts being attacked shown as a flashing warning light, free press being threatened shown as another indicator, elections being contested without evidence shown as a third, military used against civilians as a fourth, all presented as a constitutional health monitoring dashboard with some lights green and some amber or red, serious and educational without being alarmist, amber and navy tones, clear and informative for middle school students",
+      "imageAlt": "Constitutional health dashboard with warning indicators for courts, press, elections, and military use",
+      "content": [
+        {
+          "type": "text",
+          "value": "Constitutional scholars who study the collapse of democracies around the world have identified a set of warning signs \u2014 patterns that appear repeatedly before democratic systems break down. Knowing these signs helps citizens respond before damage becomes irreversible."
+        },
+        {
+          "type": "key-box",
+          "label": "From the Research",
+          "term": "How Democracies Die",
+          "definition": "Political scientists Steven Levitsky and Daniel Ziblatt, in their book <em>How Democracies Die</em> (2018), identified four key warning signs of authoritarian behavior: (1) Rejection of democratic rules of the game, (2) Denial of the legitimacy of political opponents, (3) Toleration or encouragement of violence, (4) Willingness to curtail civil liberties of opponents including media."
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "\u26a0",
+              "text": "<strong>Attacks on judicial independence</strong> \u2014 When leaders dismiss court rulings as illegitimate, threaten judges, or refuse to comply with orders"
+            },
+            {
+              "marker": "\u26a0",
+              "text": "<strong>Attacks on the free press</strong> \u2014 Labeling factual reporting as \"fake news,\" threatening media organizations, or restricting press access to government"
+            },
+            {
+              "marker": "\u26a0",
+              "text": "<strong>Erosion of checks and balances</strong> \u2014 When one branch expands power at the expense of the others without legal basis"
+            },
+            {
+              "marker": "\u26a0",
+              "text": "<strong>Targeting political opponents</strong> \u2014 Using law enforcement or government agencies against political rivals"
+            },
+            {
+              "marker": "\u26a0",
+              "text": "<strong>Emergency power abuse</strong> \u2014 Claiming perpetual emergency conditions to justify actions that would otherwise require congressional approval"
+            }
+          ]
+        },
+        {
+          "type": "dyk",
+          "label": "Key Principle",
+          "text": "Recognizing these warning signs is not partisan \u2014 it's constitutional. Republican and Democratic presidents have both overreached. The question is never \"which party\" but \"which constitutional principles\" are being violated. History shows that citizens who recognize these patterns early and respond loudly are the most effective check of all."
+        }
+      ]
+    },
+    {
+      "id": "ch06",
+      "type": "drama",
+      "eyebrow": "Chapter 6",
+      "title": "The Most Powerful Tool: Your Vote",
+      "illoColor": "linear-gradient(145deg,#1a1a20,#1a2040)",
+      "imagePrompt": "Inspiring and empowering editorial illustration celebrating voting as the cornerstone of constitutional democracy, a grand polling place with a diverse line of Americans of all ages and backgrounds stretching out the door and around the block, each person waiting to vote represents a different era: a woman in 1920 voting for the first time under the 19th Amendment, a Black voter in 1965 exercising rights protected by the Voting Rights Act, a young 18-year-old voting for the first time under the 26th Amendment, a modern diverse voter today, all connected by a golden timeline showing the expanding franchise, inside the polling place ballot boxes glow with golden constitutional significance, inspiring and dignified, navy blue and gold",
+      "imageAlt": "Diverse line of voters across American history connected by golden timeline, polling place glowing with significance",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            {
+              "type": "text",
+              "value": "Every tool of constitutional protection \u2014 courts, Congress, a free press, civil society organizations \u2014 ultimately depends on elections to function. Judges are nominated by elected presidents and confirmed by elected senators. Congress's power to check the executive depends on whether voters elect members willing to use it. Constitutional norms are only as strong as the electorate's commitment to enforcing them."
+            },
+            {
+              "type": "text",
+              "value": "<strong>What your vote affects:</strong>"
+            },
+            {
+              "type": "numbered-list",
+              "items": [
+                {
+                  "marker": "1",
+                  "text": "The President \u2014 who nominates all federal judges, including Supreme Court justices"
+                },
+                {
+                  "marker": "2",
+                  "text": "Your two U.S. Senators \u2014 who confirm those judges and hold impeachment trials"
+                },
+                {
+                  "marker": "3",
+                  "text": "Your U.S. Representative \u2014 who votes on legislation, the budget, and articles of impeachment"
+                },
+                {
+                  "marker": "4",
+                  "text": "State legislators \u2014 who ratify constitutional amendments and control voting rules"
+                },
+                {
+                  "marker": "5",
+                  "text": "Governors \u2014 who command National Guard forces and appoint state judges"
+                },
+                {
+                  "marker": "6",
+                  "text": "Local officials \u2014 who control school boards, prosecutors, and police oversight"
+                }
+              ]
+            }
+          ],
+          "right": [
+            {
+              "type": "pull-quote",
+              "quote": "The vote is the most powerful nonviolent tool we have in a democratic society.",
+              "cite": "Rep. John Lewis, civil rights leader"
+            },
+            {
+              "type": "key-box",
+              "label": "Start Now",
+              "term": "You Can Act Before You're 18",
+              "definition": "You don't have to wait until you're 18 to engage with elections:<br><br>&bull; Many states allow 17-year-olds to vote in primaries if they'll be 18 by the general election<br>&bull; You can volunteer for campaigns at any age<br>&bull; You can register to vote at 17 in most states<br>&bull; You can attend candidate forums and town halls<br>&bull; You can encourage eligible voters in your family to vote"
+            },
+            {
+              "type": "dyk",
+              "label": "Turnout Is Power",
+              "text": "In 2020, voters ages 18-29 increased their turnout by 11 percentage points over 2016 \u2014 the largest jump of any age group. In several key states, that margin exceeded the margin of victory. Young voters have more electoral power than they often realize."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "type": "story",
+      "eyebrow": "Chapter 7",
+      "title": "Speaking Out: The First Amendment in Action",
+      "illoColor": "linear-gradient(145deg,#2a1010,#4a2020)",
+      "imagePrompt": "Energetic and inspiring editorial illustration showing citizens exercising their First Amendment rights in multiple forms, a diverse group of Americans engaged in constitutional speech: a teenager at a podium giving a speech at a school board meeting, a college student writing an opinion piece for a campus newspaper, a community organizer leading a peaceful march with protest signs, a social media user posting political commentary on a phone, a citizen standing up to speak at a town hall meeting with a city council, a religious group peacefully demonstrating, all scenes vibrant and active showing the First Amendment as a living force in daily civic life, energetic red and navy tones",
+      "imageAlt": "Citizens speaking at school board, writing opinion pieces, marching, posting online, attending town halls",
+      "content": [
+        {
+          "type": "text",
+          "value": "The First Amendment doesn't just protect your right to speak \u2014 it is one of the most powerful tools for protecting all the other rights. A free press exposes government misconduct. Public protest puts political pressure on elected officials. Petition drives force issues onto legislative agendas. Speech is how citizens activate every other part of the constitutional system."
+        },
+        {
+          "type": "text",
+          "value": "<strong>Ways to use your First Amendment rights effectively:</strong>"
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "1",
+              "text": "<strong>Speak at public meetings</strong> \u2014 City council, school board, and county commission meetings are open to the public. Citizens are typically given time to speak on the record. Officials must respond to public comment."
+            },
+            {
+              "marker": "2",
+              "text": "<strong>Write letters to the editor</strong> \u2014 Local newspapers publish letters from readers. A well-written letter reaching thousands of voters in a district can have more impact than you'd expect."
+            },
+            {
+              "marker": "3",
+              "text": "<strong>Organize or attend peaceful protests</strong> \u2014 Protected by the First Amendment on public property. The right to assemble and petition the government is explicit in the text."
+            },
+            {
+              "marker": "4",
+              "text": "<strong>Use social media strategically</strong> \u2014 Amplify credible information, call attention to government actions, organize community responses. Misinformation undermines the civic conversation the First Amendment is designed to protect."
+            },
+            {
+              "marker": "5",
+              "text": "<strong>Sign and circulate petitions</strong> \u2014 Online and paper petitions demonstrate organized citizen concern. A petition with thousands of signatures from a legislator's district is taken seriously."
+            },
+            {
+              "marker": "6",
+              "text": "<strong>Talk to people you know</strong> \u2014 Civic conversations within families, friend groups, and communities are how democratic values spread and strengthen."
+            }
+          ]
+        },
+        {
+          "type": "dyk",
+          "label": "Protest Rights",
+          "text": "You have the right to protest on public sidewalks, parks, and plazas without a permit for small groups. Larger events may require permits for safety and logistics \u2014 but permits cannot be denied based on the content of your message. Police cannot disperse a protest simply because they disagree with it."
+        }
+      ]
+    },
+    {
+      "id": "ch08",
+      "type": "story-flip",
+      "eyebrow": "Chapter 8",
+      "title": "Contacting Your Representatives",
+      "illoColor": "linear-gradient(145deg,#1a2a1a,#2a4a3a)",
+      "imagePrompt": "Practical and empowering editorial illustration showing citizens effectively contacting their elected representatives, multiple scenes: a citizen making a phone call to a Senate office with a helpful staffer taking notes, a constituent handing a personal letter to their Representative at a district office, a town hall meeting with a Senator taking questions from a packed audience of constituents, a citizen sending an email to their congressmember with a Capitol building visible through the window, a group of constituents meeting face to face with their representative in their district office, all scenes showing real democratic engagement and the responsiveness of elected officials to constituents, civic green and navy tones",
+      "imageAlt": "Citizens calling Senate offices, handing letters to Representatives, attending town halls, meeting with officials",
+      "content": [
+        {
+          "type": "text",
+          "value": "Elected officials work for you. Not in a theoretical sense \u2014 in a very practical sense. They want to keep their jobs, which means they need your vote. Constituent contact \u2014 especially phone calls and in-person visits \u2014 is one of the most effective forms of civic action available."
+        },
+        {
+          "type": "key-box",
+          "label": "How to Find Your Representatives",
+          "term": "Start Here",
+          "definition": "<strong>Federal:</strong> Go to <em>congress.gov</em> and enter your zip code to find your two U.S. Senators and your U.S. Representative, along with their office phone numbers and contact forms.<br><br><strong>State:</strong> Search \"[your state] legislature find my representative\" to locate your state senators and representatives.<br><br><strong>Local:</strong> Your city or county government website lists local elected officials."
+        },
+        {
+          "type": "text",
+          "value": "<strong>What actually works \u2014 ranked by effectiveness:</strong>"
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "1",
+              "text": "<strong>In-person visits</strong> \u2014 Meeting with your representative or their staff at a district office is the highest-impact contact. Bring a specific ask, be respectful, and follow up in writing."
+            },
+            {
+              "marker": "2",
+              "text": "<strong>Phone calls</strong> \u2014 Calling the district office (not D.C.) and speaking to a staff member is highly effective. Keep it brief: your name, your city, your specific concern, and your ask. Staffers tally calls and report to the member."
+            },
+            {
+              "marker": "3",
+              "text": "<strong>Personal letters and postcards</strong> \u2014 Handwritten letters stand out. A personal letter about how a specific issue affects your life is far more effective than a form email."
+            },
+            {
+              "marker": "4",
+              "text": "<strong>Town halls and public events</strong> \u2014 Attend and ask specific, informed questions on the record."
+            },
+            {
+              "marker": "5",
+              "text": "<strong>Email and online forms</strong> \u2014 Lower impact than calls or letters but still counted. Be specific \u2014 not a form letter."
+            },
+            {
+              "marker": "6",
+              "text": "<strong>Social media</strong> \u2014 Tagging officials in public posts, especially with large audiences, creates public pressure and visibility."
+            }
+          ]
+        },
+        {
+          "type": "dyk",
+          "label": "It Works",
+          "text": "During the debate over the Affordable Care Act, constituent phone calls were running 100-to-1 against repeal in some districts \u2014 and several Republican senators who had pledged to vote for repeal changed their votes. Congressional staffers consistently report that constituent contact, especially calls, meaningfully influences how members vote on close issues."
+        }
+      ]
+    },
+    {
+      "id": "ch09",
+      "type": "story",
+      "eyebrow": "Chapter 9",
+      "title": "Organizations That Defend the Constitution",
+      "illoColor": "linear-gradient(145deg,#1a1a30,#2a2a50)",
+      "imagePrompt": "Educational editorial illustration showing multiple organizations defending constitutional rights as different pillars supporting a roof labeled Constitutional Democracy, each pillar represents a different type of organization: civil liberties organizations with legal briefs and courtroom scenes, voting rights groups at polling places, press freedom organizations in newsrooms, government watchdog groups examining documents, citizen advocacy groups at rallies, nonpartisan civic education organizations in classrooms, the pillars together support the democratic roof showing how diverse civil society protects the Constitution, navy blue and gold tones, organized and clear educational illustration",
+      "imageAlt": "Multiple types of constitutional defense organizations as pillars supporting Constitutional Democracy",
+      "content": [
+        {
+          "type": "text",
+          "value": "One of the most important \u2014 and underappreciated \u2014 features of American democracy is the robust network of nongovernmental organizations dedicated to defending constitutional rights. These organizations litigate cases, train citizens, lobby Congress, and hold government accountable. They exist across the entire political spectrum."
+        },
+        {
+          "type": "text",
+          "value": "<strong>Civil Liberties and Rights Organizations:</strong>"
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "\u2696",
+              "text": "<strong>ACLU (American Civil Liberties Union)</strong> \u2014 Defends First, Fourth, Fifth, and Fourteenth Amendment rights across the political spectrum. Has defended the rights of neo-Nazis to march and of Muslim Americans facing surveillance. aclu.org"
+            },
+            {
+              "marker": "\u2696",
+              "text": "<strong>NAACP Legal Defense Fund</strong> \u2014 Focuses on racial equality and voting rights. Responsible for the legal strategy that produced <em>Brown v. Board of Education</em>. naacpldf.org"
+            },
+            {
+              "marker": "\u2696",
+              "text": "<strong>Institute for Justice</strong> \u2014 Libertarian-leaning organization focused on property rights, economic liberty, free speech, and limiting government overreach. ij.org"
+            },
+            {
+              "marker": "\u2696",
+              "text": "<strong>Electronic Frontier Foundation</strong> \u2014 Defends digital rights: privacy, free expression online, and limits on government surveillance. eff.org"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "value": "<strong>Democracy and Civic Organizations:</strong>"
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "\ud83d\uddf3",
+              "text": "<strong>League of Women Voters</strong> \u2014 Nonpartisan voter registration, election information, and civic education since 1920. lwv.org"
+            },
+            {
+              "marker": "\ud83d\uddf3",
+              "text": "<strong>Common Cause</strong> \u2014 Focuses on accountability in government, campaign finance reform, and protecting voting rights. commoncause.org"
+            },
+            {
+              "marker": "\ud83d\uddf3",
+              "text": "<strong>Brennan Center for Justice</strong> \u2014 Nonpartisan research and litigation on voting rights, government accountability, and justice reform. brennancenter.org"
+            },
+            {
+              "marker": "\ud83d\uddf3",
+              "text": "<strong>Committee to Protect Journalists</strong> \u2014 Defends press freedom in the United States and globally. cpj.org"
+            }
+          ]
+        },
+        {
+          "type": "dyk",
+          "label": "Get Involved",
+          "text": "Most of these organizations offer student memberships, internships, volunteer opportunities, and free educational resources. The ACLU, League of Women Voters, and Common Cause all have active chapters in most states that welcome young volunteers."
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "type": "ending",
+      "eyebrow": "Chapter 10",
+      "title": "The Constitution Belongs to You",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e4a8e)",
+      "imagePrompt": "Powerful and inspiring final illustration showing the Constitution being passed forward across generations of Americans, a colonial delegate holding the original parchment passes it to a Civil War era figure who passes it to a suffragist who passes it to a civil rights marcher who passes it to a modern diverse teenager who holds it up toward the viewer, each figure in historically accurate clothing, the document glowing with golden light throughout, behind them the arc of American history is visible, in front of them \u2014 facing the viewer \u2014 is an open future, the message is clear: the Constitution now belongs to the reader, hopeful and empowering, rich navy blue and gold palette",
+      "imageAlt": "The Constitution passed forward across generations to a modern teenager who holds it toward the viewer",
+      "content": [
+        {
+          "type": "text",
+          "value": "The Constitution has survived a civil war, two world wars, a presidential resignation, the Great Depression, McCarthyism, and periods of crisis the Founders could never have imagined. It has been amended 27 times, interpreted thousands of ways, and tested at every turn."
+        },
+        {
+          "type": "text",
+          "value": "But it has never protected itself. Every protection it has ever provided has come from people \u2014 lawyers who took impossible cases, journalists who published dangerous truths, citizens who marched and petitioned and voted when it would have been easier not to, and officials who chose the Constitution over their careers."
+        },
+        {
+          "type": "text",
+          "value": "That responsibility now passes to you. Here is your full toolkit:"
+        },
+        {
+          "type": "numbered-list",
+          "items": [
+            {
+              "marker": "\ud83d\uddf3",
+              "text": "<strong>Vote</strong> \u2014 Register at 17, vote at 18. Every election, every level."
+            },
+            {
+              "marker": "\ud83d\udcde",
+              "text": "<strong>Call your representatives</strong> \u2014 District office, specific issue, your name and city. It works."
+            },
+            {
+              "marker": "\u270a",
+              "text": "<strong>Speak out</strong> \u2014 School board meetings, letters to the editor, town halls, peaceful protests."
+            },
+            {
+              "marker": "\ud83d\udcf0",
+              "text": "<strong>Support a free press</strong> \u2014 Subscribe to or support credible journalism. Share verified information."
+            },
+            {
+              "marker": "\u2696",
+              "text": "<strong>Support civil liberties organizations</strong> \u2014 ACLU, NAACP LDF, Institute for Justice, EFF, League of Women Voters."
+            },
+            {
+              "marker": "\ud83d\udcda",
+              "text": "<strong>Stay informed</strong> \u2014 Read primary sources. Read the Constitution itself. Follow court decisions."
+            },
+            {
+              "marker": "\ud83e\udd1d",
+              "text": "<strong>Organize</strong> \u2014 Find others who share your concerns. Collective action amplifies individual voices."
+            },
+            {
+              "marker": "\ud83d\udcac",
+              "text": "<strong>Talk to people</strong> \u2014 Democracy runs on conversation. Engage respectfully even with those you disagree with."
+            }
+          ]
+        },
+        {
+          "type": "pull-quote",
+          "quote": "We the People of the United States, in Order to form a more perfect Union... do ordain and establish this Constitution for the United States of America.",
+          "cite": "Preamble to the United States Constitution, 1787"
+        },
+        {
+          "type": "text",
+          "value": "Those first three words \u2014 <em>We the People</em> \u2014 are not just an opening. They are the entire point. The Constitution is not a gift from the government to the people. It is a grant of limited power from the people to the government. You are the principal. They are the agent. Never forget which way that runs."
+        },
+        {
+          "type": "the-end",
+          "bookNum": 6,
+          "series": "We the People: A Constitution Series",
+          "hubUrl": "index.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "chapters": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "imagePrompt": "Dramatic editorial illustration of Independence Hall in Philadelphia 1787, glowing golden light streaming through tall windows into a grand assembly chamber, delegates in colonial attire gathered around tables covered in parchment documents, quill pens and candles, an American eagle soaring above the hall in a sunburst sky, the words We the People visible on a large scroll, rich navy blue and gold color palette, powerful and historic atmosphere",
+      "imageAlt": "Independence Hall with delegates and the Constitutional parchment",
+      "seriesLabel": "We the People: A Constitution Series",
+      "bookNum": "Book One",
+      "title": "Born in Philadelphia",
+      "subtitle": "Writing the Constitution",
+      "description": "The summer of 1787 changed everything. Fifty-five delegates gathered in secret to save a failing nation — and built a document meant to last forever."
+    },
+    {
+      "id": "ch01",
+      "type": "story",
+      "eyebrow": "Chapter 1",
+      "title": "A New Nation, Uncertain Future",
+      "illoColor": "linear-gradient(145deg,#2a4060,#1a3050)",
+      "imagePrompt": "Editorial illustration of colonial America after the Revolutionary War 1783, jubilant colonists celebrating independence in a town square, but in the background 13 separate state flags flying independently, a map showing the 13 colonies as distinct territories, a Continental soldier looks uncertain at a crumbling parchment document labeled Articles of Confederation, warm autumn colors, historically detailed colonial clothing and architecture",
+      "imageAlt": "Celebrating colonists with 13 independent state flags, Articles of Confederation crumbling",
+      "content": [
+        { "type": "text", "value": "In 1783, the United States had just pulled off one of the greatest upsets in world history. A loose alliance of thirteen colonies had defeated Great Britain — the most powerful empire on the planet — and won its independence." },
+        { "type": "text", "value": "But winning a war and running a country are very different things. The thirteen states were now free, but they weren't exactly united. They acted more like thirteen separate countries than one nation." },
+        { "type": "text", "value": "Each state had its own laws, its own currency, and its own personality. Some states taxed goods from neighboring states like foreign countries. Others refused to pay their share of the national debt. There was no president, no national court system, and no real power at the center." },
+        { "type": "dyk", "label": "Did You Know?", "text": "After the Revolution, there were at least eight different currencies in circulation across the states. A Virginia dollar was worth a different amount than a Massachusetts dollar — making trade between states a mess." }
+      ]
+    },
+    {
+      "id": "ch02",
+      "type": "story-flip",
+      "eyebrow": "Chapter 2",
+      "title": "America's First Constitution: The Articles of Confederation",
+      "illoColor": "linear-gradient(145deg,#3a2810,#5a4020)",
+      "imagePrompt": "Detailed historical illustration of the Articles of Confederation document on aged parchment center stage, surrounding scenes show the problems it caused: state representatives arguing loudly at a trade meeting table, a Congress chamber with visibly empty wooden treasury chests and frustrated delegates, merchants at a state border with conflicting currency coins, state politicians gesturing in disagreement in a colonial meeting hall, muted sepia and warm brown tones, historically accurate colonial American setting",
+      "imageAlt": "Articles of Confederation surrounded by scenes of governmental dysfunction",
+      "content": [
+        { "type": "text", "value": "America wasn't without a government — it had one. It was called the Articles of Confederation, adopted in 1781. But it was deliberately weak. The colonists had just escaped a king's iron grip, and they were terrified of creating another powerful central authority." },
+        { "type": "key-box", "label": "Key Term", "term": "Articles of Confederation", "definition": "America's first governing document (1781–1789). It created a Congress but gave it almost no real power — no ability to tax, no power to enforce laws, and no executive branch." },
+        { "type": "text", "value": "Under the Articles, Congress couldn't collect taxes — it could only <em>ask</em> states for money, which they usually refused. It couldn't regulate trade. It couldn't force states to follow national laws. To change anything, all 13 states had to agree — nearly impossible." },
+        { "type": "text", "value": "The design made sense after a revolution. But governing a real nation? It simply didn't work." }
+      ]
+    },
+    {
+      "id": "ch03",
+      "type": "drama",
+      "eyebrow": "Chapter 3",
+      "title": "Crisis! Things Fall Apart",
+      "illoColor": "linear-gradient(145deg,#1a1010,#3a1020)",
+      "imagePrompt": "Editorial illustration of colonial America in crisis mid 1780s, a desperate Congress chamber with empty treasury chests and exhausted delegates, outside the building a chaotic scene of states in trade disputes with border guards turning away merchants, a currency exchange booth with confused colonists holding conflicting paper money, distant view of British warships still in American harbors, Spanish soldiers blocking a river passage, dark stormy atmosphere with cold blues and grays conveying dysfunction and danger",
+      "imageAlt": "Colonial America in crisis — empty treasury, trade disputes, foreign threats",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "By the mid-1780s, the warning signs were everywhere. Britain was refusing to honor parts of the peace treaty. Spain was blocking American access to the Mississippi River. Foreign nations didn't respect the young United States." },
+            { "type": "text", "value": "At home, things were just as bad. States were in trade wars with each other. The national government was drowning in debt from the Revolution but had no way to raise money to pay it off." }
+          ],
+          "right": [
+            { "type": "numbered-list", "items": [
+              { "marker": "1", "text": "Congress couldn't pay soldiers who had fought in the Revolution" },
+              { "marker": "2", "text": "States printed worthless paper money, causing inflation" },
+              { "marker": "3", "text": "Foreign nations stopped taking America seriously" },
+              { "marker": "4", "text": "Interstate trade wars were crippling businesses" },
+              { "marker": "5", "text": "Congress couldn't pass laws without unanimous consent" }
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "type": "story",
+      "eyebrow": "Chapter 4",
+      "title": "Shays' Rebellion: The Breaking Point",
+      "illoColor": "linear-gradient(145deg,#0e1e30,#1a3050)",
+      "imagePrompt": "Dramatic illustration of Shays Rebellion 1786 Massachusetts, a determined group of farmers and Revolutionary War veterans in rough working clothes marching through a snow covered town toward a county courthouse, their leader Daniel Shays at the front with a weathered resolute face, torches lit in the cold winter night, frightened judges and town officials watching anxiously from inside the courthouse windows, a letter being written urgently to warn George Washington, stark cold blues and whites with warm torch fire, tense historical drama",
+      "imageAlt": "Daniel Shays leading armed farmers toward a Massachusetts courthouse in winter",
+      "content": [
+        { "type": "text", "value": "In 1786 and 1787, a Massachusetts farmer and Revolutionary War veteran named Daniel Shays led hundreds of armed men in an uprising against the state government. Farmers crushed by debt and heavy taxes were losing their farms — and they'd had enough." },
+        { "type": "text", "value": "The national government watched helplessly. It had no army, no money to raise one, and no authority to act. Massachusetts had to handle the crisis on its own." },
+        { "type": "pull-quote", "quote": "I am mortified beyond expression when I view the clouds that have spread over the brightest morn that ever dawned upon any country.", "cite": "George Washington, on Shays' Rebellion, 1786" },
+        { "type": "text", "value": "Shays' Rebellion was a wake-up call that alarmed leaders across the country. If the national government couldn't protect citizens from internal rebellion, what was the point of having one? Something had to change — fast." }
+      ]
+    },
+    {
+      "id": "ch05",
+      "type": "story-flip",
+      "eyebrow": "Chapter 5",
+      "title": "The Call to Convention",
+      "illoColor": "linear-gradient(145deg,#1a2a1a,#2a4a2a)",
+      "imagePrompt": "Compelling editorial illustration showing delegates receiving urgent letters and riding horses toward Philadelphia from different states across a colonial American map, arrows converging on Philadelphia, James Madison at his desk in Virginia surrounded by books on government and philosophy by Locke Montesquieu and Rousseau preparing detailed notes intensely by candlelight, a sense of urgency and historic purpose, deep navy blue tones with warm candlelight accents",
+      "imageAlt": "Delegates riding to Philadelphia from all directions, Madison studying by candlelight",
+      "content": [
+        { "type": "text", "value": "In 1787, delegates were invited to Philadelphia to \"revise\" the Articles of Confederation. At least, that was the official story. Many attendees had something far more ambitious in mind: scrapping the whole system and starting fresh." },
+        { "type": "dyk", "label": "Did You Know?", "text": "Rhode Island refused to send any delegates. They were happy with the weak national government — it let them pursue their own financial interests without interference. They were the last state to ratify the Constitution, and only did so two years later under pressure." },
+        { "type": "text", "value": "55 delegates from 12 states made the journey. They were lawyers, farmers, merchants, and war heroes. The youngest was 26-year-old Jonathan Dayton of New Jersey. The oldest was 81-year-old Benjamin Franklin, who was so infirm he had to be carried to sessions in a sedan chair." },
+        { "type": "text", "value": "Their official mandate was limited. Their actual ambitions were unlimited. And they knew it." },
+        { "type": "key-box", "label": "Fast Facts", "term": "The Constitutional Convention", "definition": "55 delegates &middot; 12 states &middot; Starting date: May 25, 1787 &middot; Location: Independence Hall, Philadelphia &middot; Duration: 116 days" }
+      ]
+    },
+    {
+      "id": "ch06",
+      "type": "drama",
+      "eyebrow": "Chapter 6",
+      "title": "Independence Hall, Summer of 1787",
+      "illoColor": "linear-gradient(145deg,#1a2030,#2a3850)",
+      "imagePrompt": "Atmospheric illustration of Philadelphia in May 1787, the city's busy cobblestone streets with horse-drawn carriages and colonials in fine dress, Independence Hall prominent in the background with closed shuttered windows indicating secrecy, 55 delegates arriving in groups, a guard stands outside the heavy wooden doors, a thermometer on a brick wall showing extreme summer heat, warm golden and brick tones of colonial Philadelphia architecture, sense of a historic secret gathering",
+      "imageAlt": "Philadelphia 1787 with Independence Hall's shuttered windows, delegates arriving",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "Philadelphia in the summer of 1787 was brutally hot and muggy. Inside Independence Hall, it was even worse — the delegates kept the windows and doors shut to maintain secrecy. Not a word of the debates was supposed to leave the room." },
+            { "type": "text", "value": "The secrecy was deliberate. The Founders knew they were going far beyond their official mandate. If the public found out what they were actually doing — throwing out the Articles entirely — there could be a political firestorm before they'd even finished." }
+          ],
+          "right": [
+            { "type": "pull-quote", "quote": "No man felt himself obliged to retain his opinions any longer than he was satisfied of their propriety and truth.", "cite": "James Madison on the convention's atmosphere" },
+            { "type": "numbered-list", "items": [
+              { "marker": "★", "text": "Delegates swore an oath of secrecy" },
+              { "marker": "★", "text": "Windows stayed shut even in 90°F+ heat" },
+              { "marker": "★", "text": "Madison took detailed notes at every session" },
+              { "marker": "★", "text": "Debates lasted from May through September" }
+            ]}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "type": "story",
+      "eyebrow": "Chapter 7",
+      "title": "James Madison: The Architect",
+      "illoColor": "linear-gradient(145deg,#1a1a30,#2a2a50)",
+      "imagePrompt": "Portrait-style illustration of James Madison, small and slight in stature but intensely focused, standing before a wall of books and documents in his candlelit study at Montpelier Virginia, holding his detailed handwritten notes from the Constitutional Convention, beside him a drafting table with the Virginia Plan blueprint spread out, bookshelves floor to ceiling filled with volumes on philosophy government and history, warm candlelight casting deep shadows, intellectually powerful atmosphere in sepia and gold tones",
+      "imageAlt": "James Madison in his study surrounded by books, holding his Constitutional Convention notes",
+      "content": [
+        { "type": "text", "value": "If the Constitution had one author above all others, it was James Madison of Virginia. Small in stature — just 5'4\" and about 100 pounds — he was a giant in ideas. Before the convention, he spent months studying every republic and democracy in history to figure out what worked and what didn't." },
+        { "type": "pull-quote", "quote": "The advice nearest my heart and deepest in my convictions is that the Union of the States be cherished and perpetuated.", "cite": "James Madison" },
+        { "type": "text", "value": "Madison arrived with a fully formed plan — the <strong>Virginia Plan</strong> — which became the starting point for all debates. It proposed a powerful national government with three separate branches, a two-house legislature, and the power to veto state laws." },
+        { "type": "text", "value": "Equally important, Madison sat near the front of the hall at every session and wrote down nearly everything said. His notes are the primary record we have of what happened inside that room. Without them, we'd know almost nothing about how the Constitution was made." },
+        { "type": "key-box", "label": "Key Term", "term": "Virginia Plan", "definition": "Madison's proposal for a strong central government with three branches. It became the framework for the Constitution, though it was heavily debated and revised." }
+      ]
+    },
+    {
+      "id": "ch08",
+      "type": "story-flip",
+      "eyebrow": "Chapter 8",
+      "title": "The Other Giants in the Room",
+      "illoColor": "linear-gradient(145deg,#1a2030,#243460)",
+      "imagePrompt": "Compelling portrait illustration of three Founding Fathers at the Constitutional Convention: George Washington tall and commanding presiding from an elevated chair with a carved rising sun on its back, Benjamin Franklin elderly at 81 seated with his walking stick looking wise and quietly amused, Alexander Hamilton young and energetic gesturing passionately while pointing at a map of the new nation, Philadelphia assembly hall setting with other delegates visible in background, warm candlelit historical atmosphere, dignified and powerful",
+      "imageAlt": "Washington presiding, Franklin wise and amused, Hamilton gesturing passionately",
+      "content": [
+        { "type": "persons", "items": [
+          { "avatar": "🏛️", "role": "Presiding Officer", "name": "George Washington", "desc": "Washington's mere presence gave the convention legitimacy. He rarely spoke during debates, but his steady leadership held the process together. Delegates knew that whatever emerged, Washington would likely lead the new government." },
+          { "avatar": "🔭", "role": "Elder Statesman · Age 81", "name": "Benjamin Franklin", "desc": "Franklin was the convention's wise grandfather. When debates got heated, he offered humor and perspective. His closing speech — urging every delegate to sign despite reservations — was one of the most important moments of the entire summer." },
+          { "avatar": "⚡", "role": "New York Delegate", "name": "Alexander Hamilton", "desc": "Hamilton wanted a powerful central government — perhaps too powerful for most delegates. But his contributions were critical. After the convention, he wrote 51 of the 85 Federalist Papers that persuaded states to ratify the document." }
+        ]}
+      ]
+    },
+    {
+      "id": "ch09",
+      "type": "drama",
+      "eyebrow": "Chapter 9",
+      "title": "The Great Debates",
+      "illoColor": "linear-gradient(145deg,#2a0a0a,#4a1a1a)",
+      "imagePrompt": "Tense editorial illustration inside Independence Hall during the great debates of summer 1787, delegates from large states and small states facing each other across tables in heated argument with pointing fingers and raised voices, a chalkboard showing population numbers for Virginia versus Delaware illustrating the representation conflict, the room divided and dramatic, candlelit with deep shadows emphasizing tension and moral weight, the gravity of the decisions being made visible on every face, intense historical drama",
+      "imageAlt": "Heated debate inside Independence Hall between large and small state delegates",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "The convention nearly collapsed multiple times. Three towering conflicts threatened to destroy everything the delegates were trying to build." },
+            { "type": "pull-quote", "quote": "The question of representation was the most explosive issue of the convention — and it nearly ended everything.", "cite": "Constitutional historians" },
+            { "type": "text", "value": "<strong>Big States vs. Small States:</strong> Large states wanted representation based on population. Small states wanted equal representation. Neither side would budge for weeks." }
+          ],
+          "right": [
+            { "type": "text", "value": "<strong>Slavery and the Three-Fifths Compromise:</strong> Southern states wanted enslaved people counted toward representation but not taxation. Northern states objected. The shameful \"three-fifths compromise\" counted enslaved people as three-fifths of a person — a moral failure that would haunt the nation for decades." },
+            { "type": "text", "value": "<strong>How to Elect a President:</strong> Direct popular vote? Congress picks? State legislatures? The delegates debated this for weeks before inventing the Electoral College — itself a compromise that still shapes our elections today." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch10",
+      "type": "story",
+      "eyebrow": "Chapter 10",
+      "title": "The Great Compromise",
+      "illoColor": "linear-gradient(145deg,#102010,#1a4020)",
+      "imagePrompt": "Illustration of Roger Sherman of Connecticut standing in the assembly hall presenting his Great Compromise solution to the deadlocked delegates, a diagram showing two chambers of Congress on paper before him, large state delegates on one side looking relieved, small state delegates on the other side nodding in cautious agreement, the mood visibly shifting from tense to hopeful as morning light breaks through tall windows onto the compromise document, sense of historic breakthrough, warm golden light replacing the previous shadows",
+      "imageAlt": "Roger Sherman presenting the Great Compromise to relieved delegates from large and small states",
+      "content": [
+        { "type": "text", "value": "With large states and small states deadlocked for weeks, the convention was on the verge of falling apart. Then Roger Sherman of Connecticut stood up with a solution that saved everything." },
+        { "type": "text", "value": "His idea was elegant: <strong>two chambers of Congress</strong>, each designed differently." },
+        { "type": "numbered-list", "items": [
+          { "marker": "1", "text": "<strong>The Senate</strong> — Two senators from every state, regardless of population. Small states loved this. Delaware had the same voice as Virginia." },
+          { "marker": "2", "text": "<strong>The House of Representatives</strong> — Seats based on each state's population. Large states loved this. More people meant more power." }
+        ]},
+        { "type": "key-box", "label": "Key Term", "term": "The Great Compromise (Connecticut Compromise)", "definition": "Roger Sherman's 1787 plan to create a bicameral (two-house) Congress, solving the deadlock between large and small states. It is the foundation of Congress as we know it today." },
+        { "type": "text", "value": "It wasn't a perfect solution — no one got everything they wanted. But it was a deal everyone could live with. That's what made it brilliant." }
+      ]
+    },
+    {
+      "id": "ch11",
+      "type": "story-flip",
+      "eyebrow": "Chapter 11",
+      "title": "What They Built: The Seven Articles",
+      "illoColor": "linear-gradient(145deg,#0e1830,#1a2850)",
+      "imagePrompt": "Educational diagram-style illustration showing the structure of the United States Constitution as a grand classical building blueprint, seven stone pillars labeled Article I through Article VII supporting a roof labeled Supreme Law of the Land, each pillar has details showing Congress, President, Courts, States, Amendments, Supremacy, Ratification, the building stands on a broad foundation labeled We the People carved in stone, classical American architecture style, gold and navy blue tones, clear and powerful visual metaphor",
+      "imageAlt": "Constitutional structure as classical architecture with seven article pillars on We the People foundation",
+      "content": [
+        { "type": "text", "value": "When the convention finished its work, they had produced a document of just 4,543 words — shorter than most school essays. But those words created the entire structure of American government. The document begins with a powerful opening: <em>\"We the People of the United States...\"</em>" },
+        { "type": "text", "value": "It is divided into seven articles:" },
+        { "type": "articles-mini", "items": [
+          { "num": "Article I", "name": "Congress", "desc": "Creates the legislative branch — the Senate and House — and lists its powers" },
+          { "num": "Article II", "name": "The President", "desc": "Creates the executive branch and defines the President's powers and how they're elected" },
+          { "num": "Article III", "name": "The Courts", "desc": "Creates the Supreme Court and defines federal judicial power" },
+          { "num": "Article IV", "name": "The States", "desc": "Defines the relationship between states and the national government" },
+          { "num": "Article V", "name": "Amendments", "desc": "Explains how the Constitution can be changed" },
+          { "num": "Articles VI&ndash;VII", "name": "Supremacy &amp; Ratification", "desc": "Makes the Constitution the supreme law of the land; sets up ratification process" }
+        ]}
+      ]
+    },
+    {
+      "id": "ch12",
+      "type": "story",
+      "eyebrow": "Chapter 12",
+      "title": "The Amendment Process",
+      "illoColor": "linear-gradient(145deg,#1a0e2a,#2a1a4a)",
+      "imagePrompt": "Clear instructional illustration showing the Constitutional amendment process as a visual pathway or flowchart, Step 1 shows a Congress building with two-thirds vote required glowing in gold, branching to Step 2 showing a map of states with three-fourths highlighted and approved, a tall scroll showing the 27 amendments stacked like layers with the Bill of Rights at the top highlighted in gold, serious and educational illustration style, patriotic red white and blue color scheme with clean diagram aesthetics",
+      "imageAlt": "Amendment process flowchart showing Congress vote and state ratification steps",
+      "content": [
+        { "type": "text", "value": "The Founders weren't foolish enough to think they'd gotten everything right. So they built in a process for changing — or <em>amending</em> — the Constitution. But they made it intentionally difficult. This wasn't a document you could update on a whim." },
+        { "type": "text", "value": "<strong>Step 1 — Proposing an Amendment (choose one path):</strong>" },
+        { "type": "numbered-list", "items": [
+          { "marker": "A", "text": "A two-thirds vote in both the House and the Senate, OR" },
+          { "marker": "B", "text": "A national convention called by two-thirds of state legislatures (this path has never been used)" }
+        ]},
+        { "type": "text", "value": "<strong>Step 2 — Ratifying an Amendment (choose one path):</strong>" },
+        { "type": "numbered-list", "items": [
+          { "marker": "A", "text": "Three-fourths (38 of 50) of state legislatures must approve, OR" },
+          { "marker": "B", "text": "Three-fourths of special state ratifying conventions must approve" }
+        ]},
+        { "type": "dyk", "label": "By the Numbers", "text": "Over 11,000 amendments have been proposed in U.S. history. Only 27 have ever been ratified. The first ten — the Bill of Rights — were added in 1791, just two years after the Constitution took effect." }
+      ]
+    },
+    {
+      "id": "ch13",
+      "type": "story-flip",
+      "eyebrow": "Chapter 13",
+      "title": "Selling the Constitution: Ratification",
+      "illoColor": "linear-gradient(145deg,#102020,#1a3840)",
+      "imagePrompt": "Exciting illustration of the ratification battle across the 13 states in 1787 and 1788, a map of the eastern seaboard with some states colored gold for ratified and others in shadow for undecided, Federalists holding Federalist Papers pamphlets arguing passionately with Anti-Federalists in colonial town squares, Alexander Hamilton and James Madison writing furiously by candlelight, crowds debating outside state capitol buildings, Delaware shown prominently as First State with a bright star, the drama and energy of democratic debate, warm historical tones",
+      "imageAlt": "Ratification debate map with Federalists and Anti-Federalists arguing across the states",
+      "content": [
+        { "type": "text", "value": "The convention's work was done — but the Constitution wasn't law yet. It needed to be ratified (approved) by at least 9 of the 13 states. What followed was one of the greatest political debates in American history." },
+        { "type": "key-box", "label": "Two Sides", "term": "Federalists vs. Anti-Federalists", "definition": "<strong>Federalists</strong> (Hamilton, Madison, Jay) argued the Constitution would create a strong but limited national government with crucial checks and balances. They wrote 85 essays known as <em>The Federalist Papers</em> to make their case.<br><br><strong>Anti-Federalists</strong> worried the new government was too powerful and would crush individual freedoms. Their pressure led directly to the Bill of Rights." },
+        { "type": "text", "value": "Delaware was the first state to ratify, on December 7, 1787 — just three months after the convention ended. New Hampshire became the crucial 9th state on June 21, 1788, officially making the Constitution law." },
+        { "type": "dyk", "label": "Did You Know?", "text": "The Federalist Papers, written under the pen name \"Publius,\" are still cited by the Supreme Court today as evidence of what the Founders originally intended the Constitution to mean." }
+      ]
+    },
+    {
+      "id": "ch14",
+      "type": "ending",
+      "eyebrow": "Chapter 14",
+      "title": "Why 235+ Years and Still Standing",
+      "illoColor": "linear-gradient(145deg,#1a2030,#1b2a4a)",
+      "imagePrompt": "Inspiring full-bleed illustration connecting 1787 to the present day, on the left a colonial delegate holds the original Constitution parchment with quill pen, on the right a modern diverse group of middle school students holds a copy of the same Constitution, between them a glowing golden timeline of important amendments including abolition of slavery and women's suffrage, a luminous American flag waves across both eras tying them together, hopeful and empowering atmosphere, the message that the Constitution belongs to everyone across all of American history",
+      "imageAlt": "Colonial delegate and modern students both holding the Constitution across time",
+      "content": [
+        { "type": "text", "value": "The United States Constitution is the oldest written national constitution still in active use in the world. At just 4,543 words in its original form, it is also one of the shortest. Yet it has governed a nation that has grown from 4 million people to 335 million, from 13 states to 50, from a coastal republic to a global power." },
+        { "type": "text", "value": "Its genius lies in what it <em>doesn't</em> say as much as what it does. Its broad language — \"due process,\" \"cruel and unusual punishment,\" \"equal protection\" — was designed to be interpreted across time, not frozen in 1787." },
+        { "type": "text", "value": "The Founders knew they weren't perfect. They built a machine for self-correction: the amendment process. Slavery — which they shamefully failed to end — was abolished by the 13th Amendment in 1865. Women gained the vote with the 19th Amendment in 1920." },
+        { "type": "pull-quote", "quote": "\"We the People\" — those three words aren't just an opening. They're a statement of ownership. The Constitution doesn't belong to Congress or the President or the courts. It belongs to you." },
+        { "type": "the-end", "bookNum": 1, "series": "We the People: A Constitution Series", "hubUrl": "index.html" }
+      ]
+    }
+  ]
+}

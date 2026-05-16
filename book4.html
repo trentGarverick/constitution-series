@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Changing the Rules — We the People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Changing the Rules — We the People">
+<meta property="og:description" content="From abolishing slavery to giving 18-year-olds the vote, discover how America has used the amendment process to grow and change — and what that says about democracy.">
+<meta property="og:image" content="/images/book4-cover.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="768">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root {
+  --navy:    #1B2A4A;
+  --navy2:   #243464;
+  --gold:    #C4882B;
+  --gold2:   #E5AA45;
+  --cream:   #F5EDD6;
+  --parchment: #EDE0C0;
+  --tan:     #D4C5A9;
+  --red:     #8B1A1A;
+  --ink:     #1C1610;
+  --muted:   #7A6F5A;
+  --page-bg: #F2E8D0;
+  --nav-h:   60px;
+  --dot-row: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #0d1520; font-family: 'Lora', serif; color: var(--ink); }
+
+/* ── TOP NAV ── */
+#top-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,.5);
+  border-bottom: 2px solid var(--gold);
+}
+.nav-back {
+  color: var(--gold); text-decoration: none;
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap; transition: color .15s;
+}
+.nav-back:hover { color: var(--gold2); }
+.nav-sep { width: 1px; height: 22px; background: rgba(255,255,255,.2); }
+.nav-series {
+  font-family: 'Cinzel', serif; font-size: .7rem;
+  color: rgba(245,237,214,.5); letter-spacing: .1em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-title {
+  font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700;
+  color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-counter {
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; color: var(--gold); white-space: nowrap;
+}
+.share-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: transparent; border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); border-radius: 2px;
+  font-family: 'Nunito', sans-serif; font-size: .68rem;
+  font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 10px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.share-btn:hover { background: rgba(196,136,43,.15); }
+.share-btn.copied { background: var(--gold); color: #0e1d38; border-color: var(--gold); }
+
+/* ── PROGRESS DOTS ── */
+#dot-nav {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  height: var(--dot-row);
+  background: rgba(27,42,74,.92);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  z-index: 199;
+  border-bottom: 1px solid rgba(196,136,43,.3);
+  flex-wrap: wrap; padding: 0 8px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(245,237,214,.2);
+  border: 1px solid rgba(245,237,214,.3);
+  cursor: pointer; flex-shrink: 0;
+  transition: background .2s, transform .2s;
+}
+.dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+.dot:hover:not(.active) { background: rgba(196,136,43,.5); }
+
+/* ── BOOK CONTAINER ── */
+#book-container {
+  position: fixed;
+  top: calc(var(--nav-h) + var(--dot-row));
+  left: 0; right: 0; bottom: 0;
+}
+
+/* ── ALL PAGES ── */
+.page { display: none; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.page.active { display: flex; }
+
+/* ── COVER PAGE ── */
+.cover-page {
+  flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg,#0e1d38 0%,#1b2a4a 40%,#2a4070 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cover-page::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(196,136,43,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-page .cover-illo {
+  width: 100%; max-height: 55%; object-fit: cover;
+  position: absolute; top: 0; left: 0; right: 0;
+}
+.cover-overlay {
+  position: relative; z-index: 2; margin-top: auto;
+  background: linear-gradient(to top, rgba(14,29,56,.98) 0%, rgba(14,29,56,.85) 70%, transparent 100%);
+  width: 100%; padding: 36px 40px 40px; text-align: center;
+}
+.cover-series-label {
+  font-family: 'Nunito', sans-serif; font-size: .7rem; font-weight: 800;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.cover-book-num {
+  font-family: 'Nunito', sans-serif; font-size: .68rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(245,237,214,.55); margin-bottom: 14px;
+}
+.cover-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 900; color: var(--cream); line-height: 1.12; margin-bottom: 8px;
+}
+.cover-subtitle {
+  font-family: 'Lora', serif; font-size: clamp(.95rem, 2.2vw, 1.3rem);
+  font-style: italic; color: var(--gold2); margin-bottom: 18px;
+}
+.cover-desc {
+  font-family: 'Lora', serif; font-size: clamp(.85rem, 1.8vw, 1rem);
+  color: rgba(245,237,214,.68); line-height: 1.65; max-width: 540px;
+  margin: 0 auto 28px;
+}
+.cover-start-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: #0e1d38;
+  font-family: 'Nunito', sans-serif; font-size: .82rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 2px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.cover-start-btn:hover { background: var(--gold2); transform: scale(1.03); }
+
+/* ── STORY PAGE ── */
+.story-page { flex-direction: row; background: var(--page-bg); }
+.story-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.story-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-page .text-panel { flex: 1; padding: 36px 40px 36px 36px; overflow-y: auto; display: block; background: var(--page-bg); }
+.story-page.flip { flex-direction: row-reverse; }
+.story-page.flip .text-panel { padding: 36px 36px 36px 40px; }
+
+/* ── DRAMA PAGE ── */
+.drama-page { flex-direction: column; background: var(--navy); }
+.drama-page .illo-full { width: 100%; height: 52%; flex-shrink: 0; overflow: hidden; }
+.drama-page .illo-full .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drama-page .drama-text {
+  flex: 1; padding: 32px 48px; overflow-y: auto;
+  background: var(--navy); color: var(--cream); display: block;
+}
+
+/* ── ENDING PAGE ── */
+.ending-page { flex-direction: row; background: var(--page-bg); }
+.ending-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.ending-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ending-page .text-panel { flex: 1; padding: 36px 40px; overflow-y: auto; display: block; }
+
+/* ── TWO-COLUMN LAYOUT ── */
+.two-col { display: flex; gap: 28px; flex-wrap: wrap; }
+.two-col .col { flex: 1; min-width: 220px; }
+
+/* ── TEXT COMPONENTS ── */
+.eyebrow {
+  font-family: 'Nunito', sans-serif; font-size: .65rem; font-weight: 800;
+  letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+}
+.drama-page .eyebrow { color: var(--gold2); }
+
+.chapter-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+  font-weight: 700; color: var(--navy); line-height: 1.18; margin-bottom: 16px;
+}
+.drama-page .chapter-title { color: var(--cream); }
+
+.rule { width: 48px; height: 3px; background: var(--gold); margin-bottom: 18px; border-radius: 1px; }
+.drama-page .rule { background: var(--gold2); }
+
+.body-text { font-family: 'Lora', serif; font-size: clamp(.88rem, 1.6vw, 1rem); line-height: 1.82; color: var(--ink); margin-bottom: .9em; }
+.drama-page .body-text { color: rgba(245,237,214,.88); }
+
+/* Pull quote */
+.pull-quote {
+  border-left: 3px solid var(--gold); background: rgba(196,136,43,.08);
+  padding: 14px 18px; margin: 16px 0; border-radius: 0 3px 3px 0;
+}
+.drama-page .pull-quote { background: rgba(196,136,43,.15); border-left-color: var(--gold2); }
+.pull-quote p {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: clamp(.9rem, 1.7vw, 1.05rem); color: var(--navy2); line-height: 1.6; margin: 0 0 6px;
+}
+.drama-page .pull-quote p { color: var(--cream); }
+.pull-quote cite {
+  font-family: 'Nunito', sans-serif; font-size: .66rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal;
+}
+.drama-page .pull-quote cite { color: var(--gold2); }
+
+/* Key term box */
+.key-box { background: var(--navy); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; }
+.key-box .key-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+}
+.key-box strong { font-family: 'Cinzel', serif; font-size: .95rem; color: var(--cream); display: block; margin-bottom: 4px; }
+.key-box p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: rgba(245,237,214,.82); }
+
+/* Did You Know */
+.dyk { background: var(--red); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; position: relative; overflow: hidden; }
+.dyk::after { content: '?'; position: absolute; right: 12px; top: -4px; font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 900; color: rgba(255,255,255,.1); line-height: 1; }
+.dyk .dyk-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,214,.7); margin-bottom: 5px;
+}
+.dyk p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: var(--cream); position: relative; z-index: 1; }
+
+/* Numbered list */
+.numbered-list { list-style: none; margin: 14px 0; }
+.numbered-list li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: clamp(.82rem, 1.5vw, .95rem); line-height: 1.6; }
+.numbered-list .n {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.drama-page .numbered-list .n { background: var(--gold); color: var(--navy); }
+
+/* Articles mini grid */
+.articles-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.art-mini { background: rgba(27,42,74,.07); border-left: 3px solid var(--navy); padding: 9px 11px; border-radius: 0 2px 2px 0; }
+.art-mini:nth-child(even) { border-left-color: var(--red); }
+.art-mini .art-n { font-family: 'Nunito', sans-serif; font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.art-mini .art-name { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.art-mini .art-desc { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+
+/* Person cards */
+.person-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.person-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 2px solid var(--gold);
+}
+.person-role { font-family: 'Nunito', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.person-name { font-family: 'Cinzel', serif; font-size: .88rem; font-weight: 700; color: var(--navy); }
+.person-desc { font-size: clamp(.78rem, 1.4vw, .88rem); line-height: 1.55; color: var(--muted); }
+
+/* The End block */
+.the-end-block { text-align: center; padding: 24px 20px; margin-top: 8px; }
+.te-label { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+.te-series { font-family: 'Nunito', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.te-next-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--navy); color: var(--gold);
+  font-family: 'Nunito', sans-serif; font-size: .76rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 11px 22px; border-radius: 2px; text-decoration: none; transition: background .2s;
+}
+.te-next-btn:hover { background: var(--navy2); }
+
+/* ── PREV / NEXT ARROWS ── */
+#prev-btn, #next-btn {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 150;
+  background: rgba(27,42,74,.75); border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s, transform .2s;
+  backdrop-filter: blur(4px);
+}
+#prev-btn { left: 10px; }
+#next-btn { right: 10px; }
+#prev-btn:hover, #next-btn:hover { background: rgba(27,42,74,.95); transform: translateY(-50%) scale(1.08); }
+#prev-btn.hidden, #next-btn.hidden { opacity: 0; pointer-events: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .story-page, .story-page.flip, .ending-page { flex-direction: column; }
+  .story-page .illo-panel, .story-page.flip .illo-panel, .ending-page .illo-panel {
+    width: 100%; min-height: 0; height: 42%; flex-shrink: 0;
+  }
+  .story-page .text-panel, .story-page.flip .text-panel, .ending-page .text-panel { padding: 20px 22px; flex: 1; }
+  .drama-page .drama-text { padding: 20px 24px; }
+  .articles-mini { grid-template-columns: 1fr; }
+  #prev-btn { left: 4px; }
+  #next-btn { right: 4px; }
+  .nav-series { display: none; }
+  .two-col { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<img src="images/book4-cover.png?v=1778940567116" alt="Changing the Rules — We the People" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;">
+
+<nav id="top-nav">
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Series Hub
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-series">We the People</span>
+  <div class="nav-sep"></div>
+  <span class="nav-title">Changing the Rules</span>
+  <div class="nav-right">
+    <span class="nav-counter" id="nav-counter">1 / 12</span>
+    <button class="share-btn" id="share-btn">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Share
+    </button>
+  </div>
+</nav>
+
+<div id="dot-nav">
+  <div class="dot active" data-page="0" title="Changing the Rules"></div>
+  <div class="dot" data-page="1" title="Chapter 1"></div>
+  <div class="dot" data-page="2" title="Chapter 2"></div>
+  <div class="dot" data-page="3" title="Chapter 3"></div>
+  <div class="dot" data-page="4" title="Chapter 4"></div>
+  <div class="dot" data-page="5" title="Chapter 5"></div>
+  <div class="dot" data-page="6" title="Chapter 6"></div>
+  <div class="dot" data-page="7" title="Chapter 7"></div>
+  <div class="dot" data-page="8" title="Chapter 8"></div>
+  <div class="dot" data-page="9" title="Chapter 9"></div>
+  <div class="dot" data-page="10" title="Chapter 10"></div>
+  <div class="dot" data-page="11" title="Summary"></div>
+</div>
+
+<button id="prev-btn" class="hidden" aria-label="Previous page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button id="next-btn" aria-label="Next page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="book-container">
+<div class="page cover-page active" data-pg="0">
+  <img src="images/book4-cover.png?v=1778940567116" alt="Americans across history adding amendment tablets to the Constitution wall, each glowing gold" class="page-illo cover-illo" loading="lazy">
+  <div class="cover-overlay">
+    <p class="cover-series-label">★ We the People: A Constitution Series ★</p>
+    <p class="cover-book-num">Book Four</p>
+    <h1 class="cover-title">Changing the Rules</h1>
+    <p class="cover-subtitle">Amendments Beyond the Bill of Rights</p>
+    <p class="cover-desc">The Founders knew they weren't perfect. So they built in a way to fix their mistakes. Seventeen times since 1791, Americans have used it — abolishing slavery, granting women the vote, and lowering the voting age.</p>
+    <button class="cover-start-btn" onclick="goTo(1)">Start Reading <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="1">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#2e4a8e)">
+    <img src="images/book4-ch01.png?v=1778940567116" alt="Founders debating amendment process with balance scale showing flexibility versus stability" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 1</p>
+    <h2 class="chapter-title">Why the Amendment Process Exists</h2>
+    <div class="rule"></div>
+    <p class="body-text">The Founders faced a difficult design challenge: how do you make a constitution permanent enough to provide stability, but flexible enough to be fixed when it's wrong? Their answer was Article V — the amendment process.</p>
+<p class="body-text">They deliberately made it hard. Very hard. Not impossible, but hard enough that amendments only pass when there is broad, sustained national agreement. This prevents temporary political majorities from rewriting the Constitution on a whim — while still allowing genuine, lasting change.</p>
+<div class="key-box">
+  <p class="key-label">The Two-Step Process</p>
+  <strong>Propose, Then Ratify</strong>
+  <p><strong>Step 1 — Propose:</strong> Two-thirds of both the House and Senate must approve the proposed amendment (or two-thirds of state legislatures can call a convention — never used).<br><br><strong>Step 2 — Ratify:</strong> Three-fourths of states (currently 38 of 50) must approve it. States can debate and vote over years or even decades.</p>
+</div>
+<p class="body-text">The result? Since 1791, over 11,000 amendments have been proposed. Only 27 have ever been ratified. The process works exactly as designed — demanding enough to filter out bad ideas, achievable enough to allow genuine progress.</p>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>The ERA — Equal Rights Amendment, guaranteeing equal rights regardless of sex — was proposed in 1972 and ratified by 38 states by 2020. Whether it is legally part of the Constitution is still being debated, because several states tried to rescind their ratifications and the deadline had long passed.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="2">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2030,#243460)">
+    <img src="images/book4-ch02.png?v=1778940567116" alt="All 27 amendments on a color-coded timeline from 1791 to 1992" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 2</p>
+    <h2 class="chapter-title">All 27 Amendments at a Glance</h2>
+    <div class="rule"></div>
+    <p class="body-text">The 27 amendments fall into four broad eras. Amendments 1–10 — the Bill of Rights — were covered in Book 2. This book covers amendments 11 through 27.</p>
+<div class="articles-mini">
+  <div class="art-mini">
+    <p class="art-n">11th (1795)</p>
+    <p class="art-name">State Lawsuit Immunity</p>
+    <p class="art-desc">Federal courts cannot hear suits against a state by citizens of another state</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">12th (1804)</p>
+    <p class="art-name">Electoral College Fix</p>
+    <p class="art-desc">Electors cast separate votes for President and Vice President</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">13th (1865)</p>
+    <p class="art-name">Abolition of Slavery</p>
+    <p class="art-desc">Slavery and involuntary servitude are abolished throughout the United States</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">14th (1868)</p>
+    <p class="art-name">Equal Protection</p>
+    <p class="art-desc">Citizenship by birth; equal protection and due process for all persons</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">15th (1870)</p>
+    <p class="art-name">Voting Rights</p>
+    <p class="art-desc">The right to vote cannot be denied based on race or previous condition of servitude</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">16th (1913)</p>
+    <p class="art-name">Income Tax</p>
+    <p class="art-desc">Congress has the power to levy an income tax</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">17th (1913)</p>
+    <p class="art-name">Direct Election of Senators</p>
+    <p class="art-desc">Senators are elected directly by voters, not state legislatures</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">18th (1919)</p>
+    <p class="art-name">Prohibition</p>
+    <p class="art-desc">Production and sale of alcohol is banned nationwide</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">19th (1920)</p>
+    <p class="art-name">Women's Suffrage</p>
+    <p class="art-desc">The right to vote cannot be denied based on sex</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">20th (1933)</p>
+    <p class="art-name">Lame Duck Fix</p>
+    <p class="art-desc">Changes start dates for presidential and congressional terms</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">21st (1933)</p>
+    <p class="art-name">Repeal of Prohibition</p>
+    <p class="art-desc">The 18th Amendment is repealed; alcohol is legal again</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">22nd (1951)</p>
+    <p class="art-name">Presidential Term Limits</p>
+    <p class="art-desc">No person may be elected President more than twice</p>
+  </div>
+</div>
+<div class="articles-mini">
+  <div class="art-mini">
+    <p class="art-n">23rd (1961)</p>
+    <p class="art-name">DC Electoral Votes</p>
+    <p class="art-desc">Washington D.C. receives electoral votes for President</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">24th (1964)</p>
+    <p class="art-name">Poll Tax Abolished</p>
+    <p class="art-desc">Charging a fee to vote in federal elections is unconstitutional</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">25th (1967)</p>
+    <p class="art-name">Presidential Succession</p>
+    <p class="art-desc">Establishes the line of succession and procedures if the President is incapacitated</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">26th (1971)</p>
+    <p class="art-name">Voting Age Lowered</p>
+    <p class="art-desc">The voting age is lowered from 21 to 18</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">27th (1992)</p>
+    <p class="art-name">Congressional Pay</p>
+    <p class="art-desc">Congressional pay raises cannot take effect until after the next election</p>
+  </div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="3">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2a3a,#2a4a6a)">
+    <img src="images/book4-ch03.png?v=1778940567116" alt="11th Amendment state immunity and 12th Amendment electoral fix side by side" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 3</p>
+    <h2 class="chapter-title">The Early Fixes: Amendments 11 and 12</h2>
+    <div class="rule"></div>
+    <p class="body-text">The first two amendments after the Bill of Rights came quickly — because two specific problems demanded immediate fixes.</p>
+<div class="key-box">
+  <p class="key-label">11th Amendment (1795)</p>
+  <strong>State Lawsuit Immunity</strong>
+  <p>In 1793, the Supreme Court ruled that a citizen of South Carolina could sue the state of Georgia in federal court. States were alarmed — they worried they'd be buried in lawsuits. The 11th Amendment reversed that ruling: federal courts cannot hear a lawsuit brought by a citizen of one state against a different state.</p>
+</div>
+<p class="body-text">The 11th Amendment was the first time the Constitution was amended to override a Supreme Court ruling. It wouldn't be the last.</p>
+<div class="key-box">
+  <p class="key-label">12th Amendment (1804)</p>
+  <strong>Electoral College Reform</strong>
+  <p>The election of 1800 exposed a flaw: electors cast two votes for President, with no separate vote for Vice President. Thomas Jefferson and his running mate Aaron Burr tied with 73 votes each, throwing the election to the House of Representatives. The 12th Amendment fixed this by requiring separate ballots for President and Vice President.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>The election of 1800 took 36 rounds of voting in the House before Jefferson finally won. Alexander Hamilton, who despised Burr, persuaded Federalist representatives to support Jefferson — a decision that contributed to the famous duel in which Burr fatally shot Hamilton in 1804.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="4">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a1010,#2a1a20)">
+    <img src="images/book4-ch04.png?v=1778940567116" alt="Congress celebrates passage of the 13th Amendment, Black Americans in gallery weeping with joy" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 4</p>
+    <h2 class="chapter-title">The 13th Amendment: Abolishing Slavery</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">The Constitution's greatest failure was also its most glaring contradiction: a document that proclaimed "all men are created equal" while protecting the institution of slavery. The Founders, unable to resolve the issue without losing Southern states, largely left it for future generations. Those generations paid for that failure in blood.</p>
+<p class="body-text">The Civil War — the deadliest conflict in American history, claiming over 600,000 lives — was the price of that delay. On January 31, 1865, as the war drew to a close, Congress passed the 13th Amendment. It was ratified by December of that year.</p>
+<div class="pull-quote"><p>Neither slavery nor involuntary servitude... shall exist within the United States, or any place subject to their jurisdiction.</p><cite>— 13th Amendment, 1865</cite></div></div>
+  <div class="col"><p class="body-text">The 13th Amendment is often misunderstood as simply repeating what the Emancipation Proclamation already did. But the Proclamation was a wartime executive order — it only applied to Confederate states and could potentially be reversed. The 13th Amendment was permanent, nationwide, and constitutional.</p>
+<div class="key-box">
+  <p class="key-label">The Exception Clause</p>
+  <strong>"Except as Punishment for Crime"</strong>
+  <p>The 13th Amendment contains a controversial exception: involuntary servitude is permitted "as a punishment for crime whereof the party shall have been duly convicted." Critics argue this clause has been used to perpetuate forced labor through the prison system — a debate that continues today.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>Mississippi did not formally ratify the 13th Amendment until 1995 — and did not officially notify the U.S. Archivist until 2013, making it the last state to do so, 148 years after ratification.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="5">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1a30,#2a2850)">
+    <img src="images/book4-ch05.png?v=1778940567116" alt="Black Americans voting for the first time in 1870 and the 14th Amendment in a courtroom" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 5</p>
+    <h2 class="chapter-title">The 14th and 15th Amendments: Equal Protection and the Vote</h2>
+    <div class="rule"></div>
+    <p class="body-text">The 13th Amendment ended slavery. But freedom without rights and without the vote left formerly enslaved people vulnerable to new forms of oppression. The 14th and 15th Amendments were designed to close those gaps.</p>
+<div class="key-box">
+  <p class="key-label">14th Amendment (1868)</p>
+  <strong>Equal Protection and Due Process</strong>
+  <p>One of the most important and frequently cited amendments ever added. It established three essential principles:<br><br>&bull; <strong>Citizenship by birth</strong> — Anyone born in the U.S. is a citizen (directly overturning <em>Dred Scott v. Sandford</em>, 1857)<br>&bull; <strong>Equal Protection</strong> — No state can deny any person equal protection of the laws<br>&bull; <strong>Due Process</strong> — No state can deprive any person of life, liberty, or property without due process of law</p>
+</div>
+<p class="body-text">The 14th Amendment's equal protection clause has become the constitutional foundation for nearly every major civil rights advance in American history — from school desegregation to marriage equality. It is the most litigated amendment in the Constitution.</p>
+<div class="key-box">
+  <p class="key-label">15th Amendment (1870)</p>
+  <strong>The Right to Vote</strong>
+  <p>The right to vote cannot be denied or abridged by the federal government or any state on account of race, color, or previous condition of servitude. In theory, this gave Black men the right to vote. In practice, Southern states used poll taxes, literacy tests, grandfather clauses, and outright violence to deny that right for nearly another century.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">The Long Road</p>
+  <p>The 15th Amendment was ratified in 1870, but Black Americans in the South were largely prevented from voting until the Voting Rights Act of 1965 — 95 years later. Constitutional rights on paper and constitutional rights in practice have not always been the same thing.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="6">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a3020,#2a5030)">
+    <img src="images/book4-ch06.png?v=1778940567116" alt="Three Progressive Era amendments: income tax, direct Senate elections, and Prohibition" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 6</p>
+    <h2 class="chapter-title">The Progressive Era: Amendments 16, 17, and 18</h2>
+    <div class="rule"></div>
+    <p class="body-text">The early 1900s were a time of massive social change. Industrial giants had accumulated enormous wealth, political corruption was rampant, and reform movements were demanding a more democratic and fair society. Three amendments in rapid succession reshaped American government.</p>
+<div class="key-box">
+  <p class="key-label">16th Amendment (1913)</p>
+  <strong>The Income Tax</strong>
+  <p>Gives Congress the power to levy a tax on individual income. Before this amendment, the Supreme Court had ruled a federal income tax unconstitutional. The 16th Amendment reversed that, funding the federal government through taxation of wages and profits rather than just tariffs on goods.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">17th Amendment (1913)</p>
+  <strong>Direct Election of Senators</strong>
+  <p>Before 1913, U.S. senators were chosen by state legislatures — not by voters. This led to widespread corruption and bribery of legislators. The 17th Amendment gave voters the direct power to elect their senators, making the Senate far more democratically accountable.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">18th Amendment (1919)</p>
+  <strong>Prohibition</strong>
+  <p>Banned the manufacture, sale, and transportation of alcohol nationwide. Pushed by temperance movements arguing alcohol caused poverty, crime, and family breakdown. Took effect in 1920 — and almost immediately began failing spectacularly, giving rise to organized crime, speakeasies, and widespread disregard for the law.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>The 16th and 17th Amendments were both ratified in 1913 — the same year the Federal Reserve was created. It was arguably the most transformative year in American governmental history since the Constitution itself was ratified.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="7">
+  <div class="illo-full" style="background:linear-gradient(145deg,#2a1a2a,#4a2a4a)">
+    <img src="images/book4-ch07.png?v=1778940567116" alt="Women suffragists marching with Votes for Women banners, Capitol in background, women voting in 1920" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 7</p>
+    <h2 class="chapter-title">The 19th Amendment: Women Win the Vote</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">For 72 years, American women fought for the right to vote. The movement began in earnest at the Seneca Falls Convention in 1848, where Elizabeth Cady Stanton and others declared that "all men <em>and women</em> are created equal."</p>
+<p class="body-text">Generations of suffragists marched, lobbied, picketed the White House, went on hunger strikes, and were imprisoned for demanding a right that half the population was simply denied. Susan B. Anthony was arrested for voting in 1872. She died 14 years before women finally won the right.</p>
+<div class="pull-quote"><p>There will never be a new world order until women are a part of it.</p><cite>— Alice Paul, suffragist leader</cite></div></div>
+  <div class="col"><p class="body-text">On August 18, 1920, Tennessee became the 36th and deciding state to ratify the 19th Amendment — by a single vote. A 24-year-old state legislator named Harry Burn had been opposed, but changed his vote after receiving a letter from his mother urging him to "be a good boy" and support suffrage.</p>
+<div class="key-box">
+  <p class="key-label">19th Amendment (1920)</p>
+  <strong>Women's Suffrage</strong>
+  <p>The right of citizens to vote shall not be denied or abridged on account of sex. With those words, 26 million women became eligible to vote in the 1920 election — the largest expansion of voting rights in American history up to that point.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Not Over Yet</p>
+  <p>The 19th Amendment gave white women full voting rights in 1920. But many Black women, Native American women, and Asian American women faced additional barriers through poll taxes, literacy tests, and outright exclusion that persisted until the Voting Rights Act of 1965 and beyond.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="8">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#2a1a10,#4a3020)">
+    <img src="images/book4-ch08.png?v=1778940567116" alt="Three Depression-era amendments: inauguration date, Prohibition repeal, and presidential term limits" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 8</p>
+    <h2 class="chapter-title">Depression Era Changes: Amendments 20, 21, and 22</h2>
+    <div class="rule"></div>
+    <p class="body-text">The 1930s and early 1950s brought three amendments that fixed government mechanics, reversed a failed social experiment, and resolved a long-standing debate about presidential power.</p>
+<div class="key-box">
+  <p class="key-label">20th Amendment (1933)</p>
+  <strong>The Lame Duck Fix</strong>
+  <p>Before this amendment, defeated presidents and congressmembers stayed in office from November until March — a four-month "lame duck" period during which they still had power but no political accountability. The 20th Amendment moved the President's inauguration from March 4 to January 20, and Congress's start date to January 3, significantly shortening the lame duck period.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">21st Amendment (1933)</p>
+  <strong>Repeal of Prohibition</strong>
+  <p>Prohibition had been a disaster. Organized crime flourished, disrespect for the law spread, and the government lost enormous tax revenue. The 21st Amendment repealed the 18th — the only time in U.S. history one amendment has directly cancelled another. Alcohol became legal again, though states retained the right to regulate it.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">22nd Amendment (1951)</p>
+  <strong>Presidential Term Limits</strong>
+  <p>No person may be elected President more than twice. This was passed in direct response to Franklin Roosevelt winning four consecutive presidential elections (1932–1944). George Washington had established a two-term tradition, but it was not law until 1951.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>The 21st Amendment is the only amendment to have been ratified by special state conventions rather than state legislatures. Congress chose this method because it believed state legislatures — still influenced by temperance movements — might reject it.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="9">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1a30,#2a2a50)">
+    <img src="images/book4-ch09.png?v=1778940567116" alt="DC residents voting, poll tax abolished, presidential succession, and 18-year-olds voting" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 9</p>
+    <h2 class="chapter-title">Modern Democracy: Amendments 23, 24, 25, and 26</h2>
+    <div class="rule"></div>
+    <p class="body-text">Between 1961 and 1971, four amendments in ten years continued expanding the meaning of democratic participation and strengthening the mechanics of government.</p>
+<div class="key-box">
+  <p class="key-label">23rd Amendment (1961)</p>
+  <strong>Washington D.C. Gets Electoral Votes</strong>
+  <p>Washington D.C. is not a state and therefore had no representation in the Electoral College. The 23rd Amendment gave D.C. residents the right to vote for President, allocating it the same number of electoral votes as the least-populous state (currently 3). D.C. residents still have no voting representation in Congress.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">24th Amendment (1964)</p>
+  <strong>Poll Tax Abolished</strong>
+  <p>Southern states had long used poll taxes — fees required to vote — to prevent poor Black citizens from voting. The 24th Amendment outlawed poll taxes in federal elections. The Supreme Court later extended this to state elections in 1966.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">25th Amendment (1967)</p>
+  <strong>Presidential Succession</strong>
+  <p>Clarifies what happens when a President dies, resigns, or is incapacitated. Establishes the Vice President as successor, creates a process to fill a vacant Vice Presidency, and allows the Cabinet to temporarily remove an incapacitated President. Passed in the aftermath of JFK's assassination.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">26th Amendment (1971)</p>
+  <strong>Voting Age Lowered to 18</strong>
+  <p>During the Vietnam War, young men as young as 18 were being drafted to fight and die for their country — but could not vote. The argument was simple: old enough to fight, old enough to vote. Ratified in just 100 days, the fastest ratification of any amendment in history.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="10">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2030,#2a3850)">
+    <img src="images/book4-ch10.png?v=1778940567116" alt="Madison writing the amendment in 1789 connected to Gregory Watson's rediscovery in 1982 and ratification in 1992" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 10</p>
+    <h2 class="chapter-title">The 27th Amendment: 202 Years in the Making</h2>
+    <div class="rule"></div>
+    <p class="body-text">The 27th Amendment has the most remarkable story of any amendment in the Constitution. James Madison originally proposed it in 1789 as part of his package of amendments — but it was not ratified along with the other ten that became the Bill of Rights.</p>
+<p class="body-text">It sat dormant and forgotten for 192 years. Then in 1982, a University of Texas student named Gregory Watson discovered it while writing a paper on the amendment process. He argued it was still technically valid — no deadline had been set. His professor gave him a C. Watson spent the next decade lobbying state legislatures to ratify it anyway.</p>
+<div class="pull-quote"><p>No law, varying the compensation for the services of the Senators and Representatives, shall take effect, until an election of Representatives shall have intervened.</p><cite>— 27th Amendment, proposed 1789, ratified 1992</cite></div>
+<p class="body-text">In plain language: Congress cannot vote itself a pay raise that takes effect immediately. Any pay increase must wait until after the next congressional election, giving voters the chance to respond.</p>
+<div class="key-box">
+  <p class="key-label">The Longest Ratification</p>
+  <strong>203 Years, 7 Months, 12 Days</strong>
+  <p>The 27th Amendment was proposed on September 25, 1789, and ratified on May 7, 1992 — by far the longest ratification process in U.S. history. Gregory Watson received an honorary grade change from the University of Texas in 2017, correcting his paper grade from a C to an A.</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>Watson was 19 years old when he found the forgotten amendment. He typed and mailed letters to state legislators entirely on his own, with no organization or funding behind him. One person, working alone, got a 200-year-old amendment ratified.</p>
+</div>
+  </div>
+</div>
+
+<div class="page ending-page" data-pg="11">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#2e4a8e)">
+    <img src="images/book4-ch11.png?v=1778940567116" alt="Constitution parchment with 17 amendment scrolls branching outward, each connected to its historical moment" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Summary</p>
+    <h2 class="chapter-title">A Living Constitution</h2>
+    <div class="rule"></div>
+    <p class="body-text">Seventeen amendments in 231 years. That's not many. But each one represents a moment when enough Americans agreed that something fundamental needed to change — and went through the difficult, demanding process to make it happen.</p>
+<p class="body-text">The amendments after the Bill of Rights tell the story of America's ongoing effort to live up to its own founding ideals. Abolishing slavery. Guaranteeing equal protection. Giving women the vote. Lowering the voting age. Abolishing poll taxes. Each one closed a gap between the promise of the Constitution and the reality of American life.</p>
+<ul class="numbered-list">
+  <li><span class="n">11–12</span><span>Early repairs to structural flaws in the original document</span></li>
+  <li><span class="n">13–15</span><span>The Civil War amendments — rewriting America after its greatest crisis</span></li>
+  <li><span class="n">16–19</span><span>The Progressive Era — income tax, direct democracy, Prohibition, women's suffrage</span></li>
+  <li><span class="n">20–22</span><span>Depression era fixes — lame ducks, repeal of Prohibition, presidential term limits</span></li>
+  <li><span class="n">23–26</span><span>Expanding democracy — D.C. votes, poll tax abolished, succession, voting at 18</span></li>
+  <li><span class="n">27</span><span>The forgotten amendment — proposed in 1789, ratified in 1992</span></li>
+</ul>
+<div class="pull-quote"><p>The Constitution is not an instrument for the government to restrain the people, it is an instrument for the people to restrain the government.</p><cite>— Patrick Henry</cite></div>
+<div class="the-end-block">
+  <p class="te-label">End of Book 4</p>
+  <p class="te-series">We the People: A Constitution Series</p>
+  <a href="index.html" class="te-next-btn">Back to Series Hub <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+  </div>
+</div>
+</div>
+
+<script>const pages   = document.querySelectorAll('.page');
+const dots    = document.querySelectorAll('.dot');
+const counter = document.getElementById('nav-counter');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const TOTAL   = pages.length;
+let current   = 0;
+
+function goTo(idx) {
+  if (idx < 0 || idx >= TOTAL) return;
+  pages[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  pages[current].classList.add('active');
+  dots[current].classList.add('active');
+  counter.textContent = (current + 1) + ' / ' + TOTAL;
+  prevBtn.classList.toggle('hidden', current === 0);
+  nextBtn.classList.toggle('hidden', current === TOTAL - 1);
+  pages[current].scrollTo({ top: 0 });
+  window.scrollTo({ top: 0 });
+}
+
+window.goTo = goTo;
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.page)));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+
+let touchX = null;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = touchX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 55) goTo(dx > 0 ? current + 1 : current - 1);
+  touchX = null;
+}, { passive: true });
+
+goTo(0);
+
+// Share button
+const shareBtn = document.getElementById('share-btn');
+if (shareBtn) {
+  shareBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      shareBtn.classList.add('copied');
+      shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied!';
+      setTimeout(() => {
+        shareBtn.classList.remove('copied');
+        shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Share';
+      }, 2000);
+    });
+  });
+}
+</script>
+</body>
+</html>

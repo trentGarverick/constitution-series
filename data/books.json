@@ -1,0 +1,62 @@
+[
+  {
+    "id": "book1",
+    "num": 1,
+    "file": "book1.html",
+    "title": "Born in Philadelphia",
+    "subtitle": "Writing the Constitution",
+    "desc": "The summer of 1787 changed everything. Discover why the Founders scrapped their first government, who gathered in secret, and how they built a document meant to last forever.",
+    "status": "available",
+    "coverColor": "linear-gradient(145deg, #1a2744 0%, #2e4a8e 100%)"
+  },
+  {
+    "id": "book2",
+    "num": 2,
+    "file": "book2.html",
+    "title": "The Bill of Rights",
+    "subtitle": "Your First Ten Freedoms",
+    "desc": "Why weren't the Bill of Rights included in the original document? Explore how James Madison fought to add the first ten amendments — and what they mean for your life today.",
+    "status": "available",
+    "coverColor": "linear-gradient(145deg, #7a1020 0%, #b83040 100%)"
+  },
+  {
+    "id": "book3",
+    "num": 3,
+    "file": "book3.html",
+    "title": "Three Branches",
+    "subtitle": "How Power Is Divided",
+    "desc": "Congress, the President, and the Supreme Court — why do we have three separate branches? Learn the genius of checks and balances and how each branch keeps the others in line.",
+    "status": "available",
+    "coverColor": "linear-gradient(145deg, #1a4a2e 0%, #2e7a50 100%)"
+  },
+  {
+    "id": "book4",
+    "num": 4,
+    "file": "book4.html",
+    "title": "Changing the Rules",
+    "subtitle": "Amendments After the First Ten",
+    "desc": "From abolishing slavery to giving 18-year-olds the vote, discover how America has used the amendment process to grow and change — and what that says about democracy.",
+    "status": "available",
+    "coverColor": "linear-gradient(145deg, #3a2060 0%, #6040a0 100%)"
+  },
+  {
+    "id": "book5",
+    "num": 5,
+    "file": "book5.html",
+    "title": "Under Attack",
+    "subtitle": "When the Constitution Has Been Tested",
+    "desc": "From the Civil War to Watergate to modern controversies, the Constitution has faced moments of crisis. See how it has — and sometimes hasn't — protected American democracy.",
+    "status": "available",
+    "coverColor": "linear-gradient(145deg, #4a3010 0%, #8a6030 100%)"
+  },
+  {
+    "id": "book6",
+    "num": 6,
+    "file": "book6.html",
+    "title": "Still Standing",
+    "subtitle": "Why the Constitution Matters Now",
+    "desc": "After 235+ years, the Constitution remains the supreme law of the land. Explore the debates, the issues, and the questions that make the Constitution more relevant than ever.",
+    "status": "available",
+    "coverColor": "linear-gradient(145deg, #1a3a4a 0%, #2e6a8a 100%)"
+  }
+]

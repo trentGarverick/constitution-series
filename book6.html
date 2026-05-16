@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Still Standing — We the People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Still Standing — We the People">
+<meta property="og:description" content="After 235+ years, the Constitution remains the supreme law of the land. Explore the debates, the issues, and the questions that make the Constitution more relevant than ever.">
+<meta property="og:image" content="/images/book6-cover.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="768">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root {
+  --navy:    #1B2A4A;
+  --navy2:   #243464;
+  --gold:    #C4882B;
+  --gold2:   #E5AA45;
+  --cream:   #F5EDD6;
+  --parchment: #EDE0C0;
+  --tan:     #D4C5A9;
+  --red:     #8B1A1A;
+  --ink:     #1C1610;
+  --muted:   #7A6F5A;
+  --page-bg: #F2E8D0;
+  --nav-h:   60px;
+  --dot-row: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #0d1520; font-family: 'Lora', serif; color: var(--ink); }
+
+/* ── TOP NAV ── */
+#top-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,.5);
+  border-bottom: 2px solid var(--gold);
+}
+.nav-back {
+  color: var(--gold); text-decoration: none;
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap; transition: color .15s;
+}
+.nav-back:hover { color: var(--gold2); }
+.nav-sep { width: 1px; height: 22px; background: rgba(255,255,255,.2); }
+.nav-series {
+  font-family: 'Cinzel', serif; font-size: .7rem;
+  color: rgba(245,237,214,.5); letter-spacing: .1em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-title {
+  font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700;
+  color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-counter {
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; color: var(--gold); white-space: nowrap;
+}
+.share-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: transparent; border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); border-radius: 2px;
+  font-family: 'Nunito', sans-serif; font-size: .68rem;
+  font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 10px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.share-btn:hover { background: rgba(196,136,43,.15); }
+.share-btn.copied { background: var(--gold); color: #0e1d38; border-color: var(--gold); }
+
+/* ── PROGRESS DOTS ── */
+#dot-nav {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  height: var(--dot-row);
+  background: rgba(27,42,74,.92);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  z-index: 199;
+  border-bottom: 1px solid rgba(196,136,43,.3);
+  flex-wrap: wrap; padding: 0 8px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(245,237,214,.2);
+  border: 1px solid rgba(245,237,214,.3);
+  cursor: pointer; flex-shrink: 0;
+  transition: background .2s, transform .2s;
+}
+.dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+.dot:hover:not(.active) { background: rgba(196,136,43,.5); }
+
+/* ── BOOK CONTAINER ── */
+#book-container {
+  position: fixed;
+  top: calc(var(--nav-h) + var(--dot-row));
+  left: 0; right: 0; bottom: 0;
+}
+
+/* ── ALL PAGES ── */
+.page { display: none; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.page.active { display: flex; }
+
+/* ── COVER PAGE ── */
+.cover-page {
+  flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg,#0e1d38 0%,#1b2a4a 40%,#2a4070 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cover-page::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(196,136,43,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-page .cover-illo {
+  width: 100%; max-height: 55%; object-fit: cover;
+  position: absolute; top: 0; left: 0; right: 0;
+}
+.cover-overlay {
+  position: relative; z-index: 2; margin-top: auto;
+  background: linear-gradient(to top, rgba(14,29,56,.98) 0%, rgba(14,29,56,.85) 70%, transparent 100%);
+  width: 100%; padding: 36px 40px 40px; text-align: center;
+}
+.cover-series-label {
+  font-family: 'Nunito', sans-serif; font-size: .7rem; font-weight: 800;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.cover-book-num {
+  font-family: 'Nunito', sans-serif; font-size: .68rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(245,237,214,.55); margin-bottom: 14px;
+}
+.cover-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 900; color: var(--cream); line-height: 1.12; margin-bottom: 8px;
+}
+.cover-subtitle {
+  font-family: 'Lora', serif; font-size: clamp(.95rem, 2.2vw, 1.3rem);
+  font-style: italic; color: var(--gold2); margin-bottom: 18px;
+}
+.cover-desc {
+  font-family: 'Lora', serif; font-size: clamp(.85rem, 1.8vw, 1rem);
+  color: rgba(245,237,214,.68); line-height: 1.65; max-width: 540px;
+  margin: 0 auto 28px;
+}
+.cover-start-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: #0e1d38;
+  font-family: 'Nunito', sans-serif; font-size: .82rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 2px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.cover-start-btn:hover { background: var(--gold2); transform: scale(1.03); }
+
+/* ── STORY PAGE ── */
+.story-page { flex-direction: row; background: var(--page-bg); }
+.story-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.story-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-page .text-panel { flex: 1; padding: 36px 40px 36px 36px; overflow-y: auto; display: block; background: var(--page-bg); }
+.story-page.flip { flex-direction: row-reverse; }
+.story-page.flip .text-panel { padding: 36px 36px 36px 40px; }
+
+/* ── DRAMA PAGE ── */
+.drama-page { flex-direction: column; background: var(--navy); }
+.drama-page .illo-full { width: 100%; height: 52%; flex-shrink: 0; overflow: hidden; }
+.drama-page .illo-full .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drama-page .drama-text {
+  flex: 1; padding: 32px 48px; overflow-y: auto;
+  background: var(--navy); color: var(--cream); display: block;
+}
+
+/* ── ENDING PAGE ── */
+.ending-page { flex-direction: row; background: var(--page-bg); }
+.ending-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.ending-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ending-page .text-panel { flex: 1; padding: 36px 40px; overflow-y: auto; display: block; }
+
+/* ── TWO-COLUMN LAYOUT ── */
+.two-col { display: flex; gap: 28px; flex-wrap: wrap; }
+.two-col .col { flex: 1; min-width: 220px; }
+
+/* ── TEXT COMPONENTS ── */
+.eyebrow {
+  font-family: 'Nunito', sans-serif; font-size: .65rem; font-weight: 800;
+  letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+}
+.drama-page .eyebrow { color: var(--gold2); }
+
+.chapter-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+  font-weight: 700; color: var(--navy); line-height: 1.18; margin-bottom: 16px;
+}
+.drama-page .chapter-title { color: var(--cream); }
+
+.rule { width: 48px; height: 3px; background: var(--gold); margin-bottom: 18px; border-radius: 1px; }
+.drama-page .rule { background: var(--gold2); }
+
+.body-text { font-family: 'Lora', serif; font-size: clamp(.88rem, 1.6vw, 1rem); line-height: 1.82; color: var(--ink); margin-bottom: .9em; }
+.drama-page .body-text { color: rgba(245,237,214,.88); }
+
+/* Pull quote */
+.pull-quote {
+  border-left: 3px solid var(--gold); background: rgba(196,136,43,.08);
+  padding: 14px 18px; margin: 16px 0; border-radius: 0 3px 3px 0;
+}
+.drama-page .pull-quote { background: rgba(196,136,43,.15); border-left-color: var(--gold2); }
+.pull-quote p {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: clamp(.9rem, 1.7vw, 1.05rem); color: var(--navy2); line-height: 1.6; margin: 0 0 6px;
+}
+.drama-page .pull-quote p { color: var(--cream); }
+.pull-quote cite {
+  font-family: 'Nunito', sans-serif; font-size: .66rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal;
+}
+.drama-page .pull-quote cite { color: var(--gold2); }
+
+/* Key term box */
+.key-box { background: var(--navy); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; }
+.key-box .key-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+}
+.key-box strong { font-family: 'Cinzel', serif; font-size: .95rem; color: var(--cream); display: block; margin-bottom: 4px; }
+.key-box p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: rgba(245,237,214,.82); }
+
+/* Did You Know */
+.dyk { background: var(--red); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; position: relative; overflow: hidden; }
+.dyk::after { content: '?'; position: absolute; right: 12px; top: -4px; font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 900; color: rgba(255,255,255,.1); line-height: 1; }
+.dyk .dyk-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,214,.7); margin-bottom: 5px;
+}
+.dyk p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: var(--cream); position: relative; z-index: 1; }
+
+/* Numbered list */
+.numbered-list { list-style: none; margin: 14px 0; }
+.numbered-list li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: clamp(.82rem, 1.5vw, .95rem); line-height: 1.6; }
+.numbered-list .n {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.drama-page .numbered-list .n { background: var(--gold); color: var(--navy); }
+
+/* Articles mini grid */
+.articles-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.art-mini { background: rgba(27,42,74,.07); border-left: 3px solid var(--navy); padding: 9px 11px; border-radius: 0 2px 2px 0; }
+.art-mini:nth-child(even) { border-left-color: var(--red); }
+.art-mini .art-n { font-family: 'Nunito', sans-serif; font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.art-mini .art-name { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.art-mini .art-desc { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+
+/* Person cards */
+.person-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.person-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 2px solid var(--gold);
+}
+.person-role { font-family: 'Nunito', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.person-name { font-family: 'Cinzel', serif; font-size: .88rem; font-weight: 700; color: var(--navy); }
+.person-desc { font-size: clamp(.78rem, 1.4vw, .88rem); line-height: 1.55; color: var(--muted); }
+
+/* The End block */
+.the-end-block { text-align: center; padding: 24px 20px; margin-top: 8px; }
+.te-label { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+.te-series { font-family: 'Nunito', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.te-next-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--navy); color: var(--gold);
+  font-family: 'Nunito', sans-serif; font-size: .76rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 11px 22px; border-radius: 2px; text-decoration: none; transition: background .2s;
+}
+.te-next-btn:hover { background: var(--navy2); }
+
+/* ── PREV / NEXT ARROWS ── */
+#prev-btn, #next-btn {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 150;
+  background: rgba(27,42,74,.75); border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s, transform .2s;
+  backdrop-filter: blur(4px);
+}
+#prev-btn { left: 10px; }
+#next-btn { right: 10px; }
+#prev-btn:hover, #next-btn:hover { background: rgba(27,42,74,.95); transform: translateY(-50%) scale(1.08); }
+#prev-btn.hidden, #next-btn.hidden { opacity: 0; pointer-events: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .story-page, .story-page.flip, .ending-page { flex-direction: column; }
+  .story-page .illo-panel, .story-page.flip .illo-panel, .ending-page .illo-panel {
+    width: 100%; min-height: 0; height: 42%; flex-shrink: 0;
+  }
+  .story-page .text-panel, .story-page.flip .text-panel, .ending-page .text-panel { padding: 20px 22px; flex: 1; }
+  .drama-page .drama-text { padding: 20px 24px; }
+  .articles-mini { grid-template-columns: 1fr; }
+  #prev-btn { left: 4px; }
+  #next-btn { right: 4px; }
+  .nav-series { display: none; }
+  .two-col { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<img src="images/book6-cover.png?v=1778940567116" alt="Still Standing — We the People" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;">
+
+<nav id="top-nav">
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Series Hub
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-series">We the People</span>
+  <div class="nav-sep"></div>
+  <span class="nav-title">Still Standing</span>
+  <div class="nav-right">
+    <span class="nav-counter" id="nav-counter">1 / 11</span>
+    <button class="share-btn" id="share-btn">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Share
+    </button>
+  </div>
+</nav>
+
+<div id="dot-nav">
+  <div class="dot active" data-page="0" title="Still Standing"></div>
+  <div class="dot" data-page="1" title="Chapter 1"></div>
+  <div class="dot" data-page="2" title="Chapter 2"></div>
+  <div class="dot" data-page="3" title="Chapter 3"></div>
+  <div class="dot" data-page="4" title="Chapter 4"></div>
+  <div class="dot" data-page="5" title="Chapter 5"></div>
+  <div class="dot" data-page="6" title="Chapter 6"></div>
+  <div class="dot" data-page="7" title="Chapter 7"></div>
+  <div class="dot" data-page="8" title="Chapter 8"></div>
+  <div class="dot" data-page="9" title="Chapter 9"></div>
+  <div class="dot" data-page="10" title="Chapter 10"></div>
+</div>
+
+<button id="prev-btn" class="hidden" aria-label="Previous page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button id="next-btn" aria-label="Next page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="book-container">
+<div class="page cover-page active" data-pg="0">
+  <img src="images/book6-cover.png?v=1778940567116" alt="Constitution surrounded by diverse Americans voting, speaking out, writing representatives, and organizing" class="page-illo cover-illo" loading="lazy">
+  <div class="cover-overlay">
+    <p class="cover-series-label">★ We the People: A Constitution Series ★</p>
+    <p class="cover-book-num">Book Six</p>
+    <h1 class="cover-title">Still Standing</h1>
+    <p class="cover-subtitle">Why the Constitution Matters Now</p>
+    <p class="cover-desc">After 235+ years, the oldest written national constitution still in use belongs to you. Here is why it still matters — and exactly what you can do to protect it.</p>
+    <button class="cover-start-btn" onclick="goTo(1)">Start Reading <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="1">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#2e4a8e)">
+    <img src="images/book6-ch01.png?v=1778940567116" alt="Founders in 1787 connected by golden threads to modern Americans whose daily lives the Constitution protects" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 1</p>
+    <h2 class="chapter-title">Why the Constitution Is Still Relevant</h2>
+    <div class="rule"></div>
+    <p class="body-text">The United States Constitution was written by 55 men in a sweltering Philadelphia summer in 1787. They had no electricity, no internet, no cars, no germ theory of disease, and no concept of nuclear weapons. So why does their document still govern a nation of 335 million people in the 21st century?</p>
+<p class="body-text">The answer is that the Founders were less interested in writing rules for 1787 than in establishing principles for all time. Principles like: government derives its power from the people. No one is above the law. Power must be divided to prevent tyranny. Rights are not gifts from government — they are inherent to all people.</p>
+<p class="body-text">Those principles don't expire. They don't become outdated. In fact, as government has grown more powerful and technology has given it more tools of surveillance and control, the Constitution's protections have become more important, not less.</p>
+<div class="dyk">
+  <p class="dyk-label">Still Working</p>
+  <p>Every single day in America, the Constitution is invoked in courtrooms, legislative chambers, newsrooms, and protest marches. The Supreme Court issues dozens of rulings each year interpreting what its words mean in modern contexts the Founders never imagined — from GPS tracking to social media speech to drone surveillance.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="2">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1a40,#2a2a60)">
+    <img src="images/book6-ch02.png?v=1778940567116" alt="Originalist scholar with colonial documents facing Living Constitutionalist with modern texts, Constitution between them" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 2</p>
+    <h2 class="chapter-title">The Living Constitution Debate</h2>
+    <div class="rule"></div>
+    <p class="body-text">One of the most important ongoing debates in American law is deceptively simple: how should we interpret the Constitution? Two major schools of thought have dominated this debate for generations.</p>
+<div class="key-box">
+  <p class="key-label">School 1</p>
+  <strong>Originalism</strong>
+  <p>The Constitution should be interpreted according to what its text meant when it was written, or what its Framers intended. If the Constitution doesn't address something, government shouldn't act without an amendment. Associated with Justices Scalia, Thomas, and Gorsuch. Argument: this limits judicial power and keeps judges from inventing rights not in the text.</p>
+</div>
+<div class="key-box">
+  <p class="key-label">School 2</p>
+  <strong>Living Constitutionalism</strong>
+  <p>The Constitution's broad principles should be interpreted in light of evolving social standards and circumstances the Framers couldn't have anticipated. Associated with Justices Brennan, Marshall, and Sotomayor. Argument: a constitution that can only mean what it meant in 1787 cannot govern a modern nation.</p>
+</div>
+<p class="body-text">Both schools have produced landmark rulings — and landmark mistakes. Originalists cite Heller (Second Amendment individual right) as a success; critics point to <em>Dobbs</em>. Living constitutionalists cite <em>Brown v. Board</em> as essential; critics argue it opens the door to judicial overreach.</p>
+<div class="dyk">
+  <p class="dyk-label">The Honest Answer</p>
+  <p>Most constitutional scholars — regardless of their personal views — acknowledge that neither pure originalism nor pure living constitutionalism fully works in practice. Every justice, including self-described originalists, applies judgment and precedent alongside historical analysis. The debate is real but rarely as absolute as it appears.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="3">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a2a1a,#1a4a2a)">
+    <img src="images/book6-ch03.png?v=1778940567116" alt="Supreme Court building with Equal Justice Under Law carved above entrance, diverse citizens on steps" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 3</p>
+    <h2 class="chapter-title">Landmark Cases That Shaped Your Life</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">The Constitution's meaning in your daily life has been shaped not just by its text, but by 235 years of Supreme Court decisions interpreting that text. Here are six that directly affect you:</p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>Brown v. Board of Education (1954)</strong> — Declared racial segregation in public schools unconstitutional. Overturned <em>Plessy v. Ferguson</em>'s "separate but equal" doctrine. Every integrated public school in America exists because of this ruling.</span></li>
+  <li><span class="n">2</span><span><strong>Gideon v. Wainwright (1963)</strong> — Established that anyone accused of a serious crime who cannot afford a lawyer must be provided one by the government. Before this, poor defendants faced trial alone.</span></li>
+  <li><span class="n">3</span><span><strong>Miranda v. Arizona (1966)</strong> — Required police to inform suspects of their rights before questioning. The "Miranda warning" — "you have the right to remain silent" — comes directly from this case.</span></li>
+</ul></div>
+  <div class="col"><ul class="numbered-list">
+  <li><span class="n">4</span><span><strong>Tinker v. Des Moines (1969)</strong> — Students do not "shed their constitutional rights at the schoolhouse gate." Public school students have First Amendment rights — though schools can limit speech that substantially disrupts education.</span></li>
+  <li><span class="n">5</span><span><strong>Roe v. Wade (1973) / Dobbs v. Jackson (2022)</strong> — Roe established a constitutional right to abortion under privacy protections. Dobbs overturned it 49 years later, ruling abortion is not in the Constitution and returning the question to states. One of the most significant reversals in Court history.</span></li>
+  <li><span class="n">6</span><span><strong>Obergefell v. Hodges (2015)</strong> — Established that same-sex couples have a constitutional right to marry under the 14th Amendment's equal protection and due process clauses.</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">Your Rights at School</p>
+  <p>Under Tinker, you have the right to wear political buttons, express opinions on social issues, and speak about controversial topics at school — as long as it doesn't substantially disrupt the educational environment. Schools cannot punish you simply for disagreeing with them.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="4">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2030,#2a3050)">
+    <img src="images/book6-ch04.png?v=1778940567116" alt="A teenager's daily life with constitutional amendment protections highlighted at each moment" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 4</p>
+    <h2 class="chapter-title">The Constitution in Your Daily Life</h2>
+    <div class="rule"></div>
+    <p class="body-text">The Constitution isn't just a historical document in a museum. It operates in your life every single day — often without you noticing it.</p>
+<ul class="numbered-list">
+  <li><span class="n">🏠</span><span><strong>At home</strong> — The 4th Amendment means police generally need a warrant to search your home or your phone. Your private communications are legally protected.</span></li>
+  <li><span class="n">🏫</span><span><strong>At school</strong> — You have First Amendment rights. School officials cannot arbitrarily censor student newspapers (in most states), punish you for off-campus speech, or compel you to say the Pledge of Allegiance.</span></li>
+  <li><span class="n">📱</span><span><strong>On your phone</strong> — The Supreme Court ruled in <em>Riley v. California</em> (2014) that police need a warrant to search your cell phone. Your texts, photos, and apps are constitutionally protected.</span></li>
+  <li><span class="n">⚖️</span><span><strong>If you're arrested</strong> — You have the right to remain silent (5th Amendment), the right to an attorney (6th Amendment), and the right to know the charges against you before trial.</span></li>
+  <li><span class="n">🗳️</span><span><strong>At 18</strong> — The 26th Amendment gives you the right to vote. This is the most powerful constitutional tool available to any citizen.</span></li>
+  <li><span class="n">✊</span><span><strong>In public</strong> — The 1st Amendment protects your right to peacefully protest, carry signs, hand out leaflets, and express political opinions in public spaces.</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">New Frontier</p>
+  <p>Courts are still working out how the Constitution applies to social media. Can public officials block critics from their government social media accounts? (Courts say no.) Can schools punish students for off-campus social media posts? (The Supreme Court said usually no, in <em>Mahanoy Area School District v. B.L.</em> 2021.)</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="5">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#2a1a10,#4a2a10)">
+    <img src="images/book6-ch05.png?v=1778940567116" alt="Constitutional health dashboard with warning indicators for courts, press, elections, and military use" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 5</p>
+    <h2 class="chapter-title">Recognizing When the Constitution Is Under Threat</h2>
+    <div class="rule"></div>
+    <p class="body-text">Constitutional scholars who study the collapse of democracies around the world have identified a set of warning signs — patterns that appear repeatedly before democratic systems break down. Knowing these signs helps citizens respond before damage becomes irreversible.</p>
+<div class="key-box">
+  <p class="key-label">From the Research</p>
+  <strong>How Democracies Die</strong>
+  <p>Political scientists Steven Levitsky and Daniel Ziblatt, in their book <em>How Democracies Die</em> (2018), identified four key warning signs of authoritarian behavior: (1) Rejection of democratic rules of the game, (2) Denial of the legitimacy of political opponents, (3) Toleration or encouragement of violence, (4) Willingness to curtail civil liberties of opponents including media.</p>
+</div>
+<ul class="numbered-list">
+  <li><span class="n">⚠</span><span><strong>Attacks on judicial independence</strong> — When leaders dismiss court rulings as illegitimate, threaten judges, or refuse to comply with orders</span></li>
+  <li><span class="n">⚠</span><span><strong>Attacks on the free press</strong> — Labeling factual reporting as "fake news," threatening media organizations, or restricting press access to government</span></li>
+  <li><span class="n">⚠</span><span><strong>Erosion of checks and balances</strong> — When one branch expands power at the expense of the others without legal basis</span></li>
+  <li><span class="n">⚠</span><span><strong>Targeting political opponents</strong> — Using law enforcement or government agencies against political rivals</span></li>
+  <li><span class="n">⚠</span><span><strong>Emergency power abuse</strong> — Claiming perpetual emergency conditions to justify actions that would otherwise require congressional approval</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">Key Principle</p>
+  <p>Recognizing these warning signs is not partisan — it's constitutional. Republican and Democratic presidents have both overreached. The question is never "which party" but "which constitutional principles" are being violated. History shows that citizens who recognize these patterns early and respond loudly are the most effective check of all.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="6">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a1a20,#1a2040)">
+    <img src="images/book6-ch06.png?v=1778940567116" alt="Diverse line of voters across American history connected by golden timeline, polling place glowing with significance" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 6</p>
+    <h2 class="chapter-title">The Most Powerful Tool: Your Vote</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">Every tool of constitutional protection — courts, Congress, a free press, civil society organizations — ultimately depends on elections to function. Judges are nominated by elected presidents and confirmed by elected senators. Congress's power to check the executive depends on whether voters elect members willing to use it. Constitutional norms are only as strong as the electorate's commitment to enforcing them.</p>
+<p class="body-text"><strong>What your vote affects:</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span>The President — who nominates all federal judges, including Supreme Court justices</span></li>
+  <li><span class="n">2</span><span>Your two U.S. Senators — who confirm those judges and hold impeachment trials</span></li>
+  <li><span class="n">3</span><span>Your U.S. Representative — who votes on legislation, the budget, and articles of impeachment</span></li>
+  <li><span class="n">4</span><span>State legislators — who ratify constitutional amendments and control voting rules</span></li>
+  <li><span class="n">5</span><span>Governors — who command National Guard forces and appoint state judges</span></li>
+  <li><span class="n">6</span><span>Local officials — who control school boards, prosecutors, and police oversight</span></li>
+</ul></div>
+  <div class="col"><div class="pull-quote"><p>The vote is the most powerful nonviolent tool we have in a democratic society.</p><cite>— Rep. John Lewis, civil rights leader</cite></div>
+<div class="key-box">
+  <p class="key-label">Start Now</p>
+  <strong>You Can Act Before You're 18</strong>
+  <p>You don't have to wait until you're 18 to engage with elections:<br><br>&bull; Many states allow 17-year-olds to vote in primaries if they'll be 18 by the general election<br>&bull; You can volunteer for campaigns at any age<br>&bull; You can register to vote at 17 in most states<br>&bull; You can attend candidate forums and town halls<br>&bull; You can encourage eligible voters in your family to vote</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Turnout Is Power</p>
+  <p>In 2020, voters ages 18-29 increased their turnout by 11 percentage points over 2016 — the largest jump of any age group. In several key states, that margin exceeded the margin of victory. Young voters have more electoral power than they often realize.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="7">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#2a1010,#4a2020)">
+    <img src="images/book6-ch07.png?v=1778940567116" alt="Citizens speaking at school board, writing opinion pieces, marching, posting online, attending town halls" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 7</p>
+    <h2 class="chapter-title">Speaking Out: The First Amendment in Action</h2>
+    <div class="rule"></div>
+    <p class="body-text">The First Amendment doesn't just protect your right to speak — it is one of the most powerful tools for protecting all the other rights. A free press exposes government misconduct. Public protest puts political pressure on elected officials. Petition drives force issues onto legislative agendas. Speech is how citizens activate every other part of the constitutional system.</p>
+<p class="body-text"><strong>Ways to use your First Amendment rights effectively:</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>Speak at public meetings</strong> — City council, school board, and county commission meetings are open to the public. Citizens are typically given time to speak on the record. Officials must respond to public comment.</span></li>
+  <li><span class="n">2</span><span><strong>Write letters to the editor</strong> — Local newspapers publish letters from readers. A well-written letter reaching thousands of voters in a district can have more impact than you'd expect.</span></li>
+  <li><span class="n">3</span><span><strong>Organize or attend peaceful protests</strong> — Protected by the First Amendment on public property. The right to assemble and petition the government is explicit in the text.</span></li>
+  <li><span class="n">4</span><span><strong>Use social media strategically</strong> — Amplify credible information, call attention to government actions, organize community responses. Misinformation undermines the civic conversation the First Amendment is designed to protect.</span></li>
+  <li><span class="n">5</span><span><strong>Sign and circulate petitions</strong> — Online and paper petitions demonstrate organized citizen concern. A petition with thousands of signatures from a legislator's district is taken seriously.</span></li>
+  <li><span class="n">6</span><span><strong>Talk to people you know</strong> — Civic conversations within families, friend groups, and communities are how democratic values spread and strengthen.</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">Protest Rights</p>
+  <p>You have the right to protest on public sidewalks, parks, and plazas without a permit for small groups. Larger events may require permits for safety and logistics — but permits cannot be denied based on the content of your message. Police cannot disperse a protest simply because they disagree with it.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="8">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2a1a,#2a4a3a)">
+    <img src="images/book6-ch08.png?v=1778940567116" alt="Citizens calling Senate offices, handing letters to Representatives, attending town halls, meeting with officials" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 8</p>
+    <h2 class="chapter-title">Contacting Your Representatives</h2>
+    <div class="rule"></div>
+    <p class="body-text">Elected officials work for you. Not in a theoretical sense — in a very practical sense. They want to keep their jobs, which means they need your vote. Constituent contact — especially phone calls and in-person visits — is one of the most effective forms of civic action available.</p>
+<div class="key-box">
+  <p class="key-label">How to Find Your Representatives</p>
+  <strong>Start Here</strong>
+  <p><strong>Federal:</strong> Go to <em>congress.gov</em> and enter your zip code to find your two U.S. Senators and your U.S. Representative, along with their office phone numbers and contact forms.<br><br><strong>State:</strong> Search "[your state] legislature find my representative" to locate your state senators and representatives.<br><br><strong>Local:</strong> Your city or county government website lists local elected officials.</p>
+</div>
+<p class="body-text"><strong>What actually works — ranked by effectiveness:</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>In-person visits</strong> — Meeting with your representative or their staff at a district office is the highest-impact contact. Bring a specific ask, be respectful, and follow up in writing.</span></li>
+  <li><span class="n">2</span><span><strong>Phone calls</strong> — Calling the district office (not D.C.) and speaking to a staff member is highly effective. Keep it brief: your name, your city, your specific concern, and your ask. Staffers tally calls and report to the member.</span></li>
+  <li><span class="n">3</span><span><strong>Personal letters and postcards</strong> — Handwritten letters stand out. A personal letter about how a specific issue affects your life is far more effective than a form email.</span></li>
+  <li><span class="n">4</span><span><strong>Town halls and public events</strong> — Attend and ask specific, informed questions on the record.</span></li>
+  <li><span class="n">5</span><span><strong>Email and online forms</strong> — Lower impact than calls or letters but still counted. Be specific — not a form letter.</span></li>
+  <li><span class="n">6</span><span><strong>Social media</strong> — Tagging officials in public posts, especially with large audiences, creates public pressure and visibility.</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">It Works</p>
+  <p>During the debate over the Affordable Care Act, constituent phone calls were running 100-to-1 against repeal in some districts — and several Republican senators who had pledged to vote for repeal changed their votes. Congressional staffers consistently report that constituent contact, especially calls, meaningfully influences how members vote on close issues.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="9">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a1a30,#2a2a50)">
+    <img src="images/book6-ch09.png?v=1778940567116" alt="Multiple types of constitutional defense organizations as pillars supporting Constitutional Democracy" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 9</p>
+    <h2 class="chapter-title">Organizations That Defend the Constitution</h2>
+    <div class="rule"></div>
+    <p class="body-text">One of the most important — and underappreciated — features of American democracy is the robust network of nongovernmental organizations dedicated to defending constitutional rights. These organizations litigate cases, train citizens, lobby Congress, and hold government accountable. They exist across the entire political spectrum.</p>
+<p class="body-text"><strong>Civil Liberties and Rights Organizations:</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">⚖</span><span><strong>ACLU (American Civil Liberties Union)</strong> — Defends First, Fourth, Fifth, and Fourteenth Amendment rights across the political spectrum. Has defended the rights of neo-Nazis to march and of Muslim Americans facing surveillance. aclu.org</span></li>
+  <li><span class="n">⚖</span><span><strong>NAACP Legal Defense Fund</strong> — Focuses on racial equality and voting rights. Responsible for the legal strategy that produced <em>Brown v. Board of Education</em>. naacpldf.org</span></li>
+  <li><span class="n">⚖</span><span><strong>Institute for Justice</strong> — Libertarian-leaning organization focused on property rights, economic liberty, free speech, and limiting government overreach. ij.org</span></li>
+  <li><span class="n">⚖</span><span><strong>Electronic Frontier Foundation</strong> — Defends digital rights: privacy, free expression online, and limits on government surveillance. eff.org</span></li>
+</ul>
+<p class="body-text"><strong>Democracy and Civic Organizations:</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">🗳</span><span><strong>League of Women Voters</strong> — Nonpartisan voter registration, election information, and civic education since 1920. lwv.org</span></li>
+  <li><span class="n">🗳</span><span><strong>Common Cause</strong> — Focuses on accountability in government, campaign finance reform, and protecting voting rights. commoncause.org</span></li>
+  <li><span class="n">🗳</span><span><strong>Brennan Center for Justice</strong> — Nonpartisan research and litigation on voting rights, government accountability, and justice reform. brennancenter.org</span></li>
+  <li><span class="n">🗳</span><span><strong>Committee to Protect Journalists</strong> — Defends press freedom in the United States and globally. cpj.org</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">Get Involved</p>
+  <p>Most of these organizations offer student memberships, internships, volunteer opportunities, and free educational resources. The ACLU, League of Women Voters, and Common Cause all have active chapters in most states that welcome young volunteers.</p>
+</div>
+  </div>
+</div>
+
+<div class="page ending-page" data-pg="10">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#2e4a8e)">
+    <img src="images/book6-ch10.png?v=1778940567116" alt="The Constitution passed forward across generations to a modern teenager who holds it toward the viewer" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 10</p>
+    <h2 class="chapter-title">The Constitution Belongs to You</h2>
+    <div class="rule"></div>
+    <p class="body-text">The Constitution has survived a civil war, two world wars, a presidential resignation, the Great Depression, McCarthyism, and periods of crisis the Founders could never have imagined. It has been amended 27 times, interpreted thousands of ways, and tested at every turn.</p>
+<p class="body-text">But it has never protected itself. Every protection it has ever provided has come from people — lawyers who took impossible cases, journalists who published dangerous truths, citizens who marched and petitioned and voted when it would have been easier not to, and officials who chose the Constitution over their careers.</p>
+<p class="body-text">That responsibility now passes to you. Here is your full toolkit:</p>
+<ul class="numbered-list">
+  <li><span class="n">🗳</span><span><strong>Vote</strong> — Register at 17, vote at 18. Every election, every level.</span></li>
+  <li><span class="n">📞</span><span><strong>Call your representatives</strong> — District office, specific issue, your name and city. It works.</span></li>
+  <li><span class="n">✊</span><span><strong>Speak out</strong> — School board meetings, letters to the editor, town halls, peaceful protests.</span></li>
+  <li><span class="n">📰</span><span><strong>Support a free press</strong> — Subscribe to or support credible journalism. Share verified information.</span></li>
+  <li><span class="n">⚖</span><span><strong>Support civil liberties organizations</strong> — ACLU, NAACP LDF, Institute for Justice, EFF, League of Women Voters.</span></li>
+  <li><span class="n">📚</span><span><strong>Stay informed</strong> — Read primary sources. Read the Constitution itself. Follow court decisions.</span></li>
+  <li><span class="n">🤝</span><span><strong>Organize</strong> — Find others who share your concerns. Collective action amplifies individual voices.</span></li>
+  <li><span class="n">💬</span><span><strong>Talk to people</strong> — Democracy runs on conversation. Engage respectfully even with those you disagree with.</span></li>
+</ul>
+<div class="pull-quote"><p>We the People of the United States, in Order to form a more perfect Union... do ordain and establish this Constitution for the United States of America.</p><cite>— Preamble to the United States Constitution, 1787</cite></div>
+<p class="body-text">Those first three words — <em>We the People</em> — are not just an opening. They are the entire point. The Constitution is not a gift from the government to the people. It is a grant of limited power from the people to the government. You are the principal. They are the agent. Never forget which way that runs.</p>
+<div class="the-end-block">
+  <p class="te-label">End of Book 6</p>
+  <p class="te-series">We the People: A Constitution Series</p>
+  <a href="index.html" class="te-next-btn">Back to Series Hub <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+  </div>
+</div>
+</div>
+
+<script>const pages   = document.querySelectorAll('.page');
+const dots    = document.querySelectorAll('.dot');
+const counter = document.getElementById('nav-counter');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const TOTAL   = pages.length;
+let current   = 0;
+
+function goTo(idx) {
+  if (idx < 0 || idx >= TOTAL) return;
+  pages[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  pages[current].classList.add('active');
+  dots[current].classList.add('active');
+  counter.textContent = (current + 1) + ' / ' + TOTAL;
+  prevBtn.classList.toggle('hidden', current === 0);
+  nextBtn.classList.toggle('hidden', current === TOTAL - 1);
+  pages[current].scrollTo({ top: 0 });
+  window.scrollTo({ top: 0 });
+}
+
+window.goTo = goTo;
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.page)));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+
+let touchX = null;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = touchX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 55) goTo(dx > 0 ? current + 1 : current - 1);
+  touchX = null;
+}, { passive: true });
+
+goTo(0);
+
+// Share button
+const shareBtn = document.getElementById('share-btn');
+if (shareBtn) {
+  shareBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      shareBtn.classList.add('copied');
+      shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied!';
+      setTimeout(() => {
+        shareBtn.classList.remove('copied');
+        shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Share';
+      }, 2000);
+    });
+  });
+}
+</script>
+</body>
+</html>

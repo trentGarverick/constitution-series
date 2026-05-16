@@ -1,0 +1,197 @@
+{
+  "chapters": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "imagePrompt": "Dramatic editorial illustration showing three iconic American government buildings side by side in golden afternoon light: the United States Capitol building representing Congress on the left, the White House representing the Executive Branch in the center, and the Supreme Court building representing the Judicial Branch on the right, each building connected by glowing golden lines suggesting balance and interdependence, an American eagle soaring above all three, rich navy blue and gold color palette, powerful and educational atmosphere for middle school book",
+      "imageAlt": "The Capitol, White House, and Supreme Court connected by golden lines under an American eagle",
+      "seriesLabel": "We the People: A Constitution Series",
+      "bookNum": "Book Three",
+      "title": "Three Branches",
+      "subtitle": "How Power Is Divided",
+      "description": "No president, no Congress, no court holds all the power. That's not an accident — it's the most important design decision the Founders ever made."
+    },
+    {
+      "id": "ch01",
+      "type": "story",
+      "eyebrow": "Chapter 1",
+      "title": "Three Branches: An Overview",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e4a8e)",
+      "imagePrompt": "Clear educational editorial illustration showing the three branches of the United States government as three distinct but interconnected trees growing from the same constitutional roots, the legislative tree is the tallest with two main trunks for Senate and House, the executive tree has a strong central trunk for the President, the judicial tree has nine branches for the Supreme Court justices, all three trees intertwined at their upper branches showing checks and balances, the Constitution document visible at their shared roots, navy blue and gold educational illustration style",
+      "imageAlt": "Three government branches as interconnected trees growing from constitutional roots",
+      "content": [
+        { "type": "text", "value": "The United States government is divided into three separate but equal branches. This wasn't an accident or a compromise — it was one of the most deliberate and carefully reasoned decisions the Founders ever made." },
+        { "type": "articles-mini", "items": [
+          { "num": "Branch 1", "name": "Legislative", "desc": "Congress — the Senate and House of Representatives. Makes the laws." },
+          { "num": "Branch 2", "name": "Executive", "desc": "The President, Vice President, and Cabinet. Enforces the laws." },
+          { "num": "Branch 3", "name": "Judicial", "desc": "The Supreme Court and federal courts. Interprets the laws." }
+        ]},
+        { "type": "text", "value": "Each branch has its own powers, its own responsibilities, and its own way of being held accountable. No single branch can act alone on the most important decisions. Every branch depends on — and is limited by — the other two." },
+        { "type": "text", "value": "This system is called <strong>separation of powers</strong>. It was inspired by the French philosopher Montesquieu, whose 1748 book <em>The Spirit of the Laws</em> argued that liberty could only be preserved if government power was divided among different institutions." },
+        { "type": "dyk", "label": "By the Numbers", "text": "The Constitution devotes more words to the Legislative Branch (Article I) than to the Executive and Judicial Branches combined. The Founders considered Congress the most powerful branch — and were most worried about it overreaching." }
+      ]
+    },
+    {
+      "id": "ch02",
+      "type": "story-flip",
+      "eyebrow": "Chapter 2",
+      "title": "Checks and Balances: The System That Keeps Power Honest",
+      "illoColor": "linear-gradient(145deg,#1a3030,#2a5050)",
+      "imagePrompt": "Compelling editorial illustration showing the system of checks and balances as an interconnected triangle of power, the three branches at each corner of a triangle with arrows flowing between all three showing how each checks the others, specific examples labeled: Congress can override a veto, President nominates judges, Supreme Court can strike down laws, the arrows glow gold showing the flow of accountability, the whole system balanced on a foundation labeled Constitution, clean educational diagram style with watercolor and ink details, navy and teal tones",
+      "imageAlt": "Checks and balances triangle with arrows showing how each branch limits the other two",
+      "content": [
+        { "type": "text", "value": "Separating power into three branches is only half the system. The other half is <strong>checks and balances</strong> — a web of specific powers that allow each branch to limit and oversee the others. No branch can become too powerful because the other two can push back." },
+        { "type": "pull-quote", "quote": "Ambition must be made to counteract ambition.", "cite": "James Madison, Federalist No. 51, 1788" },
+        { "type": "text", "value": "Madison's idea was elegant and realistic: don't rely on leaders to be virtuous. Build a system where the <em>structure itself</em> limits abuse. Give each branch both the tools and the incentive to block the others from overstepping." },
+        { "type": "numbered-list", "items": [
+          { "marker": "★", "text": "<strong>Congress checks the President</strong> — Can override vetoes, control the budget, declare war, confirm appointments, and impeach" },
+          { "marker": "★", "text": "<strong>The President checks Congress</strong> — Can veto legislation and call or adjourn Congress in emergencies" },
+          { "marker": "★", "text": "<strong>The President checks the Courts</strong> — Nominates all federal judges and Supreme Court justices" },
+          { "marker": "★", "text": "<strong>The Courts check Congress</strong> — Can strike down laws as unconstitutional" },
+          { "marker": "★", "text": "<strong>The Courts check the President</strong> — Can rule presidential actions unconstitutional" },
+          { "marker": "★", "text": "<strong>Congress checks the Courts</strong> — Confirms judges, sets court jurisdiction, can propose constitutional amendments" }
+        ]},
+        { "type": "key-box", "label": "Key Term", "term": "Checks and Balances", "definition": "A system in which each branch of government has specific powers to limit and oversee the other branches, preventing any single branch from becoming too powerful." }
+      ]
+    },
+    {
+      "id": "ch03",
+      "type": "drama",
+      "eyebrow": "Chapter 3",
+      "title": "The Executive Branch",
+      "illoColor": "linear-gradient(145deg,#1a1a30,#2a2060)",
+      "imagePrompt": "Impressive editorial illustration of the Executive Branch centered on the White House at sunset with golden light, the President visible at the Oval Office desk signing legislation, surrounding the White House are symbolic representations of the Cabinet departments: State Department globe, Defense Department shield, Treasury Department scales, Justice Department scales of law, all arranged in a powerful organizational diagram, the American flag prominent, sense of executive authority and responsibility, navy and gold tones, detailed watercolor and ink style",
+      "imageAlt": "White House at sunset with Cabinet department symbols surrounding it in an organizational diagram",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "The Executive Branch is responsible for enforcing and carrying out the laws that Congress passes. At its head is the President of the United States — one of the most powerful elected positions in the world." },
+            { "type": "text", "value": "<strong>Constitutional Powers of the President:</strong>" },
+            { "type": "numbered-list", "items": [
+              { "marker": "1", "text": "Commander in Chief of the military" },
+              { "marker": "2", "text": "Veto bills passed by Congress" },
+              { "marker": "3", "text": "Negotiate treaties with foreign nations" },
+              { "marker": "4", "text": "Nominate federal judges and Supreme Court justices" },
+              { "marker": "5", "text": "Grant pardons for federal crimes" },
+              { "marker": "6", "text": "Deliver the State of the Union address" }
+            ]}
+          ],
+          "right": [
+            { "type": "key-box", "label": "The Cabinet", "term": "15 Executive Departments", "definition": "The President is advised by the Cabinet — the heads of 15 executive departments, each confirmed by the Senate:<br><br>State &bull; Treasury &bull; Defense &bull; Justice (Attorney General) &bull; Interior &bull; Agriculture &bull; Commerce &bull; Labor &bull; Health &amp; Human Services &bull; Housing &amp; Urban Development &bull; Transportation &bull; Energy &bull; Education &bull; Veterans Affairs &bull; Homeland Security" },
+            { "type": "dyk", "label": "Did You Know?", "text": "The Cabinet is not mentioned in the Constitution. George Washington created it by simply asking his department heads to meet and advise him. Every president since has continued the practice." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04",
+      "type": "story",
+      "eyebrow": "Chapter 4",
+      "title": "The Legislative Branch: Congress",
+      "illoColor": "linear-gradient(145deg,#1a2030,#1a3060)",
+      "imagePrompt": "Detailed editorial illustration of the United States Capitol building interior, the Senate chamber on the left with 100 senators at their desks in a formal semicircle, the House of Representatives chamber on the right with 435 members in a larger chamber, in the center a symbolic image of a bill as a scroll moving through the legislative process from introduction to committee to floor vote to the President's desk, the architecture is grand and historically detailed, navy blue and gold tones, sense of democratic deliberation and legislative power",
+      "imageAlt": "Capitol interior showing Senate and House chambers with the bill-making process illustrated",
+      "content": [
+        { "type": "text", "value": "Congress is the legislative branch — the branch that makes the laws. It is a <strong>bicameral</strong> legislature, meaning it has two chambers: the Senate and the House of Representatives. Every law in the United States must pass both chambers before it can become official." },
+        { "type": "articles-mini", "items": [
+          { "num": "The Senate", "name": "100 Members", "desc": "2 senators per state, regardless of population. 6-year terms. Confirms presidential nominations and ratifies treaties." },
+          { "num": "The House", "name": "435 Members", "desc": "Seats based on each state's population. 2-year terms. All tax and spending bills must originate here." },
+          { "num": "Powers", "name": "What Congress Can Do", "desc": "Tax, spend, borrow money, regulate commerce, declare war, override vetoes, impeach officials, propose constitutional amendments." },
+          { "num": "Limits", "name": "What Congress Cannot Do", "desc": "Pass bills of attainder, suspend habeas corpus (except in emergencies), tax exports, favor one state's ports over another." }
+        ]},
+        { "type": "text", "value": "<strong>How a Bill Becomes a Law:</strong> A member of Congress introduces a bill. It goes to a committee for review. If it passes committee, the full chamber debates and votes. If it passes both chambers, it goes to the President — who can sign it into law or veto it. Congress can override a veto with a two-thirds vote in both chambers." },
+        { "type": "dyk", "label": "Did You Know?", "text": "Of the roughly 10,000 bills introduced in Congress every two-year session, fewer than 400 typically become law. Most die in committee, never receiving a vote. The legislative process is deliberately slow and difficult." }
+      ]
+    },
+    {
+      "id": "ch05",
+      "type": "story-flip",
+      "eyebrow": "Chapter 5",
+      "title": "The Supreme Court",
+      "illoColor": "linear-gradient(145deg,#1e1e2e,#2a2a4a)",
+      "imagePrompt": "Dignified editorial illustration of the United States Supreme Court, nine justices seated in their formal black robes at the elevated bench in the grand Supreme Court chamber, marble columns and red velvet drapes visible, the Chief Justice at the center, legal briefs and documents spread before them, attorneys presenting arguments at the lectern below, the atmosphere is serious and weighty conveying the enormous power of judicial review, gray and navy tones with gold accents on the architectural details, historically accurate and educationally powerful illustration",
+      "imageAlt": "Nine Supreme Court justices seated at the bench in the grand marble Supreme Court chamber",
+      "content": [
+        { "type": "text", "value": "The Supreme Court is the highest court in the United States and the head of the judicial branch. It has the final word on what the Constitution means — a power called <strong>judicial review</strong>." },
+        { "type": "key-box", "label": "Key Term", "term": "Judicial Review", "definition": "The power of the Supreme Court to examine laws and government actions and declare them unconstitutional. This power is not in the Constitution — the Court claimed it for itself in the landmark 1803 case <em>Marbury v. Madison</em>." },
+        { "type": "text", "value": "The Court has nine justices — one Chief Justice and eight Associate Justices. They are nominated by the President and confirmed by the Senate. Once confirmed, they serve for life, or until they choose to retire. This lifetime tenure is intentional: it insulates justices from political pressure." },
+        { "type": "numbered-list", "items": [
+          { "marker": "1", "text": "<strong>Certiorari</strong> — The Court receives around 7,000 petitions per year and chooses to hear only about 60–80 cases" },
+          { "marker": "2", "text": "<strong>Oral Arguments</strong> — Attorneys for each side present their case; justices ask tough questions" },
+          { "marker": "3", "text": "<strong>Conference</strong> — Justices meet privately to discuss and vote on the case" },
+          { "marker": "4", "text": "<strong>Opinion</strong> — The majority writes an opinion explaining the ruling; dissenters may write their own" }
+        ]},
+        { "type": "dyk", "label": "Did You Know?", "text": "The Supreme Court building in Washington D.C. wasn't built until 1935 — 146 years after the Court was established. Before that, the justices held court in various locations, including a tavern and the basement of the Capitol." }
+      ]
+    },
+    {
+      "id": "ch06",
+      "type": "drama",
+      "eyebrow": "Chapter 6",
+      "title": "Checks and Balances in Action: Lessons from History",
+      "illoColor": "linear-gradient(145deg,#2a1010,#4a2020)",
+      "imagePrompt": "Dramatic editorial illustration showing four historic moments when checks and balances were tested, arranged in four panels: top left showing the Supreme Court chambers with Marbury v. Madison 1803 establishing judicial review, top right showing FDR announcing his court-packing plan in 1937 to a shocked Congress, bottom left showing Nixon handing over the Watergate tapes after the Supreme Court ruling in 1974, bottom right showing an impeachment trial in the Senate chamber, all panels connected by a golden thread of constitutional order prevailing, serious historical drama in sepia and dark red tones",
+      "imageAlt": "Four historic checks and balances moments: Marbury, FDR court-packing, Watergate, impeachment",
+      "content": [
+        {
+          "type": "columns",
+          "left": [
+            { "type": "text", "value": "<strong>1803 — Marbury v. Madison:</strong> President John Adams tried to appoint last-minute judges before leaving office. The Supreme Court, under Chief Justice John Marshall, established the principle of judicial review — ruling that the Court could strike down acts of Congress. It remains the most important Supreme Court decision in history." },
+            { "type": "text", "value": "<strong>1937 — FDR's Court-Packing Plan:</strong> After the Supreme Court struck down several New Deal programs, President Roosevelt proposed adding up to six new justices to get a favorable majority. Congress refused. The public reacted with alarm. FDR backed down — a clear example of the legislative branch checking executive overreach." },
+            { "type": "pull-quote", "quote": "No man is above the law, and no man is below it.", "cite": "President Theodore Roosevelt, 1903" }
+          ],
+          "right": [
+            { "type": "text", "value": "<strong>1974 — Nixon and the Watergate Tapes:</strong> President Nixon refused to hand over secret White House recordings to the Watergate special prosecutor. The Supreme Court ruled 8-0 that he had to comply. Nixon released the tapes, which proved his involvement in the cover-up. He resigned days later — the only U.S. president ever to do so." },
+            { "type": "text", "value": "<strong>1952 — Youngstown Sheet &amp; Tube:</strong> During the Korean War, President Truman seized control of the nation's steel mills to prevent a strike. The Supreme Court ruled it unconstitutional — a president cannot seize private property without Congressional authorization, even during wartime." },
+            { "type": "dyk", "label": "Impeachment", "text": "Three presidents have been impeached by the House: Andrew Johnson (1868), Bill Clinton (1998), and Donald Trump (2019 and 2021). All were acquitted by the Senate. Impeachment is the ultimate legislative check on the executive branch." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07",
+      "type": "story",
+      "eyebrow": "Chapter 7",
+      "title": "Why Checks and Balances Still Matter",
+      "illoColor": "linear-gradient(145deg,#1a2744,#243464)",
+      "imagePrompt": "Inspiring editorial illustration showing the three branches of government as strong pillars holding up a roof labeled Liberty and Democracy, the pillars are connected by golden beams of checks and balances, below the structure diverse modern American citizens go about their lives protected under it, in the distance storm clouds represent threats to democracy that the structure withstands, the illustration is powerful and hopeful conveying that the system protects everyone, navy blue and gold tones, educational watercolor and ink style for middle school students",
+      "imageAlt": "Three branch pillars holding up Liberty and Democracy with citizens protected beneath",
+      "content": [
+        { "type": "text", "value": "History is full of examples of what happens when one person or group seizes too much power. The Founders knew this — they had studied the fall of the Roman Republic, the tyranny of European kings, and the collapse of ancient democracies. Checks and balances were their answer." },
+        { "type": "text", "value": "The system isn't perfect. It can be slow and frustrating. Important things sometimes don't get done because the branches can't agree. But that friction is often exactly the point — it forces compromise, deliberation, and broad consensus before major changes are made." },
+        { "type": "pull-quote", "quote": "If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary.", "cite": "James Madison, Federalist No. 51" },
+        { "type": "text", "value": "<strong>Why it matters today:</strong>" },
+        { "type": "numbered-list", "items": [
+          { "marker": "1", "text": "<strong>No single election decides everything</strong> — Because power is divided, changing one branch doesn't put anyone in total control" },
+          { "marker": "2", "text": "<strong>Courts protect unpopular minorities</strong> — Even if the majority votes for something, courts can strike it down if it violates constitutional rights" },
+          { "marker": "3", "text": "<strong>Transparency is built in</strong> — Congressional hearings, judicial opinions, and executive accountability create a public record" },
+          { "marker": "4", "text": "<strong>The system is self-correcting</strong> — When one branch overreaches, the others have tools to push back" }
+        ]},
+        { "type": "dyk", "label": "Your Role", "text": "Citizens are the ultimate check on all three branches. Voting, paying attention, contacting representatives, and participating in civic life are the most powerful tools in the entire system — and the ones the Founders counted on most." }
+      ]
+    },
+    {
+      "id": "ch08",
+      "type": "ending",
+      "eyebrow": "Chapter 8",
+      "title": "Summary: The Balance That Protects Freedom",
+      "illoColor": "linear-gradient(145deg,#1a2744,#2e4a8e)",
+      "imagePrompt": "Inspiring summary illustration showing the full system of American government as a beautifully balanced machine, the three branches represented by the Capitol, White House, and Supreme Court arranged in a triangle connected by glowing gold arrows of checks and balances, American citizens of all ages and backgrounds at the center of the triangle as the foundation of the entire system, the Constitution scroll at the very base, above everything the American flag and the words We the People, hopeful and empowering illustration for middle school students, navy blue and gold color palette",
+      "imageAlt": "Three branches in a balanced triangle with citizens at the center and Constitution at the base",
+      "content": [
+        { "type": "text", "value": "The three-branch system is one of the most copied government designs in world history. Over 100 countries have adopted variations of it. The reason is simple: it works." },
+        { "type": "articles-mini", "items": [
+          { "num": "Legislative", "name": "Congress", "desc": "Makes the laws. Senate (100) + House (435). Controls budget, declares war, confirms appointments, can impeach." },
+          { "num": "Executive", "name": "The President", "desc": "Enforces the laws. Commands military, vetoes bills, nominates judges, leads foreign policy, heads 15 Cabinet departments." },
+          { "num": "Judicial", "name": "Supreme Court", "desc": "Interprets the laws. 9 justices, lifetime appointments. Has final say on what the Constitution means." },
+          { "num": "Checks", "name": "The Balancing Force", "desc": "Each branch has specific tools to limit the others. No single branch can act alone on the biggest decisions." },
+          { "num": "History", "name": "Tested and Proven", "desc": "Nixon, FDR, Marbury — the system has been challenged repeatedly. Each time, the structure held." },
+          { "num": "Citizens", "name": "The Final Check", "desc": "Voting, civic participation, and public pressure are the most powerful forces in the entire system." }
+        ]},
+        { "type": "pull-quote", "quote": "The accumulation of all powers, legislative, executive, and judiciary, in the same hands... may justly be pronounced the very definition of tyranny.", "cite": "James Madison, Federalist No. 47" },
+        { "type": "the-end", "bookNum": 3, "series": "We the People: A Constitution Series", "hubUrl": "index.html" }
+      ]
+    }
+  ]
+}

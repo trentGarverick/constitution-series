@@ -1,0 +1,10 @@
+{
+  "name": "constitution-series",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "We the People: A Constitution Series",
+  "scripts": {
+    "build": "node pre-generate.mjs --build-only",
+    "generate": "node pre-generate.mjs"
+  }
+}

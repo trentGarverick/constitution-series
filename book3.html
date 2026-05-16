@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Branches — We the People</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:title" content="Three Branches — We the People">
+<meta property="og:description" content="Congress, the President, and the Supreme Court — why do we have three separate branches? Learn the genius of checks and balances and how each branch keeps the others in line.">
+<meta property="og:image" content="/images/book3-cover.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="768">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<style>:root {
+  --navy:    #1B2A4A;
+  --navy2:   #243464;
+  --gold:    #C4882B;
+  --gold2:   #E5AA45;
+  --cream:   #F5EDD6;
+  --parchment: #EDE0C0;
+  --tan:     #D4C5A9;
+  --red:     #8B1A1A;
+  --ink:     #1C1610;
+  --muted:   #7A6F5A;
+  --page-bg: #F2E8D0;
+  --nav-h:   60px;
+  --dot-row: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #0d1520; font-family: 'Lora', serif; color: var(--ink); }
+
+/* ── TOP NAV ── */
+#top-nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: var(--navy);
+  display: flex; align-items: center;
+  padding: 0 20px; gap: 12px;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,.5);
+  border-bottom: 2px solid var(--gold);
+}
+.nav-back {
+  color: var(--gold); text-decoration: none;
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  display: flex; align-items: center; gap: 5px;
+  white-space: nowrap; transition: color .15s;
+}
+.nav-back:hover { color: var(--gold2); }
+.nav-sep { width: 1px; height: 22px; background: rgba(255,255,255,.2); }
+.nav-series {
+  font-family: 'Cinzel', serif; font-size: .7rem;
+  color: rgba(245,237,214,.5); letter-spacing: .1em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-title {
+  font-family: 'Cinzel', serif; font-size: .78rem; font-weight: 700;
+  color: var(--cream); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.nav-counter {
+  font-family: 'Nunito', sans-serif; font-size: .72rem;
+  font-weight: 800; color: var(--gold); white-space: nowrap;
+}
+.share-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: transparent; border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); border-radius: 2px;
+  font-family: 'Nunito', sans-serif; font-size: .68rem;
+  font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  padding: 5px 10px; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.share-btn:hover { background: rgba(196,136,43,.15); }
+.share-btn.copied { background: var(--gold); color: #0e1d38; border-color: var(--gold); }
+
+/* ── PROGRESS DOTS ── */
+#dot-nav {
+  position: fixed; top: var(--nav-h); left: 0; right: 0;
+  height: var(--dot-row);
+  background: rgba(27,42,74,.92);
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  z-index: 199;
+  border-bottom: 1px solid rgba(196,136,43,.3);
+  flex-wrap: wrap; padding: 0 8px;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(245,237,214,.2);
+  border: 1px solid rgba(245,237,214,.3);
+  cursor: pointer; flex-shrink: 0;
+  transition: background .2s, transform .2s;
+}
+.dot.active { background: var(--gold); border-color: var(--gold); transform: scale(1.3); }
+.dot:hover:not(.active) { background: rgba(196,136,43,.5); }
+
+/* ── BOOK CONTAINER ── */
+#book-container {
+  position: fixed;
+  top: calc(var(--nav-h) + var(--dot-row));
+  left: 0; right: 0; bottom: 0;
+}
+
+/* ── ALL PAGES ── */
+.page { display: none; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+.page.active { display: flex; }
+
+/* ── COVER PAGE ── */
+.cover-page {
+  flex-direction: column; align-items: center; justify-content: center;
+  background: linear-gradient(160deg,#0e1d38 0%,#1b2a4a 40%,#2a4070 100%);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cover-page::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: radial-gradient(ellipse 70% 50% at 50% 40%, rgba(196,136,43,.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cover-page .cover-illo {
+  width: 100%; max-height: 55%; object-fit: cover;
+  position: absolute; top: 0; left: 0; right: 0;
+}
+.cover-overlay {
+  position: relative; z-index: 2; margin-top: auto;
+  background: linear-gradient(to top, rgba(14,29,56,.98) 0%, rgba(14,29,56,.85) 70%, transparent 100%);
+  width: 100%; padding: 36px 40px 40px; text-align: center;
+}
+.cover-series-label {
+  font-family: 'Nunito', sans-serif; font-size: .7rem; font-weight: 800;
+  letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
+}
+.cover-book-num {
+  font-family: 'Nunito', sans-serif; font-size: .68rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: rgba(245,237,214,.55); margin-bottom: 14px;
+}
+.cover-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 900; color: var(--cream); line-height: 1.12; margin-bottom: 8px;
+}
+.cover-subtitle {
+  font-family: 'Lora', serif; font-size: clamp(.95rem, 2.2vw, 1.3rem);
+  font-style: italic; color: var(--gold2); margin-bottom: 18px;
+}
+.cover-desc {
+  font-family: 'Lora', serif; font-size: clamp(.85rem, 1.8vw, 1rem);
+  color: rgba(245,237,214,.68); line-height: 1.65; max-width: 540px;
+  margin: 0 auto 28px;
+}
+.cover-start-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold); color: #0e1d38;
+  font-family: 'Nunito', sans-serif; font-size: .82rem;
+  font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+  padding: 12px 28px; border-radius: 2px; border: none; cursor: pointer;
+  transition: background .2s, transform .15s;
+}
+.cover-start-btn:hover { background: var(--gold2); transform: scale(1.03); }
+
+/* ── STORY PAGE ── */
+.story-page { flex-direction: row; background: var(--page-bg); }
+.story-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.story-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.story-page .text-panel { flex: 1; padding: 36px 40px 36px 36px; overflow-y: auto; display: block; background: var(--page-bg); }
+.story-page.flip { flex-direction: row-reverse; }
+.story-page.flip .text-panel { padding: 36px 36px 36px 40px; }
+
+/* ── DRAMA PAGE ── */
+.drama-page { flex-direction: column; background: var(--navy); }
+.drama-page .illo-full { width: 100%; height: 52%; flex-shrink: 0; overflow: hidden; }
+.drama-page .illo-full .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drama-page .drama-text {
+  flex: 1; padding: 32px 48px; overflow-y: auto;
+  background: var(--navy); color: var(--cream); display: block;
+}
+
+/* ── ENDING PAGE ── */
+.ending-page { flex-direction: row; background: var(--page-bg); }
+.ending-page .illo-panel { width: 48%; min-height: 100%; flex-shrink: 0; overflow: hidden; }
+.ending-page .illo-panel .page-illo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ending-page .text-panel { flex: 1; padding: 36px 40px; overflow-y: auto; display: block; }
+
+/* ── TWO-COLUMN LAYOUT ── */
+.two-col { display: flex; gap: 28px; flex-wrap: wrap; }
+.two-col .col { flex: 1; min-width: 220px; }
+
+/* ── TEXT COMPONENTS ── */
+.eyebrow {
+  font-family: 'Nunito', sans-serif; font-size: .65rem; font-weight: 800;
+  letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px;
+}
+.drama-page .eyebrow { color: var(--gold2); }
+
+.chapter-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.3rem, 3.2vw, 2rem);
+  font-weight: 700; color: var(--navy); line-height: 1.18; margin-bottom: 16px;
+}
+.drama-page .chapter-title { color: var(--cream); }
+
+.rule { width: 48px; height: 3px; background: var(--gold); margin-bottom: 18px; border-radius: 1px; }
+.drama-page .rule { background: var(--gold2); }
+
+.body-text { font-family: 'Lora', serif; font-size: clamp(.88rem, 1.6vw, 1rem); line-height: 1.82; color: var(--ink); margin-bottom: .9em; }
+.drama-page .body-text { color: rgba(245,237,214,.88); }
+
+/* Pull quote */
+.pull-quote {
+  border-left: 3px solid var(--gold); background: rgba(196,136,43,.08);
+  padding: 14px 18px; margin: 16px 0; border-radius: 0 3px 3px 0;
+}
+.drama-page .pull-quote { background: rgba(196,136,43,.15); border-left-color: var(--gold2); }
+.pull-quote p {
+  font-family: 'Lora', serif; font-style: italic;
+  font-size: clamp(.9rem, 1.7vw, 1.05rem); color: var(--navy2); line-height: 1.6; margin: 0 0 6px;
+}
+.drama-page .pull-quote p { color: var(--cream); }
+.pull-quote cite {
+  font-family: 'Nunito', sans-serif; font-size: .66rem; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-style: normal;
+}
+.drama-page .pull-quote cite { color: var(--gold2); }
+
+/* Key term box */
+.key-box { background: var(--navy); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; }
+.key-box .key-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-bottom: 5px;
+}
+.key-box strong { font-family: 'Cinzel', serif; font-size: .95rem; color: var(--cream); display: block; margin-bottom: 4px; }
+.key-box p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: rgba(245,237,214,.82); }
+
+/* Did You Know */
+.dyk { background: var(--red); color: var(--cream); border-radius: 3px; padding: 14px 18px; margin: 16px 0; position: relative; overflow: hidden; }
+.dyk::after { content: '?'; position: absolute; right: 12px; top: -4px; font-family: 'Cinzel', serif; font-size: 3.5rem; font-weight: 900; color: rgba(255,255,255,.1); line-height: 1; }
+.dyk .dyk-label {
+  font-family: 'Nunito', sans-serif; font-size: .6rem; font-weight: 800;
+  letter-spacing: .2em; text-transform: uppercase; color: rgba(245,237,214,.7); margin-bottom: 5px;
+}
+.dyk p { font-size: clamp(.8rem, 1.5vw, .9rem); line-height: 1.6; color: var(--cream); position: relative; z-index: 1; }
+
+/* Numbered list */
+.numbered-list { list-style: none; margin: 14px 0; }
+.numbered-list li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; font-size: clamp(.82rem, 1.5vw, .95rem); line-height: 1.6; }
+.numbered-list .n {
+  width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-family: 'Cinzel', serif; font-size: .72rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+}
+.drama-page .numbered-list .n { background: var(--gold); color: var(--navy); }
+
+/* Articles mini grid */
+.articles-mini { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.art-mini { background: rgba(27,42,74,.07); border-left: 3px solid var(--navy); padding: 9px 11px; border-radius: 0 2px 2px 0; }
+.art-mini:nth-child(even) { border-left-color: var(--red); }
+.art-mini .art-n { font-family: 'Nunito', sans-serif; font-size: .58rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.art-mini .art-name { font-family: 'Cinzel', serif; font-size: .8rem; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.art-mini .art-desc { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+
+/* Person cards */
+.person-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.person-avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: var(--gold);
+  font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; border: 2px solid var(--gold);
+}
+.person-role { font-family: 'Nunito', sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.person-name { font-family: 'Cinzel', serif; font-size: .88rem; font-weight: 700; color: var(--navy); }
+.person-desc { font-size: clamp(.78rem, 1.4vw, .88rem); line-height: 1.55; color: var(--muted); }
+
+/* The End block */
+.the-end-block { text-align: center; padding: 24px 20px; margin-top: 8px; }
+.te-label { font-family: 'Cinzel', serif; font-size: clamp(1.4rem, 3.5vw, 2rem); font-weight: 900; color: var(--navy); margin-bottom: 6px; }
+.te-series { font-family: 'Nunito', sans-serif; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.te-next-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--navy); color: var(--gold);
+  font-family: 'Nunito', sans-serif; font-size: .76rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  padding: 11px 22px; border-radius: 2px; text-decoration: none; transition: background .2s;
+}
+.te-next-btn:hover { background: var(--navy2); }
+
+/* ── PREV / NEXT ARROWS ── */
+#prev-btn, #next-btn {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 150;
+  background: rgba(27,42,74,.75); border: 1px solid rgba(196,136,43,.4);
+  color: var(--gold); width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s, transform .2s;
+  backdrop-filter: blur(4px);
+}
+#prev-btn { left: 10px; }
+#next-btn { right: 10px; }
+#prev-btn:hover, #next-btn:hover { background: rgba(27,42,74,.95); transform: translateY(-50%) scale(1.08); }
+#prev-btn.hidden, #next-btn.hidden { opacity: 0; pointer-events: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 680px) {
+  .story-page, .story-page.flip, .ending-page { flex-direction: column; }
+  .story-page .illo-panel, .story-page.flip .illo-panel, .ending-page .illo-panel {
+    width: 100%; min-height: 0; height: 42%; flex-shrink: 0;
+  }
+  .story-page .text-panel, .story-page.flip .text-panel, .ending-page .text-panel { padding: 20px 22px; flex: 1; }
+  .drama-page .drama-text { padding: 20px 24px; }
+  .articles-mini { grid-template-columns: 1fr; }
+  #prev-btn { left: 4px; }
+  #next-btn { right: 4px; }
+  .nav-series { display: none; }
+  .two-col { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<img src="images/book3-cover.png?v=1778940567116" alt="Three Branches — We the People" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;z-index:-1;">
+
+<nav id="top-nav">
+  <a href="index.html" class="nav-back">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Series Hub
+  </a>
+  <div class="nav-sep"></div>
+  <span class="nav-series">We the People</span>
+  <div class="nav-sep"></div>
+  <span class="nav-title">Three Branches</span>
+  <div class="nav-right">
+    <span class="nav-counter" id="nav-counter">1 / 9</span>
+    <button class="share-btn" id="share-btn">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Share
+    </button>
+  </div>
+</nav>
+
+<div id="dot-nav">
+  <div class="dot active" data-page="0" title="Three Branches"></div>
+  <div class="dot" data-page="1" title="Chapter 1"></div>
+  <div class="dot" data-page="2" title="Chapter 2"></div>
+  <div class="dot" data-page="3" title="Chapter 3"></div>
+  <div class="dot" data-page="4" title="Chapter 4"></div>
+  <div class="dot" data-page="5" title="Chapter 5"></div>
+  <div class="dot" data-page="6" title="Chapter 6"></div>
+  <div class="dot" data-page="7" title="Chapter 7"></div>
+  <div class="dot" data-page="8" title="Chapter 8"></div>
+</div>
+
+<button id="prev-btn" class="hidden" aria-label="Previous page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<button id="next-btn" aria-label="Next page">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<div id="book-container">
+<div class="page cover-page active" data-pg="0">
+  <img src="images/book3-cover.png?v=1778940567116" alt="The Capitol, White House, and Supreme Court connected by golden lines under an American eagle" class="page-illo cover-illo" loading="lazy">
+  <div class="cover-overlay">
+    <p class="cover-series-label">★ We the People: A Constitution Series ★</p>
+    <p class="cover-book-num">Book Three</p>
+    <h1 class="cover-title">Three Branches</h1>
+    <p class="cover-subtitle">How Power Is Divided</p>
+    <p class="cover-desc">No president, no Congress, no court holds all the power. That's not an accident — it's the most important design decision the Founders ever made.</p>
+    <button class="cover-start-btn" onclick="goTo(1)">Start Reading <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="1">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#2e4a8e)">
+    <img src="images/book3-ch01.png?v=1778940567116" alt="Three government branches as interconnected trees growing from constitutional roots" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 1</p>
+    <h2 class="chapter-title">Three Branches: An Overview</h2>
+    <div class="rule"></div>
+    <p class="body-text">The United States government is divided into three separate but equal branches. This wasn't an accident or a compromise — it was one of the most deliberate and carefully reasoned decisions the Founders ever made.</p>
+<div class="articles-mini">
+  <div class="art-mini">
+    <p class="art-n">Branch 1</p>
+    <p class="art-name">Legislative</p>
+    <p class="art-desc">Congress — the Senate and House of Representatives. Makes the laws.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Branch 2</p>
+    <p class="art-name">Executive</p>
+    <p class="art-desc">The President, Vice President, and Cabinet. Enforces the laws.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Branch 3</p>
+    <p class="art-name">Judicial</p>
+    <p class="art-desc">The Supreme Court and federal courts. Interprets the laws.</p>
+  </div>
+</div>
+<p class="body-text">Each branch has its own powers, its own responsibilities, and its own way of being held accountable. No single branch can act alone on the most important decisions. Every branch depends on — and is limited by — the other two.</p>
+<p class="body-text">This system is called <strong>separation of powers</strong>. It was inspired by the French philosopher Montesquieu, whose 1748 book <em>The Spirit of the Laws</em> argued that liberty could only be preserved if government power was divided among different institutions.</p>
+<div class="dyk">
+  <p class="dyk-label">By the Numbers</p>
+  <p>The Constitution devotes more words to the Legislative Branch (Article I) than to the Executive and Judicial Branches combined. The Founders considered Congress the most powerful branch — and were most worried about it overreaching.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="2">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a3030,#2a5050)">
+    <img src="images/book3-ch02.png?v=1778940567116" alt="Checks and balances triangle with arrows showing how each branch limits the other two" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 2</p>
+    <h2 class="chapter-title">Checks and Balances: The System That Keeps Power Honest</h2>
+    <div class="rule"></div>
+    <p class="body-text">Separating power into three branches is only half the system. The other half is <strong>checks and balances</strong> — a web of specific powers that allow each branch to limit and oversee the others. No branch can become too powerful because the other two can push back.</p>
+<div class="pull-quote"><p>Ambition must be made to counteract ambition.</p><cite>— James Madison, Federalist No. 51, 1788</cite></div>
+<p class="body-text">Madison's idea was elegant and realistic: don't rely on leaders to be virtuous. Build a system where the <em>structure itself</em> limits abuse. Give each branch both the tools and the incentive to block the others from overstepping.</p>
+<ul class="numbered-list">
+  <li><span class="n">★</span><span><strong>Congress checks the President</strong> — Can override vetoes, control the budget, declare war, confirm appointments, and impeach</span></li>
+  <li><span class="n">★</span><span><strong>The President checks Congress</strong> — Can veto legislation and call or adjourn Congress in emergencies</span></li>
+  <li><span class="n">★</span><span><strong>The President checks the Courts</strong> — Nominates all federal judges and Supreme Court justices</span></li>
+  <li><span class="n">★</span><span><strong>The Courts check Congress</strong> — Can strike down laws as unconstitutional</span></li>
+  <li><span class="n">★</span><span><strong>The Courts check the President</strong> — Can rule presidential actions unconstitutional</span></li>
+  <li><span class="n">★</span><span><strong>Congress checks the Courts</strong> — Confirms judges, sets court jurisdiction, can propose constitutional amendments</span></li>
+</ul>
+<div class="key-box">
+  <p class="key-label">Key Term</p>
+  <strong>Checks and Balances</strong>
+  <p>A system in which each branch of government has specific powers to limit and oversee the other branches, preventing any single branch from becoming too powerful.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="3">
+  <div class="illo-full" style="background:linear-gradient(145deg,#1a1a30,#2a2060)">
+    <img src="images/book3-ch03.png?v=1778940567116" alt="White House at sunset with Cabinet department symbols surrounding it in an organizational diagram" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 3</p>
+    <h2 class="chapter-title">The Executive Branch</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text">The Executive Branch is responsible for enforcing and carrying out the laws that Congress passes. At its head is the President of the United States — one of the most powerful elected positions in the world.</p>
+<p class="body-text"><strong>Constitutional Powers of the President:</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span>Commander in Chief of the military</span></li>
+  <li><span class="n">2</span><span>Veto bills passed by Congress</span></li>
+  <li><span class="n">3</span><span>Negotiate treaties with foreign nations</span></li>
+  <li><span class="n">4</span><span>Nominate federal judges and Supreme Court justices</span></li>
+  <li><span class="n">5</span><span>Grant pardons for federal crimes</span></li>
+  <li><span class="n">6</span><span>Deliver the State of the Union address</span></li>
+</ul></div>
+  <div class="col"><div class="key-box">
+  <p class="key-label">The Cabinet</p>
+  <strong>15 Executive Departments</strong>
+  <p>The President is advised by the Cabinet — the heads of 15 executive departments, each confirmed by the Senate:<br><br>State &bull; Treasury &bull; Defense &bull; Justice (Attorney General) &bull; Interior &bull; Agriculture &bull; Commerce &bull; Labor &bull; Health &amp; Human Services &bull; Housing &amp; Urban Development &bull; Transportation &bull; Energy &bull; Education &bull; Veterans Affairs &bull; Homeland Security</p>
+</div>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>The Cabinet is not mentioned in the Constitution. George Washington created it by simply asking his department heads to meet and advise him. Every president since has continued the practice.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="4">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2030,#1a3060)">
+    <img src="images/book3-ch04.png?v=1778940567116" alt="Capitol interior showing Senate and House chambers with the bill-making process illustrated" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 4</p>
+    <h2 class="chapter-title">The Legislative Branch: Congress</h2>
+    <div class="rule"></div>
+    <p class="body-text">Congress is the legislative branch — the branch that makes the laws. It is a <strong>bicameral</strong> legislature, meaning it has two chambers: the Senate and the House of Representatives. Every law in the United States must pass both chambers before it can become official.</p>
+<div class="articles-mini">
+  <div class="art-mini">
+    <p class="art-n">The Senate</p>
+    <p class="art-name">100 Members</p>
+    <p class="art-desc">2 senators per state, regardless of population. 6-year terms. Confirms presidential nominations and ratifies treaties.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">The House</p>
+    <p class="art-name">435 Members</p>
+    <p class="art-desc">Seats based on each state's population. 2-year terms. All tax and spending bills must originate here.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Powers</p>
+    <p class="art-name">What Congress Can Do</p>
+    <p class="art-desc">Tax, spend, borrow money, regulate commerce, declare war, override vetoes, impeach officials, propose constitutional amendments.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Limits</p>
+    <p class="art-name">What Congress Cannot Do</p>
+    <p class="art-desc">Pass bills of attainder, suspend habeas corpus (except in emergencies), tax exports, favor one state's ports over another.</p>
+  </div>
+</div>
+<p class="body-text"><strong>How a Bill Becomes a Law:</strong> A member of Congress introduces a bill. It goes to a committee for review. If it passes committee, the full chamber debates and votes. If it passes both chambers, it goes to the President — who can sign it into law or veto it. Congress can override a veto with a two-thirds vote in both chambers.</p>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>Of the roughly 10,000 bills introduced in Congress every two-year session, fewer than 400 typically become law. Most die in committee, never receiving a vote. The legislative process is deliberately slow and difficult.</p>
+</div>
+  </div>
+</div>
+
+<div class="page story-page flip" data-pg="5">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1e1e2e,#2a2a4a)">
+    <img src="images/book3-ch05.png?v=1778940567116" alt="Nine Supreme Court justices seated at the bench in the grand marble Supreme Court chamber" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 5</p>
+    <h2 class="chapter-title">The Supreme Court</h2>
+    <div class="rule"></div>
+    <p class="body-text">The Supreme Court is the highest court in the United States and the head of the judicial branch. It has the final word on what the Constitution means — a power called <strong>judicial review</strong>.</p>
+<div class="key-box">
+  <p class="key-label">Key Term</p>
+  <strong>Judicial Review</strong>
+  <p>The power of the Supreme Court to examine laws and government actions and declare them unconstitutional. This power is not in the Constitution — the Court claimed it for itself in the landmark 1803 case <em>Marbury v. Madison</em>.</p>
+</div>
+<p class="body-text">The Court has nine justices — one Chief Justice and eight Associate Justices. They are nominated by the President and confirmed by the Senate. Once confirmed, they serve for life, or until they choose to retire. This lifetime tenure is intentional: it insulates justices from political pressure.</p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>Certiorari</strong> — The Court receives around 7,000 petitions per year and chooses to hear only about 60–80 cases</span></li>
+  <li><span class="n">2</span><span><strong>Oral Arguments</strong> — Attorneys for each side present their case; justices ask tough questions</span></li>
+  <li><span class="n">3</span><span><strong>Conference</strong> — Justices meet privately to discuss and vote on the case</span></li>
+  <li><span class="n">4</span><span><strong>Opinion</strong> — The majority writes an opinion explaining the ruling; dissenters may write their own</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">Did You Know?</p>
+  <p>The Supreme Court building in Washington D.C. wasn't built until 1935 — 146 years after the Court was established. Before that, the justices held court in various locations, including a tavern and the basement of the Capitol.</p>
+</div>
+  </div>
+</div>
+
+<div class="page drama-page" data-pg="6">
+  <div class="illo-full" style="background:linear-gradient(145deg,#2a1010,#4a2020)">
+    <img src="images/book3-ch06.png?v=1778940567116" alt="Four historic checks and balances moments: Marbury, FDR court-packing, Watergate, impeachment" class="page-illo" loading="lazy">
+  </div>
+  <div class="drama-text">
+    <p class="eyebrow">Chapter 6</p>
+    <h2 class="chapter-title">Checks and Balances in Action: Lessons from History</h2>
+    <div class="rule"></div>
+    <div class="two-col">
+  <div class="col"><p class="body-text"><strong>1803 — Marbury v. Madison:</strong> President John Adams tried to appoint last-minute judges before leaving office. The Supreme Court, under Chief Justice John Marshall, established the principle of judicial review — ruling that the Court could strike down acts of Congress. It remains the most important Supreme Court decision in history.</p>
+<p class="body-text"><strong>1937 — FDR's Court-Packing Plan:</strong> After the Supreme Court struck down several New Deal programs, President Roosevelt proposed adding up to six new justices to get a favorable majority. Congress refused. The public reacted with alarm. FDR backed down — a clear example of the legislative branch checking executive overreach.</p>
+<div class="pull-quote"><p>No man is above the law, and no man is below it.</p><cite>— President Theodore Roosevelt, 1903</cite></div></div>
+  <div class="col"><p class="body-text"><strong>1974 — Nixon and the Watergate Tapes:</strong> President Nixon refused to hand over secret White House recordings to the Watergate special prosecutor. The Supreme Court ruled 8-0 that he had to comply. Nixon released the tapes, which proved his involvement in the cover-up. He resigned days later — the only U.S. president ever to do so.</p>
+<p class="body-text"><strong>1952 — Youngstown Sheet &amp; Tube:</strong> During the Korean War, President Truman seized control of the nation's steel mills to prevent a strike. The Supreme Court ruled it unconstitutional — a president cannot seize private property without Congressional authorization, even during wartime.</p>
+<div class="dyk">
+  <p class="dyk-label">Impeachment</p>
+  <p>Three presidents have been impeached by the House: Andrew Johnson (1868), Bill Clinton (1998), and Donald Trump (2019 and 2021). All were acquitted by the Senate. Impeachment is the ultimate legislative check on the executive branch.</p>
+</div></div>
+</div>
+  </div>
+</div>
+
+<div class="page story-page" data-pg="7">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#243464)">
+    <img src="images/book3-ch07.png?v=1778940567116" alt="Three branch pillars holding up Liberty and Democracy with citizens protected beneath" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 7</p>
+    <h2 class="chapter-title">Why Checks and Balances Still Matter</h2>
+    <div class="rule"></div>
+    <p class="body-text">History is full of examples of what happens when one person or group seizes too much power. The Founders knew this — they had studied the fall of the Roman Republic, the tyranny of European kings, and the collapse of ancient democracies. Checks and balances were their answer.</p>
+<p class="body-text">The system isn't perfect. It can be slow and frustrating. Important things sometimes don't get done because the branches can't agree. But that friction is often exactly the point — it forces compromise, deliberation, and broad consensus before major changes are made.</p>
+<div class="pull-quote"><p>If men were angels, no government would be necessary. If angels were to govern men, neither external nor internal controls on government would be necessary.</p><cite>— James Madison, Federalist No. 51</cite></div>
+<p class="body-text"><strong>Why it matters today:</strong></p>
+<ul class="numbered-list">
+  <li><span class="n">1</span><span><strong>No single election decides everything</strong> — Because power is divided, changing one branch doesn't put anyone in total control</span></li>
+  <li><span class="n">2</span><span><strong>Courts protect unpopular minorities</strong> — Even if the majority votes for something, courts can strike it down if it violates constitutional rights</span></li>
+  <li><span class="n">3</span><span><strong>Transparency is built in</strong> — Congressional hearings, judicial opinions, and executive accountability create a public record</span></li>
+  <li><span class="n">4</span><span><strong>The system is self-correcting</strong> — When one branch overreaches, the others have tools to push back</span></li>
+</ul>
+<div class="dyk">
+  <p class="dyk-label">Your Role</p>
+  <p>Citizens are the ultimate check on all three branches. Voting, paying attention, contacting representatives, and participating in civic life are the most powerful tools in the entire system — and the ones the Founders counted on most.</p>
+</div>
+  </div>
+</div>
+
+<div class="page ending-page" data-pg="8">
+  <div class="illo-panel" style="background:linear-gradient(145deg,#1a2744,#2e4a8e)">
+    <img src="images/book3-ch08.png?v=1778940567116" alt="Three branches in a balanced triangle with citizens at the center and Constitution at the base" class="page-illo" loading="lazy">
+  </div>
+  <div class="text-panel">
+    <p class="eyebrow">Chapter 8</p>
+    <h2 class="chapter-title">Summary: The Balance That Protects Freedom</h2>
+    <div class="rule"></div>
+    <p class="body-text">The three-branch system is one of the most copied government designs in world history. Over 100 countries have adopted variations of it. The reason is simple: it works.</p>
+<div class="articles-mini">
+  <div class="art-mini">
+    <p class="art-n">Legislative</p>
+    <p class="art-name">Congress</p>
+    <p class="art-desc">Makes the laws. Senate (100) + House (435). Controls budget, declares war, confirms appointments, can impeach.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Executive</p>
+    <p class="art-name">The President</p>
+    <p class="art-desc">Enforces the laws. Commands military, vetoes bills, nominates judges, leads foreign policy, heads 15 Cabinet departments.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Judicial</p>
+    <p class="art-name">Supreme Court</p>
+    <p class="art-desc">Interprets the laws. 9 justices, lifetime appointments. Has final say on what the Constitution means.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Checks</p>
+    <p class="art-name">The Balancing Force</p>
+    <p class="art-desc">Each branch has specific tools to limit the others. No single branch can act alone on the biggest decisions.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">History</p>
+    <p class="art-name">Tested and Proven</p>
+    <p class="art-desc">Nixon, FDR, Marbury — the system has been challenged repeatedly. Each time, the structure held.</p>
+  </div>
+  <div class="art-mini">
+    <p class="art-n">Citizens</p>
+    <p class="art-name">The Final Check</p>
+    <p class="art-desc">Voting, civic participation, and public pressure are the most powerful forces in the entire system.</p>
+  </div>
+</div>
+<div class="pull-quote"><p>The accumulation of all powers, legislative, executive, and judiciary, in the same hands... may justly be pronounced the very definition of tyranny.</p><cite>— James Madison, Federalist No. 47</cite></div>
+<div class="the-end-block">
+  <p class="te-label">End of Book 3</p>
+  <p class="te-series">We the People: A Constitution Series</p>
+  <a href="index.html" class="te-next-btn">Back to Series Hub <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+  </div>
+</div>
+</div>
+
+<script>const pages   = document.querySelectorAll('.page');
+const dots    = document.querySelectorAll('.dot');
+const counter = document.getElementById('nav-counter');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const TOTAL   = pages.length;
+let current   = 0;
+
+function goTo(idx) {
+  if (idx < 0 || idx >= TOTAL) return;
+  pages[current].classList.remove('active');
+  dots[current].classList.remove('active');
+  current = idx;
+  pages[current].classList.add('active');
+  dots[current].classList.add('active');
+  counter.textContent = (current + 1) + ' / ' + TOTAL;
+  prevBtn.classList.toggle('hidden', current === 0);
+  nextBtn.classList.toggle('hidden', current === TOTAL - 1);
+  pages[current].scrollTo({ top: 0 });
+  window.scrollTo({ top: 0 });
+}
+
+window.goTo = goTo;
+
+prevBtn.addEventListener('click', () => goTo(current - 1));
+nextBtn.addEventListener('click', () => goTo(current + 1));
+dots.forEach(d => d.addEventListener('click', () => goTo(+d.dataset.page)));
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+
+let touchX = null;
+document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = touchX - e.changedTouches[0].clientX;
+  if (Math.abs(dx) > 55) goTo(dx > 0 ? current + 1 : current - 1);
+  touchX = null;
+}, { passive: true });
+
+goTo(0);
+
+// Share button
+const shareBtn = document.getElementById('share-btn');
+if (shareBtn) {
+  shareBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      shareBtn.classList.add('copied');
+      shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied!';
+      setTimeout(() => {
+        shareBtn.classList.remove('copied');
+        shareBtn.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 1H11V4M11 1L5 7M5 2H1V11H10V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Share';
+      }, 2000);
+    });
+  });
+}
+</script>
+</body>
+</html>
